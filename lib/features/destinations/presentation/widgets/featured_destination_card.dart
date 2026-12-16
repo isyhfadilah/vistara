@@ -161,20 +161,30 @@ class FeaturedDestinationCard extends StatelessWidget {
                       const SizedBox(height: 10),
                       Row(
                         children: [
-                          Text(
-                            formatRupiah(destination.price),
-                            style: textTheme.titleMedium?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: formatRupiah(destination.price),
+                                    style: textTheme.titleMedium?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: ' / org',
+                                    style: textTheme.labelSmall?.copyWith(
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          Text(
-                            ' / orang',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: Colors.white70,
-                            ),
-                          ),
-                          const Spacer(),
+                          const SizedBox(width: 8),
                           Container(
                             width: 34,
                             height: 34,
