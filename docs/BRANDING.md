@@ -24,15 +24,16 @@ Logo **Vistara** lahir dari dua akar makna:
 - **Vista + Nusantara:** *Vista* (berasal dari bahasa Italia/Latin *videre*) berarti pemandangan atau panorama yang membentang luas; digabung dengan *Nusantara* sebagai representasi destinasi wisata Indonesia.
 - **Vistāra (Sanskerta):** Bermakna *hamparan luas* dan *eksplorasi*, menggambarkan semangat menemukan tempat-tempat baru untuk dikunjungi.
 
-Dari gagasan tersebut, logo dirancang sangat minimalis—hanya terdiri dari **2 bentuk geometris sederhana** (satu garis **"V"** membulat + satu **lingkaran hangat** di tengahnya) agar langsung dikenali dalam hitungan detik, tajam di ukuran sekecil apa pun (`16 px` favicon hingga `512 px`), dan mudah diingat oleh pengguna.
+Dari gagasan tersebut, logo dirancang dengan pendekatan **clean geometric craft**—cukup menggunakan **3 elemen vektor yang harmonis** (pita **"V"** berlipat, **matahari keemasan**, dan **lengkung cakrawala** di bawahnya) agar tetap bersih, tajam di segala ukuran, namun tetap punya kedalaman visual yang menarik dan mudah diingat.
 
 ### Makna Setiap Elemen Logo
 
 | Elemen | Makna |
 |---|---|
-| **Garis "V" Membulat (*Single Stroke*)** | Inisial **Vistara** sekaligus simbol *jendela cakrawala (vista)* dan lembah yang terbuka ke atas—melambangkan ruang eksplorasi yang lega serta keramahan. Sudut bawahnya yang membulat juga menyerupai ujung *location pin* destinasi. |
-| **Lingkaran Hangat di Tengah (*Sun / Point*)** | Melambangkan **matahari terbit** (awal perjalanan baru & semangat liburan) sekaligus **titik fokus destinasi** yang ingin dituju. |
-| **Siluet Keseluruhan (V + Lingkaran)** | Secara visual juga membentuk siluet abstrak **orang yang merentangkan tangan dengan gembira**—menggambarkan kebebasan dan kebahagiaan saat berwisata. |
+| **Pita "V" Berlipat (*Interlocking Ribbon*)** | Inisial **Vistara** yang terbentuk dari dua jalur bertemu di satu titik—melambangkan pertemuan antara **wisatawan** dan **destinasi tujuan** (sekaligus menyerupai ujung *location pin*). |
+| **Matahari Keemasan (*Golden Sun*)** | Melambangkan **awal perjalanan baru**, kehangatan senja/liburan, dan energi positif. |
+| **Lengkung Cakrawala (*Horizon Arc*)** | Garis lengkung tipis di bawah ujung "V" melambangkan **bentang bumi/cakrawala luas** (*vista*) serta fondasi perjalanan yang stabil. |
+| **Siluet Keseluruhan** | Membentuk figur abstrak **wisatawan yang merentangkan tangan dengan gembira** di hadapan cakrawala. |
 | **Terracotta Coral (`#D95D39`)** | Warna hangat khas senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
 | **Warm Charcoal (`#1C1917`)** | Memberi keseimbangan modern, tegas, dan terpercaya pada tipografi wordmark **Vistara**. |
 
