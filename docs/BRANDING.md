@@ -24,18 +24,19 @@ Logo **Vistara** lahir dari dua akar makna:
 - **Vista + Nusantara:** *Vista* (berasal dari bahasa Italia/Latin *videre*) berarti pemandangan atau panorama yang membentang luas; digabung dengan *Nusantara* sebagai representasi destinasi wisata Indonesia.
 - **Vistāra (Sanskerta):** Bermakna *hamparan luas* dan *eksplorasi*, menggambarkan semangat menemukan tempat-tempat baru untuk dikunjungi.
 
-Dari gagasan tersebut, logo dirancang dengan pendekatan **clean geometric craft**—cukup menggunakan **3 elemen vektor yang harmonis** (pita **"V"** berlipat, **matahari keemasan**, dan **lengkung cakrawala** di bawahnya) agar tetap bersih, tajam di segala ukuran, namun tetap punya kedalaman visual yang menarik dan mudah diingat.
+Dari gagasan tersebut, logo dirancang sebagai **Custom Wordmark (`vistara`)** tanpa emblem terpisah—memainkan karakter tipografi tebal (*chunky display*), kurva ramah, dan satu aksen titik matahari emas pada huruf **`i`** agar langsung ikonik, hangat, dan mudah diingat oleh pengguna.
 
-### Makna Setiap Elemen Logo
+### Makna Setiap Elemen Wordmark
 
 | Elemen | Makna |
 |---|---|
-| **Pita "V" Berlipat (*Interlocking Ribbon*)** | Inisial **Vistara** yang terbentuk dari dua jalur bertemu di satu titik—melambangkan pertemuan antara **wisatawan** dan **destinasi tujuan** (sekaligus menyerupai ujung *location pin*). |
-| **Matahari Keemasan (*Golden Sun*)** | Melambangkan **awal perjalanan baru**, kehangatan senja/liburan, dan energi positif. |
-| **Lengkung Cakrawala (*Horizon Arc*)** | Garis lengkung tipis di bawah ujung "V" melambangkan **bentang bumi/cakrawala luas** (*vista*) serta fondasi perjalanan yang stabil. |
-| **Siluet Keseluruhan** | Membentuk figur abstrak **wisatawan yang merentangkan tangan dengan gembira** di hadapan cakrawala. |
+| **Tipografi *Lowercase* `vistara` yang Tebal & Membulat** | Menghilangkan kesan kaku; memberi rasa akrab, modern, dan penuh energi liburan seperti brand gaya hidup & travel kontemporer. |
+| **Huruf `v` Membulat Halus** | Melambangkan lembah cakrawala terbuka (*vista*) dan keluwesan perjalanan. |
+| **Titik Emas di Atas Huruf `i` (*Golden Sun Dot*)** | Menjadi *focal point* ikonik di dalam kata—melambangkan **matahari senja/terbit** sekaligus **titik pin destinasi tujuan**. |
+| **Huruf `s` Miring Ringan (*Playful Bounce*)** | Memberi ritme dinamis seperti alur jalan wisata yang seru dan tidak monoton. |
+| **Batang `i` & `t` Melebar Halus (*Subtle Flare*)** | Menjaga keseimbangan antara gaya *playful* dengan kesan kokoh, rapi, dan dapat dipercaya. |
+| **Monogram App Icon `vi`** | Diambil langsung dari dua huruf pertama wordmark (`v` + `i` bertitik emas) sehingga 100% seragam antara nama aplikasi, favicon web, dan ikon launcher Android. |
 | **Terracotta Coral (`#D95D39`)** | Warna hangat khas senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
-| **Warm Charcoal (`#1C1917`)** | Memberi keseimbangan modern, tegas, dan terpercaya pada tipografi wordmark **Vistara**. |
 
 ### Aset & Aturan UI/UX Logo
 - **App Icon (1:1):** [`assets/branding/vistara_app_icon.png`](../assets/branding/vistara_app_icon.png) — digunakan untuk launcher Android, favicon web, dan ikon profil/login (`72 × 72 px` dengan radius `18 px`).
