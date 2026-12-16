@@ -4,36 +4,64 @@
       <stop offset="0%" stop-color="#E2623D"/>
       <stop offset="100%" stop-color="#C94A26"/>
     </linearGradient>
-    <linearGradient id="iconSun" x1="20%" y1="10%" x2="85%" y2="90%">
+    <linearGradient id="iconPin" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#FEF08A"/>
-      <stop offset="100%" stop-color="#FBBF24"/>
+      <stop offset="55%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
 
-  <!-- Refined Terracotta Coral background -->
+  <!-- Terracotta Coral background -->
   <rect width="512" height="512" fill="url(#iconBg)"/>
 
-  <!-- Pulled directly from the refined 'vistara' wordmark: 'vi' monogram -->
-  <g transform="translate(26, 56) scale(1.0)">
-    <!-- Wide-horizon 'v' -->
-    <path d="M 86 142
-             C 81 130, 89 122, 103 122
-             C 114 122, 121 128, 126 139
-             L 176 244
-             C 179 250, 183 250, 186 244
-             L 236 139
-             C 241 128, 248 122, 259 122
-             C 273 122, 281 130, 276 142
-             L 204 278
-             C 197 291, 189 296, 181 296
-             C 173 296, 165 291, 158 278
+  <!-- Pulled directly from 'vistara' wordmark: 'vi' with unmistakable Location Pin dot + route arc -->
+  <g transform="translate(24, 58) scale(1.0)">
+    <!-- Custom 'v' -->
+    <path d="M 86 146
+             C 81 134, 90 124, 104 124
+             C 116 124, 123 130, 129 142
+             L 178 244
+             C 181 250, 185 250, 188 244
+             L 237 138
+             C 244 124, 252 116, 264 116
+             C 277 116, 284 126, 278 140
+             L 205 280
+             C 198 293, 191 298, 183 298
+             C 175 298, 168 293, 161 280
              Z"
           fill="#FFFFFF"/>
 
-    <!-- Clean geometric 'i' stem -->
-    <rect x="308" y="124" width="38" height="170" rx="19" fill="#FFFFFF"/>
+    <!-- Custom 'i' stem -->
+    <path d="M 310 144
+             C 310 134, 318 126, 328 126
+             C 338 126, 346 134, 346 144
+             L 346 276
+             C 346 286, 338 294, 328 294
+             C 318 294, 310 286, 310 276
+             Z"
+          fill="#FFFFFF"/>
 
-    <!-- Signature Golden Sun dot on 'i' -->
-    <circle cx="327" cy="82" r="23" fill="url(#iconSun)"/>
+    <!-- Unmistakable Location / Destination Pin on 'i' -->
+    <path fill-rule="evenodd" fill="url(#iconPin)"
+          d="M 328 22
+             C 304 22, 286 40, 286 64
+             C 286 92, 319 116, 326 121
+             C 327 122, 329 122, 330 121
+             C 337 116, 370 92, 370 64
+             C 370 40, 352 22, 328 22
+             Z
+             M 328 48
+             C 337 48, 344 55, 344 64
+             C 344 73, 337 80, 328 80
+             C 319 80, 312 73, 312 64
+             C 312 55, 319 48, 328 48
+             Z"/>
+
+    <!-- Travel route curve connecting 'v' to 'i' -->
+    <path d="M 183 324 Q 256 350 328 324"
+          fill="none"
+          stroke="#FDE68A"
+          stroke-width="11"
+          stroke-linecap="round"/>
   </g>
 </svg>
