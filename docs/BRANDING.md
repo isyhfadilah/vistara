@@ -24,18 +24,18 @@ Logo **Vistara** lahir dari dua akar makna:
 - **Vista + Nusantara:** *Vista* (berasal dari bahasa Italia/Latin *videre*) berarti pemandangan atau panorama yang membentang luas; digabung dengan *Nusantara* sebagai representasi destinasi wisata Indonesia.
 - **Vistāra (Sanskerta):** Bermakna *hamparan luas* dan *eksplorasi*, menggambarkan semangat menemukan tempat-tempat baru untuk dikunjungi.
 
-Dari gagasan tersebut, logo dirancang sebagai **Custom Geometric Wordmark (`vistara`)** tanpa emblem terpisah—memadukan proporsi huruf *rounded geometric* yang lega (*clean & airy*), ujung garis lembut, dan satu aksen titik matahari emas pada huruf **`i`** agar langsung ikonik, hangat, dan mudah diingat sebagai aplikasi wisata modern.
+Dari gagasan tersebut, logo dirancang sebagai **Custom Travel Wordmark (`vistara`)** tanpa emblem terpisah—mengubah titik huruf **`i`** menjadi **Pin Destinasi (*Location Pin*)** dan menghubungkan **`v` → `i`** dengan lengkungan rute perjalanan yang juga membentuk senyuman hangat. Sekali lihat, pengguna langsung menangkap bahwa **Vistara** adalah aplikasi **destinasi wisata**.
 
 ### Makna Setiap Elemen Wordmark
 
 | Elemen | Makna |
 |---|---|
-| **Tipografi *Lowercase* `vistara` yang Lega & Membulat** | Mencerminkan gaya UI *Clean & Airy Modern*—terasa ramah, ringan, tidak kaku, dan nyaman dibaca di berbagai ukuran layar. |
-| **Huruf `v` Terbuka Lebar (*Wide Horizon*)** | Melambangkan bentang cakrawala luas (*vista*) dan keterbukaan untuk menjelajahi destinasi baru. |
-| **Titik Emas di Atas Huruf `i` (*Golden Sun Dot*)** | Menjadi *focal point* ikonik di dalam kata—melambangkan **matahari senja/terbit** sekaligus **titik pin destinasi tujuan**. |
-| **Ruang Dalam Huruf (*Open Counters*) yang Lega pada `s`, `a`, `r`** | Memberi kesan lapang seperti udara terbuka saat berlibur, sekaligus menjaga keterbacaan (*legibility*) tetap tajam di ukuran kecil. |
-| **Monogram App Icon `vi`** | Diambil langsung dari dua huruf pertama wordmark (`v` + `i` bertitik emas) sehingga 100% seragam antara nama aplikasi, favicon web, dan ikon launcher Android. |
-| **Terracotta Coral (`#D95D39`)** | Warna hangat khas senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
+| **Pin Destinasi (*Location Pin*) sebagai Titik Huruf `i`** | Menjadi *signature* utama yang langsung mengomunikasikan **lokasi & destinasi wisata** tanpa perlu ikon tambahan di luar nama. |
+| **Lengkungan Rute dari `v` ke `i` (*Travel Route Smile*)** | Melambangkan **perjalanan dari titik berangkat menuju destinasi tujuan**, sekaligus membentuk lengkung **senyuman ramah** (pengalaman liburan yang menyenangkan). |
+| **Huruf `v` Terbuka Lebar (*Wide Horizon*)** | Melambangkan bentang cakrawala luas (*vista*) dan keterbukaan untuk menjelajahi tempat baru. |
+| **Tipografi *Lowercase* `vistara` yang Lega (*Open Counters*)** | Mencerminkan gaya UI *Clean & Airy Modern*—ringan, hangat, modern, dan tajam di segala ukuran layar. |
+| **Monogram App Icon `vi`** | Diambil langsung dari huruf `v` + `i` (dengan Pin Destinasi & lengkung rute) sehingga 100% seragam antara logo utama, favicon web, dan ikon launcher Android. |
+| **Terracotta Coral (`#D95D39`) & Golden Amber (`#F59E0B`)** | Kehangatan senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
 
 ### Aset & Aturan UI/UX Logo
 - **App Icon (1:1):** [`assets/branding/vistara_app_icon.png`](../assets/branding/vistara_app_icon.png) — digunakan untuk launcher Android, favicon web, dan ikon profil/login (`72 × 72 px` dengan radius `18 px`).
