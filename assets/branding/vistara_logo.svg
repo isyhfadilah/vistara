@@ -1,126 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420">
   <defs>
     <linearGradient id="coralWord" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E55637"/>
-      <stop offset="100%" stop-color="#D44A2B"/>
+      <stop offset="0%" stop-color="#E65636"/>
+      <stop offset="100%" stop-color="#D4482A"/>
     </linearGradient>
     <linearGradient id="sunDot" x1="20%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="0%" stop-color="#FCD34D"/>
       <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
 
-  <!-- Warm Alabaster / Clean Cream-White canvas -->
-  <rect width="1200" height="420" fill="#FFFFFF"/>
+  <!-- Pure clean white background -->
+  <rect width="1280" height="420" fill="#FFFFFF"/>
 
-  <g fill="url(#coralWord)">
-    <!-- 1. Custom chunky organic 'v' (plump rounded shoulders & smooth valley curve) -->
-    <path d="M 118 158
-             C 112 140, 126 126, 148 126
-             C 168 126, 178 136, 185 154
-             L 216 236
-             C 220 247, 226 247, 230 236
-             L 260 154
-             C 267 136, 278 126, 298 126
-             C 318 126, 330 140, 323 158
-             L 266 286
-             C 256 308, 240 314, 222 314
-             C 204 314, 188 308, 178 286
-             Z"/>
+  <!-- Centered custom chunky wordmark 'vistara' -->
+  <g transform="translate(8, 12)">
+    <g fill="url(#coralWord)">
+      <!-- 1. Custom chunky organic 'v' -->
+      <path d="M 102 158
+               C 96 140, 110 126, 132 126
+               C 152 126, 162 136, 169 154
+               L 200 236
+               C 204 247, 210 247, 214 236
+               L 244 154
+               C 251 136, 262 126, 282 126
+               C 302 126, 314 140, 307 158
+               L 250 286
+               C 240 308, 224 314, 206 314
+               C 188 314, 172 308, 162 286
+               Z"/>
 
-    <!-- 2. Custom chunky 'i' stem (subtle playful flare at base like 'mello' L) -->
-    <path d="M 344 134
-             L 402 134
-             L 406 308
-             L 338 308
-             Z"/>
+      <!-- 2. Custom chunky 'i' stem with subtle flared base -->
+      <path d="M 330 134
+               L 388 134
+               L 392 308
+               L 324 308
+               Z"/>
 
-    <!-- 3. Playful chunky 's' (juicy rounded curves with slight bounce) -->
-    <path d="M 552 162
-             C 548 134, 520 120, 482 120
-             C 440 120, 412 144, 412 178
-             C 412 214, 438 228, 476 236
-             C 496 240, 504 245, 504 254
-             C 504 263, 494 268, 480 268
-             C 462 268, 452 258, 448 246
-             L 406 258
-             C 414 294, 444 314, 486 314
-             C 534 314, 562 288, 562 250
-             C 562 214, 536 198, 496 190
-             C 476 186, 468 182, 468 174
-             C 468 166, 476 162, 486 162
-             C 500 162, 508 169, 512 178
-             Z"/>
+      <!-- 3. Playful chunky 's' with subtle bounce tilt -->
+      <g transform="rotate(-5, 474, 218)">
+        <path d="M 544 162
+                 C 540 134, 512 120, 474 120
+                 C 432 120, 404 144, 404 178
+                 C 404 214, 430 228, 468 236
+                 C 488 240, 496 245, 496 254
+                 C 496 263, 486 268, 472 268
+                 C 454 268, 444 258, 440 246
+                 L 398 258
+                 C 406 294, 436 314, 478 314
+                 C 526 314, 554 288, 554 250
+                 C 554 214, 528 198, 488 190
+                 C 468 186, 460 182, 460 174
+                 C 460 166, 468 162, 478 162
+                 C 492 162, 500 169, 504 178
+                 Z"/>
+      </g>
 
-    <!-- 4. Bold chunky 't' (tall crisp top, playful crossbar, rounded sweeping foot) -->
-    <path d="M 594 86
-             L 652 86
-             L 652 134
-             L 686 134
-             L 682 178
-             L 652 178
-             L 652 246
-             C 652 260, 659 266, 672 266
-             C 678 266, 684 264, 690 262
-             L 694 306
-             C 682 311, 668 314, 650 314
-             C 610 314, 592 292, 592 252
-             L 592 178
-             L 568 178
-             L 570 134
-             L 592 134
-             Z"/>
+      <!-- 4. Bold chunky 't' with flared top & sweeping rounded foot -->
+      <path d="M 594 86
+               L 652 86
+               L 652 134
+               L 686 134
+               L 682 178
+               L 652 178
+               L 652 246
+               C 652 260, 659 266, 672 266
+               C 678 266, 684 264, 690 262
+               L 694 306
+               C 682 311, 668 314, 650 314
+               C 610 314, 592 292, 592 252
+               L 592 178
+               L 568 178
+               L 570 134
+               L 592 134
+               Z"/>
 
-    <!-- 5. Plump chunky 'a' (round juicy body + tilted expressive counter + flared tail) -->
-    <path fill-rule="evenodd" d="M 806 134
-             L 860 134
-             L 864 308
-             L 808 308
-             L 806 290
-             C 794 306, 774 314, 750 314
-             C 706 314, 676 278, 676 220
-             C 676 162, 708 124, 754 124
-             C 776 124, 794 132, 804 146
-             Z
-             M 770 178
-             C 750 178, 738 196, 738 220
-             C 738 244, 750 260, 770 260
-             C 790 260, 802 244, 802 220
-             C 802 196, 790 178, 770 178
-             Z"/>
+      <!-- 5. Plump chunky 'a' (clean breathing gap after 't') -->
+      <path fill-rule="evenodd" d="M 830 134
+               L 884 134
+               L 888 308
+               L 832 308
+               L 830 290
+               C 818 306, 798 314, 774 314
+               C 730 314, 700 278, 700 220
+               C 700 162, 732 124, 778 124
+               C 800 124, 818 132, 828 146
+               Z
+               M 794 178
+               C 774 178, 762 196, 762 220
+               C 762 244, 774 260, 794 260
+               C 814 260, 826 244, 826 220
+               C 826 196, 814 178, 794 178
+               Z"/>
 
-    <!-- 6. Chunky expressive 'r' (crisp stem + juicy rounded shoulder reaching to 'a') -->
-    <path d="M 880 134
-             L 934 134
-             L 936 156
-             C 946 134, 966 124, 990 124
-             C 996 124, 1002 125, 1008 127
-             L 1000 184
-             C 992 181, 984 180, 976 180
-             C 952 180, 940 194, 940 220
-             L 940 308
-             L 878 308
-             Z"/>
+      <!-- 6. Chunky expressive 'r' -->
+      <path d="M 906 134
+               L 960 134
+               L 962 156
+               C 972 134, 992 124, 1016 124
+               C 1022 124, 1028 125, 1034 127
+               L 1026 184
+               C 1018 181, 1010 180, 1002 180
+               C 978 180, 966 194, 966 220
+               L 966 308
+               L 904 308
+               Z"/>
 
-    <!-- 7. Final plump chunky 'a' -->
-    <path fill-rule="evenodd" d="M 1110 134
-             L 1164 134
-             L 1168 308
-             L 1112 308
-             L 1110 290
-             C 1098 306, 1078 314, 1054 314
-             C 1010 314, 980 278, 980 220
-             C 980 162, 1012 124, 1058 124
-             C 1080 124, 1098 132, 1108 146
-             Z
-             M 1074 178
-             C 1054 178, 1042 196, 1042 220
-             C 1042 244, 1054 260, 1074 260
-             C 1094 260, 1106 244, 1106 220
-             C 1106 196, 1094 178, 1074 178
-             Z"/>
+      <!-- 7. Final plump chunky 'a' (clean gap after 'r') -->
+      <path fill-rule="evenodd" d="M 1164 134
+               L 1218 134
+               L 1222 308
+               L 1166 308
+               L 1164 290
+               C 1152 306, 1132 314, 1108 314
+               C 1064 314, 1034 278, 1034 220
+               C 1034 162, 1066 124, 1112 124
+               C 1134 124, 1152 132, 1162 146
+               Z
+               M 1128 178
+               C 1108 178, 1096 196, 1096 220
+               C 1096 244, 1108 260, 1128 260
+               C 1148 260, 1160 244, 1160 220
+               C 1160 196, 1148 178, 1128 178
+               Z"/>
+    </g>
+
+    <!-- Signature Golden Sun dot on 'i' -->
+    <circle cx="359" cy="90" r="30" fill="url(#sunDot)"/>
   </g>
-
-  <!-- Signature Golden Sun dot on 'i' (the travel spark!) -->
-  <circle cx="373" cy="92" r="30" fill="url(#sunDot)"/>
 </svg>
