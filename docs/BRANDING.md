@@ -17,7 +17,38 @@ Panduan identitas visual dan UX untuk aplikasi mobile **Vistara** (katalog desti
 
 ---
 
-## 2. Palet Warna (Terracotta Coral & Warm Neutral)
+## 2. Asal Muasal, Filosofi, & Panduan UI/UX Logo
+
+### Asal Muasal Nama & Konsep
+Logo **Vistara** lahir dari dua akar makna:
+- **Vista + Nusantara:** *Vista* (berasal dari bahasa Italia/Latin *videre*) berarti pemandangan atau panorama yang membentang luas; digabung dengan *Nusantara* sebagai representasi destinasi wisata Indonesia.
+- **Vistāra (Sanskerta):** Bermakna *hamparan luas* dan *eksplorasi*, menggambarkan semangat menemukan tempat-tempat baru untuk dikunjungi.
+
+Dari gagasan tersebut, logo dirancang sebagai satu kesatuan simbol sederhana yang merangkum pengalaman wisata dari darat, laut, hingga kehangatan perjalanan.
+
+### Makna Setiap Elemen Logo
+
+| Elemen | Makna |
+|---|---|
+| **Monogram "V" Geometris** | Inisial **Vistara** sekaligus simbol *jendela pandangan (vista)* yang terbuka ke atas—melambangkan keterbukaan, ruang yang lega, dan perspektif baru saat berwisata. |
+| **Gunung Kembar di Dalam "V"** | Merepresentasikan destinasi alam daratan, pegunungan, dan bentang alam Nusantara. |
+| **Matahari Terbit (*Golden Amber*)** | Melambangkan awal perjalanan baru, semangat liburan, serta kehangatan pengalaman pengguna. |
+| **Gelombang Ombak di Bawah "V"** | Merepresentasikan wisata bahari/pantai Indonesia sekaligus alur pencarian hingga reservasi kunjungan yang mengalir mulus (*seamless*). |
+| **Terracotta Coral (`#D95D39`)** | Warna hangat khas senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
+| **Warm Charcoal (`#1C1917`)** | Memberi keseimbangan modern, tegas, dan terpercaya pada tipografi wordmark **Vistara**. |
+
+### Aset & Aturan UI/UX Logo
+- **App Icon (1:1):** [`assets/branding/vistara_app_icon.png`](../assets/branding/vistara_app_icon.png) — digunakan untuk launcher Android, favicon web, dan ikon profil/login (`72 × 72 px` dengan radius `18 px`).
+- **Logo Horizontal (Lockup):** [`assets/branding/vistara_logo.png`](../assets/branding/vistara_logo.png) — digunakan pada splash screen, halaman landing/dokumen presentasi, atau header lebar di latar putih bersih (`#FFFFFF`).
+- **Clear Space (Ruang Aman):** Beri jarak kosong minimal sebesar **25% tinggi emblem** di sekeliling logo agar tidak terasa sesak.
+- **Ukuran Minimum:** App icon tetap terbaca jelas hingga `24 × 24 px` (favicon `16–32 px`); logo horizontal sebaiknya minimal lebar `120 px` agar tipografi tetap tajam.
+- **Do's & Don'ts:**
+  - **Gunakan** logo horizontal di latar putih/terang agar kontras wordmark tetap tinggi.
+  - **Jangan** meregangkan (*stretch*), memutar, menambahkan drop shadow berat, atau mengganti warna emblem di luar palet resmi Vistara.
+
+---
+
+## 3. Palet Warna (Terracotta Coral & Warm Neutral)
 
 Dipilih berdasarkan prinsip UX aplikasi wisata: foto destinasi (yang didominasi biru langit/laut & hijau alam) menjadi pusat perhatian di atas latar netral hangat, sementara tombol aksi utama berwarna Terracotta Coral kontras secara alami tanpa bentrok dengan warna status reservasi.
 
