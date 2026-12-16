@@ -37,9 +37,19 @@ Dari gagasan tersebut, logo dirancang sebagai **Custom Travel Wordmark (`vistara
 | **Monogram App Icon `vi`** | Diambil langsung dari huruf `v` + `i` (dengan Pin Destinasi & lengkung rute) sehingga 100% seragam antara logo utama, favicon web, dan ikon launcher Android. |
 | **Terracotta Coral (`#D95D39`) & Golden Amber (`#F59E0B`)** | Kehangatan senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
 
-### Aset & Aturan UI/UX Logo
-- **App Icon (1:1):** [`assets/branding/vistara_app_icon.png`](../assets/branding/vistara_app_icon.png) — digunakan untuk launcher Android, favicon web, dan ikon profil/login (`72 × 72 px` dengan radius `18 px`).
-- **Logo Horizontal (Lockup):** [`assets/branding/vistara_logo.png`](../assets/branding/vistara_logo.png) — digunakan pada splash screen, halaman landing/dokumen presentasi, atau header lebar di latar putih bersih (`#FFFFFF`).
+### Aset & Varian Logo (SVG + PNG)
+
+| Varian | File | Kegunaan |
+|---|---|---|
+| **Primary Light** | [`vistara_logo.png`](../assets/branding/vistara_logo.png) · [`.svg`](../assets/branding/vistara_logo.svg) | Penggunaan utama di latar putih/terang |
+| **Dark Surface** | [`vistara_logo_dark.png`](../assets/branding/vistara_logo_dark.png) · [`.svg`](../assets/branding/vistara_logo_dark.svg) | Dark mode, footer gelap, slide presentasi gelap |
+| **Brand Solid (Coral)** | [`vistara_logo_coral.png`](../assets/branding/vistara_logo_coral.png) · [`.svg`](../assets/branding/vistara_logo_coral.svg) | Splash screen, banner promo, cover presentasi |
+| **Monochrome Dark** | [`vistara_logo_mono_dark.png`](../assets/branding/vistara_logo_mono_dark.png) · [`.svg`](../assets/branding/vistara_logo_mono_dark.svg) | Dokumen formal, cetak hitam-putih, watermark |
+| **Wordmark + Tagline** | [`vistara_logo_tagline.png`](../assets/branding/vistara_logo_tagline.png) · [`.svg`](../assets/branding/vistara_logo_tagline.svg) | Halaman login, onboarding, cover proposal/slide |
+| **App Icon Primary (`vi`)** | [`vistara_app_icon.png`](../assets/branding/vistara_app_icon.png) · [`.svg`](../assets/branding/vistara_app_icon.svg) | Launcher Android, favicon web, profil utama |
+| **App Icon Light (`vi`)** | [`vistara_app_icon_light.png`](../assets/branding/vistara_app_icon_light.png) · [`.svg`](../assets/branding/vistara_app_icon_light.svg) | Badge kecil di AppBar, avatar di atas foto gelap |
+
+### Aturan UI/UX Logo
 - **Clear Space (Ruang Aman):** Beri jarak kosong minimal sebesar **25% tinggi emblem** di sekeliling logo agar tidak terasa sesak.
 - **Ukuran Minimum:** App icon tetap terbaca jelas hingga `24 × 24 px` (favicon `16–32 px`); logo horizontal sebaiknya minimal lebar `120 px` agar tipografi tetap tajam.
 - **Do's & Don'ts:**
