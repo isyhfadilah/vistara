@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Warm Terracotta Coral background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E56A43"/>
+      <stop offset="55%" stop-color="#D95D39"/>
+      <stop offset="100%" stop-color="#B54020"/>
+    </linearGradient>
+
+    <!-- Subtle warm radial glow behind the sun -->
+    <radialGradient id="warmGlow" cx="50%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D95D39" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Golden Sand to Amber sun gradient -->
+    <linearGradient id="sunGrad" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <!-- Back ribbon fold shading -->
+    <linearGradient id="ribbonBack" x1="0%" y1="100%" x2="85%" y2="10%">
+      <stop offset="0%" stop-color="#F7C9B8"/>
+      <stop offset="32%" stop-color="#FFF4F0"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <!-- Front ribbon crisp white with subtle warm edge -->
+    <linearGradient id="ribbonFront" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#FFFDFC"/>
+      <stop offset="100%" stop-color="#FCE7DF"/>
+    </linearGradient>
+
+    <!-- Subtle soft drop shadow for depth -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#7C2510" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed Terracotta background -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" fill="url(#warmGlow)"/>
+
+  <!-- Crafted Interlocking Ribbon V + Horizon Sun -->
+  <g filter="url(#softShadow)">
+    <!-- Warm rising sun nested in the upper horizon space -->
+    <circle cx="256" cy="176" r="46" fill="url(#sunGrad)"/>
+
+    <!-- Right ascending ribbon (back fold) — sweeps from apex upward like a soaring wing/horizon -->
+    <path d="M 232 356
+             C 246 382, 268 386, 286 356
+             L 394 170
+             C 406 148, 396 126, 372 126
+             C 356 126, 344 134, 336 148
+             L 256 286
+             Z"
+          fill="url(#ribbonBack)"/>
+
+    <!-- Left descending ribbon (front sweep) — flows smoothly into the sculpted V apex -->
+    <path d="M 140 126
+             C 116 126, 106 148, 118 170
+             L 228 362
+             C 242 386, 270 386, 284 362
+             L 304 328
+             C 288 344, 266 340, 254 318
+             L 176 148
+             C 168 134, 156 126, 140 126
+             Z"
+          fill="url(#ribbonFront)"/>
+
+    <!-- Subtle horizon accent arc cradling the apex -->
+    <path d="M 196 410
+             Q 256 392 316 410"
+          fill="none"
+          stroke="#FDE68A"
+          stroke-width="11"
+          stroke-linecap="round"
+          opacity="0.9"/>
+  </g>
+</svg>

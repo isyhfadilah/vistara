@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <!-- Terracotta Coral front ribbon gradient -->
+    <linearGradient id="logoFront" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#E56A43"/>
+      <stop offset="65%" stop-color="#D95D39"/>
+      <stop offset="100%" stop-color="#C24927"/>
+    </linearGradient>
+
+    <!-- Deep Terracotta back fold ribbon gradient -->
+    <linearGradient id="logoBack" x1="0%" y1="100%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#9A3418"/>
+      <stop offset="45%" stop-color="#C84E2B"/>
+      <stop offset="100%" stop-color="#E56A43"/>
+    </linearGradient>
+
+    <!-- Golden Sand to Amber sun gradient -->
+    <linearGradient id="logoSun" x1="20%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp pure white background -->
+  <rect width="1200" height="420" fill="#FFFFFF"/>
+
+  <!-- Exact same Interlocking Ribbon V + Horizon Sun emblem (scaled & positioned left) -->
+  <g transform="translate(150, 32) scale(0.695)">
+    <!-- Warm rising sun -->
+    <circle cx="256" cy="176" r="46" fill="url(#logoSun)"/>
+
+    <!-- Right ascending ribbon (back fold) -->
+    <path d="M 232 356
+             C 246 382, 268 386, 286 356
+             L 394 170
+             C 406 148, 396 126, 372 126
+             C 356 126, 344 134, 336 148
+             L 256 286
+             Z"
+          fill="url(#logoBack)"/>
+
+    <!-- Left descending ribbon (front sweep) -->
+    <path d="M 140 126
+             C 116 126, 106 148, 118 170
+             L 228 362
+             C 242 386, 270 386, 284 362
+             L 304 328
+             C 288 344, 266 340, 254 318
+             L 176 148
+             C 168 134, 156 126, 140 126
+             Z"
+          fill="url(#logoFront)"/>
+
+    <!-- Subtle horizon accent arc -->
+    <path d="M 196 410
+             Q 256 392 316 410"
+          fill="none"
+          stroke="url(#logoSun)"
+          stroke-width="11"
+          stroke-linecap="round"/>
+  </g>
+
+  <!-- Bold modern geometric wordmark -->
+  <text x="488" y="256"
+        font-family="'Segoe UI', 'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif"
+        font-size="152"
+        font-weight="700"
+        letter-spacing="-3.5"
+        fill="#1C1917">Vistara</text>
+</svg>
