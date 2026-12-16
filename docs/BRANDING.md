@@ -24,17 +24,16 @@ Logo **Vistara** lahir dari dua akar makna:
 - **Vista + Nusantara:** *Vista* (berasal dari bahasa Italia/Latin *videre*) berarti pemandangan atau panorama yang membentang luas; digabung dengan *Nusantara* sebagai representasi destinasi wisata Indonesia.
 - **Vistāra (Sanskerta):** Bermakna *hamparan luas* dan *eksplorasi*, menggambarkan semangat menemukan tempat-tempat baru untuk dikunjungi.
 
-Dari gagasan tersebut, logo dirancang sebagai **Custom Wordmark (`vistara`)** tanpa emblem terpisah—memainkan karakter tipografi tebal (*chunky display*), kurva ramah, dan satu aksen titik matahari emas pada huruf **`i`** agar langsung ikonik, hangat, dan mudah diingat oleh pengguna.
+Dari gagasan tersebut, logo dirancang sebagai **Custom Geometric Wordmark (`vistara`)** tanpa emblem terpisah—memadukan proporsi huruf *rounded geometric* yang lega (*clean & airy*), ujung garis lembut, dan satu aksen titik matahari emas pada huruf **`i`** agar langsung ikonik, hangat, dan mudah diingat sebagai aplikasi wisata modern.
 
 ### Makna Setiap Elemen Wordmark
 
 | Elemen | Makna |
 |---|---|
-| **Tipografi *Lowercase* `vistara` yang Tebal & Membulat** | Menghilangkan kesan kaku; memberi rasa akrab, modern, dan penuh energi liburan seperti brand gaya hidup & travel kontemporer. |
-| **Huruf `v` Membulat Halus** | Melambangkan lembah cakrawala terbuka (*vista*) dan keluwesan perjalanan. |
+| **Tipografi *Lowercase* `vistara` yang Lega & Membulat** | Mencerminkan gaya UI *Clean & Airy Modern*—terasa ramah, ringan, tidak kaku, dan nyaman dibaca di berbagai ukuran layar. |
+| **Huruf `v` Terbuka Lebar (*Wide Horizon*)** | Melambangkan bentang cakrawala luas (*vista*) dan keterbukaan untuk menjelajahi destinasi baru. |
 | **Titik Emas di Atas Huruf `i` (*Golden Sun Dot*)** | Menjadi *focal point* ikonik di dalam kata—melambangkan **matahari senja/terbit** sekaligus **titik pin destinasi tujuan**. |
-| **Huruf `s` Miring Ringan (*Playful Bounce*)** | Memberi ritme dinamis seperti alur jalan wisata yang seru dan tidak monoton. |
-| **Batang `i` & `t` Melebar Halus (*Subtle Flare*)** | Menjaga keseimbangan antara gaya *playful* dengan kesan kokoh, rapi, dan dapat dipercaya. |
+| **Ruang Dalam Huruf (*Open Counters*) yang Lega pada `s`, `a`, `r`** | Memberi kesan lapang seperti udara terbuka saat berlibur, sekaligus menjaga keterbacaan (*legibility*) tetap tajam di ukuran kecil. |
 | **Monogram App Icon `vi`** | Diambil langsung dari dua huruf pertama wordmark (`v` + `i` bertitik emas) sehingga 100% seragam antara nama aplikasi, favicon web, dan ikon launcher Android. |
 | **Terracotta Coral (`#D95D39`)** | Warna hangat khas senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
 
