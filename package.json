@@ -1,0 +1,7 @@
+{
+  "name": "mobile-community-tools",
+  "private": true,
+  "scripts": {
+    "commit": "bun run scripts/auto-commit.ts"
+  }
+}
