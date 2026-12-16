@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Palet warna resmi brand Vistara (Terracotta Coral & Warm Neutral — Clean & Airy Modern).
+/// Palet warna Vistara — Modern Editorial Minimalist (90% Crisp Neutral, 10% Terracotta Accent).
 abstract final class AppColors {
-  // Primary & Accent
+  // Brand Accent (digunakan secara terukur untuk CTA, logo, dan aksen aktif)
   static const primary = Color(0xFFD95D39); // Terracotta Coral
   static const primaryDark = Color(0xFFB84423); // Deep Terracotta
-  static const primarySoft = Color(0xFFFDECE6); // Warm Blush
+  static const primarySoft = Color(0xFFFDF0EB); // Subtle Blush
 
-  static const secondary = Color(0xFFD97706); // Golden Sand
-  static const secondarySoft = Color(0xFFFEF3C7); // Warm Cream
+  static const secondary = Color(0xFFF59E0B); // Warm Amber (pin accent)
+  static const secondarySoft = Color(0xFFFEF3C7);
 
-  // Warm Neutrals
-  static const background = Color(0xFFFAFAF9); // Warm Alabaster
+  // Crisp Modern Neutrals (Zinc-inspired)
+  static const background = Color(0xFFFFFFFF); // Pure White Canvas
   static const surface = Color(0xFFFFFFFF); // Pure White
-  static const surfaceSubtle = Color(0xFFF5F5F4); // Warm Stone
-  static const border = Color(0xFFE7E5E4); // Stone Border
+  static const surfaceSubtle = Color(0xFFF4F4F5); // Zinc 100
+  static const border = Color(0xFFE4E4E7); // Zinc 200
 
-  static const textPrimary = Color(0xFF1C1917); // Warm Charcoal
-  static const textSecondary = Color(0xFF57534E); // Stone Gray
-  static const textMuted = Color(0xFFA8A29E); // Muted Stone
+  static const textPrimary = Color(0xFF111111); // Crisp Ink
+  static const textSecondary = Color(0xFF71717A); // Zinc 500
+  static const textMuted = Color(0xFFA1A1AA); // Zinc 400
 
   // Semantic Status
   static const success = Color(0xFF10B981);
@@ -65,28 +65,32 @@ abstract final class AppTheme {
       headlineLarge: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
+        letterSpacing: -0.8,
+        height: 1.15,
         color: AppColors.textPrimary,
       ),
       headlineMedium: TextStyle(
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.3,
+        letterSpacing: -0.5,
+        height: 1.2,
         color: AppColors.textPrimary,
       ),
       titleLarge: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w600,
+        letterSpacing: -0.3,
         color: AppColors.textPrimary,
       ),
       titleMedium: TextStyle(
-        fontSize: 16,
+        fontSize: 15,
         fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
         color: AppColors.textPrimary,
       ),
       bodyLarge: TextStyle(
         fontSize: 15,
-        height: 1.5,
+        height: 1.55,
         color: AppColors.textPrimary,
       ),
       bodyMedium: TextStyle(
@@ -97,6 +101,7 @@ abstract final class AppTheme {
       labelLarge: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
+        letterSpacing: -0.1,
       ),
       labelSmall: TextStyle(
         fontSize: 12,
@@ -115,11 +120,12 @@ abstract final class AppTheme {
         foregroundColor: AppColors.textPrimary,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontSize: 18,
+          fontSize: 17,
           fontWeight: FontWeight.w600,
+          letterSpacing: -0.3,
           color: AppColors.textPrimary,
         ),
       ),
@@ -135,21 +141,21 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: AppColors.surfaceSubtle,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: const TextStyle(color: AppColors.textMuted),
         labelStyle: const TextStyle(color: AppColors.textSecondary),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.6),
+          borderSide: const BorderSide(color: AppColors.textPrimary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -157,7 +163,7 @@ abstract final class AppTheme {
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.6),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -165,19 +171,20 @@ abstract final class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
           textStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
+            letterSpacing: -0.1,
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: AppColors.textPrimary,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           side: const BorderSide(color: AppColors.border),
@@ -192,7 +199,7 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceSubtle,
-        selectedColor: AppColors.primarySoft,
+        selectedColor: AppColors.textPrimary,
         side: BorderSide.none,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(999),
