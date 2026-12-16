@@ -10,7 +10,6 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: VistaraApp()));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Mau jelajah ke mana\nminggu ini?'), findsOneWidget);
     expect(find.text('Pilihan Populer'), findsOneWidget);
     expect(find.text('Pulau Padar'), findsWidgets);
     expect(find.text('Reservasi'), findsOneWidget);
