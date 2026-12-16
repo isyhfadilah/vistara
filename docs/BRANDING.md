@@ -24,16 +24,15 @@ Logo **Vistara** lahir dari dua akar makna:
 - **Vista + Nusantara:** *Vista* (berasal dari bahasa Italia/Latin *videre*) berarti pemandangan atau panorama yang membentang luas; digabung dengan *Nusantara* sebagai representasi destinasi wisata Indonesia.
 - **Vistāra (Sanskerta):** Bermakna *hamparan luas* dan *eksplorasi*, menggambarkan semangat menemukan tempat-tempat baru untuk dikunjungi.
 
-Dari gagasan tersebut, logo dirancang sebagai satu kesatuan simbol sederhana yang merangkum pengalaman wisata dari darat, laut, hingga kehangatan perjalanan.
+Dari gagasan tersebut, logo dirancang sangat minimalis—hanya terdiri dari **2 bentuk geometris sederhana** (satu garis **"V"** membulat + satu **lingkaran hangat** di tengahnya) agar langsung dikenali dalam hitungan detik, tajam di ukuran sekecil apa pun (`16 px` favicon hingga `512 px`), dan mudah diingat oleh pengguna.
 
 ### Makna Setiap Elemen Logo
 
 | Elemen | Makna |
 |---|---|
-| **Monogram "V" Geometris** | Inisial **Vistara** sekaligus simbol *jendela pandangan (vista)* yang terbuka ke atas—melambangkan keterbukaan, ruang yang lega, dan perspektif baru saat berwisata. |
-| **Gunung Kembar di Dalam "V"** | Merepresentasikan destinasi alam daratan, pegunungan, dan bentang alam Nusantara. |
-| **Matahari Terbit (*Golden Amber*)** | Melambangkan awal perjalanan baru, semangat liburan, serta kehangatan pengalaman pengguna. |
-| **Gelombang Ombak di Bawah "V"** | Merepresentasikan wisata bahari/pantai Indonesia sekaligus alur pencarian hingga reservasi kunjungan yang mengalir mulus (*seamless*). |
+| **Garis "V" Membulat (*Single Stroke*)** | Inisial **Vistara** sekaligus simbol *jendela cakrawala (vista)* dan lembah yang terbuka ke atas—melambangkan ruang eksplorasi yang lega serta keramahan. Sudut bawahnya yang membulat juga menyerupai ujung *location pin* destinasi. |
+| **Lingkaran Hangat di Tengah (*Sun / Point*)** | Melambangkan **matahari terbit** (awal perjalanan baru & semangat liburan) sekaligus **titik fokus destinasi** yang ingin dituju. |
+| **Siluet Keseluruhan (V + Lingkaran)** | Secara visual juga membentuk siluet abstrak **orang yang merentangkan tangan dengan gembira**—menggambarkan kebebasan dan kebahagiaan saat berwisata. |
 | **Terracotta Coral (`#D95D39`)** | Warna hangat khas senja dan keramahan lokal; secara UX kontras secara alami terhadap foto wisata yang didominasi biru langit/laut dan hijau alam. |
 | **Warm Charcoal (`#1C1917`)** | Memberi keseimbangan modern, tegas, dan terpercaya pada tipografi wordmark **Vistara**. |
 
