@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Palet warna resmi brand Vistara (Ocean Blue & Coral — Clean & Airy Modern).
+/// Palet warna resmi brand Vistara (Terracotta Coral & Warm Neutral — Clean & Airy Modern).
 abstract final class AppColors {
   // Primary & Accent
-  static const primary = Color(0xFF0284C7); // Ocean Blue
-  static const primaryDark = Color(0xFF0369A1); // Deep Ocean
-  static const primarySoft = Color(0xFFE0F2FE); // Sky Mist
+  static const primary = Color(0xFFD95D39); // Terracotta Coral
+  static const primaryDark = Color(0xFFB84423); // Deep Terracotta
+  static const primarySoft = Color(0xFFFDECE6); // Warm Blush
 
-  static const secondary = Color(0xFFF97316); // Warm Coral
-  static const secondarySoft = Color(0xFFFFEDD5); // Peach Tint
+  static const secondary = Color(0xFFD97706); // Golden Sand
+  static const secondarySoft = Color(0xFFFEF3C7); // Warm Cream
 
-  // Neutrals
-  static const background = Color(0xFFF8FAFC); // Cloud White
+  // Warm Neutrals
+  static const background = Color(0xFFFAFAF9); // Warm Alabaster
   static const surface = Color(0xFFFFFFFF); // Pure White
-  static const surfaceSubtle = Color(0xFFF1F5F9); // Soft Slate
-  static const border = Color(0xFFE2E8F0); // Mist Border
+  static const surfaceSubtle = Color(0xFFF5F5F4); // Warm Stone
+  static const border = Color(0xFFE7E5E4); // Stone Border
 
-  static const textPrimary = Color(0xFF0F172A); // Deep Slate
-  static const textSecondary = Color(0xFF475569); // Slate Gray
-  static const textMuted = Color(0xFF94A3B8); // Cool Gray
+  static const textPrimary = Color(0xFF1C1917); // Warm Charcoal
+  static const textSecondary = Color(0xFF57534E); // Stone Gray
+  static const textMuted = Color(0xFFA8A29E); // Muted Stone
 
   // Semantic Status
   static const success = Color(0xFF10B981);
@@ -29,7 +29,7 @@ abstract final class AppColors {
   static const warningSoft = Color(0xFFFEF3C7);
   static const warningText = Color(0xFF92400E);
 
-  static const error = Color(0xFFEF4444);
+  static const error = Color(0xFFDC2626);
   static const errorSoft = Color(0xFFFEE2E2);
   static const errorText = Color(0xFF991B1B);
 
