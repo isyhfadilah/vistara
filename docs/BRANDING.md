@@ -85,7 +85,7 @@ Dipilih berdasarkan prinsip UX aplikasi wisata: foto destinasi (yang didominasi 
 
 ---
 
-## 3. Tipografi
+## 4. Tipografi
 
 Gunakan gaya sans-serif modern yang bersih dan mudah dipindai.
 
@@ -102,7 +102,7 @@ Gunakan gaya sans-serif modern yang bersih dan mudah dipindai.
 
 ---
 
-## 4. Layout, Spacing, & Radius
+## 5. Layout, Spacing, & Radius
 
 - **Grid & Spacing:** Gunakan kelipatan `4 px` (`4, 8, 12, 16, 20, 24, 32`).
 - **Margin Halaman:** `16 px` untuk mobile standar, `20–24 px` untuk halaman form/login.
@@ -115,7 +115,7 @@ Gunakan gaya sans-serif modern yang bersih dan mudah dipindai.
 
 ---
 
-## 5. Prinsip UI/UX Vistara
+## 6. Prinsip UI/UX Vistara
 
 1. **Photo-First untuk Destinasi:** Foto destinasi menjadi fokus utama kartu (rasio `16:10` atau `4:3`, sudut membulat halus, dengan placeholder loading & fallback ikon jika gambar gagal dimuat).
 2. **Satu Aksi Utama per Layar:** Gunakan **Terracotta Coral** (`FilledButton`) untuk aksi utama seperti *Masuk* atau *Buat Reservasi* agar langsung mencolok di antara foto alam.
@@ -124,7 +124,7 @@ Gunakan gaya sans-serif modern yang bersih dan mudah dipindai.
 
 ---
 
-## 6. Tone of Voice (Copywriting)
+## 7. Tone of Voice (Copywriting)
 
 Gunakan bahasa Indonesia yang **ramah, ringkas, dan langsung ke aksi**:
 
@@ -134,6 +134,6 @@ Gunakan bahasa Indonesia yang **ramah, ringkas, dan langsung ke aksi**:
 
 ---
 
-## 7. Implementasi di Kode
+## 8. Implementasi di Kode
 
 Semua token warna, tipografi, dan komponen tema diatur terpusat di [`lib/app/theme/app_theme.dart`](../lib/app/theme/app_theme.dart). Hindari menulis hex warna secara *hardcode* langsung di dalam widget; gunakan `Theme.of(context).colorScheme`, `Theme.of(context).textTheme`, atau konstanta `AppColors`.
