@@ -20,7 +20,7 @@ class LoginPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text('Vistara', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
                   const SizedBox(height: 8),
-                  const Text('Masuk untuk mulai menjelajahi destinasi.', textAlign: TextAlign.center),
+                  const Text('Jelajah destinasi, atur kunjunganmu.', textAlign: TextAlign.center),
                   const SizedBox(height: 32),
                   const TextField(
                     keyboardType: TextInputType.emailAddress,
