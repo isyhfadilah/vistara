@@ -6,6 +6,8 @@ class Destination {
     required this.price,
     required this.description,
     this.imageUrl,
+    this.category = 'Alam',
+    this.isFeatured = false,
   });
 
   final String id;
@@ -14,6 +16,8 @@ class Destination {
   final int price;
   final String description;
   final String? imageUrl;
+  final String category;
+  final bool isFeatured;
 }
 
 String formatRupiah(int amount) {
