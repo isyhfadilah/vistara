@@ -1,0 +1,25 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+*.iml
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Generated platform files / local config
+android/local.properties
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
