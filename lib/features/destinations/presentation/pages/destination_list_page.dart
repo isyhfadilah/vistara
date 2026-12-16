@@ -5,9 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/providers/reservations_provider.dart';
+import '../../domain/destination.dart';
 import '../providers/destinations_provider.dart';
-import '../widgets/destination_card.dart';
-import '../widgets/featured_destination_card.dart';
+import '../widgets/bento_destination_tile.dart';
+import '../widgets/immersive_hero_header.dart';
 
 class DestinationListPage extends ConsumerStatefulWidget {
   const DestinationListPage({super.key});
@@ -26,14 +27,12 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
     super.dispose();
   }
 
-  IconData _categoryIcon(String category) => switch (category) {
-        'Semua' => Icons.grid_view_rounded,
-        'Gunung' => Icons.terrain_outlined,
-        'Pantai' => Icons.waves_rounded,
-        'Budaya' => Icons.temple_hindu_outlined,
-        'Disimpan' => Icons.favorite_border_rounded,
-        _ => Icons.explore_outlined,
-      };
+  void _openDetail(Destination dest) {
+    context.pushNamed(
+      'destination-detail',
+      pathParameters: {'id': dest.id},
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,423 +50,448 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
         )
         .length;
 
-    final showFeatured = query.trim().isEmpty && selectedCategory == 'Semua';
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        bottom: false,
-        child: CustomScrollView(
-          slivers: [
-            // 1. Crisp Pure-White Minimalist Header + Clean Search Pill
-            SliverToBoxAdapter(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1120),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Image.asset(
-                              'assets/branding/vistara_logo.png',
-                              height: 30,
-                              fit: BoxFit.contain,
-                            ),
-                            Tooltip(
-                              message: 'Reservasi aktif',
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(999),
-                                onTap: () => context.goNamed('reservations'),
-                                child: Stack(
-                                  clipBehavior: Clip.none,
-                                  children: [
-                                    Container(
-                                      width: 40,
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: AppColors.border,
-                                        ),
-                                      ),
-                                      child: const Icon(
-                                        Icons.confirmation_number_outlined,
-                                        size: 19,
-                                        color: AppColors.textPrimary,
-                                      ),
-                                    ),
-                                    if (activeReservationCount > 0)
-                                      Positioned(
-                                        right: -1,
-                                        top: -1,
-                                        child: Container(
-                                          width: 18,
-                                          height: 18,
-                                          alignment: Alignment.center,
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.primary,
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: Text(
-                                            '$activeReservationCount',
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
+      body: CustomScrollView(
+        slivers: [
+          // 1. Immersive Full-Bleed Cinematic Hero + Floating Search Pill
+          SliverToBoxAdapter(
+            child: ImmersiveHeroHeader(
+              featured: featured,
+              activeReservationCount: activeReservationCount,
+              searchController: _searchController,
+              searchQuery: query,
+              onSearchChanged: (value) =>
+                  ref.read(destinationSearchProvider.notifier).update(value),
+              onClearSearch: () {
+                _searchController.clear();
+                ref.read(destinationSearchProvider.notifier).clear();
+              },
+              onTapReservations: () => context.goNamed('reservations'),
+              onTapDestination: _openDetail,
+            ),
+          ),
+
+          // 2. Editorial Category Selector (High-Contrast Ink Pills)
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1120),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 6),
+                  child: Row(
+                    children: [
+                      for (final category in destinationCategories) ...[
+                        _EditorialFilterChip(
+                          label: category,
+                          selected: selectedCategory == category,
+                          onTap: () => ref
+                              .read(destinationCategoryProvider.notifier)
+                              .select(category),
                         ),
-                        const SizedBox(height: 18),
-                        // Minimalist Airbnb-style elevated search bar
-                        Container(
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(color: AppColors.border),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.05),
-                                blurRadius: 12,
-                                offset: const Offset(0, 3),
-                              ),
-                            ],
-                          ),
-                          child: TextField(
-                            controller: _searchController,
-                            onChanged: (value) => ref
-                                .read(destinationSearchProvider.notifier)
-                                .update(value),
-                            style: textTheme.bodyLarge?.copyWith(fontSize: 14),
-                            decoration: InputDecoration(
-                              hintText: 'Cari destinasi, kota, atau wisata...',
-                              hintStyle: textTheme.bodyMedium?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                              border: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              filled: false,
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 14,
-                              ),
-                              prefixIcon: const Padding(
-                                padding: EdgeInsets.only(left: 14, right: 8),
-                                child: Icon(
-                                  Icons.search_rounded,
-                                  size: 21,
-                                  color: AppColors.textPrimary,
-                                ),
-                              ),
-                              prefixIconConstraints: const BoxConstraints(
-                                minWidth: 44,
-                                minHeight: 24,
-                              ),
-                              suffixIcon: query.isEmpty
-                                  ? null
-                                  : IconButton(
-                                      tooltip: 'Hapus pencarian',
-                                      onPressed: () {
-                                        _searchController.clear();
-                                        ref
-                                            .read(
-                                              destinationSearchProvider
-                                                  .notifier,
-                                            )
-                                            .clear();
-                                      },
-                                      icon: const Icon(
-                                        Icons.close_rounded,
-                                        size: 18,
-                                        color: AppColors.textSecondary,
-                                      ),
-                                    ),
-                            ),
-                          ),
-                        ),
+                        const SizedBox(width: 10),
                       ],
-                    ),
+                    ],
                   ),
                 ),
               ),
             ),
+          ),
 
-            // 2. Minimalist Underline Category Strip (no clunky pill boxes)
-            SliverToBoxAdapter(
-              child: Container(
-                decoration: const BoxDecoration(
-                  border: Border(bottom: BorderSide(color: AppColors.border)),
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1120),
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Row(
+          // 3. Editorial Section Heading
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1120),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          for (final category in destinationCategories) ...[
-                            _CategoryTab(
-                              label: category,
-                              icon: _categoryIcon(category),
-                              selected: selectedCategory == category,
-                              onTap: () => ref
-                                  .read(destinationCategoryProvider.notifier)
-                                  .select(category),
+                          Text(
+                            'KURASI NUSANTARA',
+                            style: textTheme.labelSmall?.copyWith(
+                              color: AppColors.primary,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.4,
                             ),
-                            const SizedBox(width: 26),
-                          ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            selectedCategory == 'Semua'
+                                ? 'Jelajah Destinasi'
+                                : 'Destinasi $selectedCategory',
+                            style: textTheme.headlineMedium,
+                          ),
                         ],
                       ),
-                    ),
+                      Text(
+                        '${destinations.length} tempat',
+                        style: textTheme.bodyMedium,
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
+          ),
 
-            // 3. Restrained Editorial Spotlight Section
-            if (showFeatured && featured.isNotEmpty)
-              SliverToBoxAdapter(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1120),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 22, 20, 14),
-                          child: Text(
-                            'Pilihan Populer',
-                            style: textTheme.titleLarge,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 224,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            itemCount: featured.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 14),
-                            itemBuilder: (context, index) {
-                              final item = featured[index];
-                              return FeaturedDestinationCard(
-                                destination: item,
-                                isSaved: savedIds.contains(item.id),
-                                onTap: () => context.pushNamed(
-                                  'destination-detail',
-                                  pathParameters: {'id': item.id},
-                                ),
-                                onToggleSave: () => ref
-                                    .read(savedDestinationsProvider.notifier)
-                                    .toggle(item.id),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
+          // 4. Asymmetric Magazine Bento Grid (or Empty State)
+          if (destinations.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(32, 32, 32, 110),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        selectedCategory == 'Disimpan'
+                            ? Icons.favorite_border_rounded
+                            : Icons.search_off_rounded,
+                        size: 38,
+                        color: AppColors.textMuted,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        selectedCategory == 'Disimpan'
+                            ? 'Belum ada destinasi disimpan'
+                            : 'Destinasi tidak ditemukan',
+                        style: textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        selectedCategory == 'Disimpan'
+                            ? 'Ketuk ikon hati pada foto destinasi untuk menyimpannya.'
+                            : 'Coba kata kunci lain atau lihat semua destinasi.',
+                        style: textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      OutlinedButton(
+                        onPressed: () {
+                          _searchController.clear();
+                          ref.read(destinationSearchProvider.notifier).clear();
+                          ref
+                              .read(destinationCategoryProvider.notifier)
+                              .select('Semua');
+                        },
+                        child: const Text('Reset Filter'),
+                      ),
+                    ],
                   ),
                 ),
               ),
-
-            // 4. Clean Section Header
+            )
+          else
             SliverToBoxAdapter(
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1120),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 26, 20, 14),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          selectedCategory == 'Semua'
-                              ? 'Jelajah Destinasi'
-                              : selectedCategory,
-                          style: textTheme.titleLarge,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          '(${destinations.length})',
-                          style: textTheme.bodyMedium,
-                        ),
-                      ],
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 108),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final isWide = constraints.maxWidth >= 700;
+                        return isWide
+                            ? _DesktopBentoGrid(
+                                items: destinations,
+                                savedIds: savedIds,
+                                onTap: _openDetail,
+                                onToggleSave: (id) => ref
+                                    .read(savedDestinationsProvider.notifier)
+                                    .toggle(id),
+                              )
+                            : _MobileBentoGrid(
+                                items: destinations,
+                                savedIds: savedIds,
+                                onTap: _openDetail,
+                                onToggleSave: (id) => ref
+                                    .read(savedDestinationsProvider.notifier)
+                                    .toggle(id),
+                              );
+                      },
                     ),
                   ),
                 ),
               ),
             ),
-
-            // 5. Borderless Photo-First Grid or Minimal Empty State
-            if (destinations.isEmpty)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          selectedCategory == 'Disimpan'
-                              ? Icons.favorite_border_rounded
-                              : Icons.search_off_rounded,
-                          size: 36,
-                          color: AppColors.textMuted,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          selectedCategory == 'Disimpan'
-                              ? 'Belum ada destinasi disimpan'
-                              : 'Destinasi tidak ditemukan',
-                          style: textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          selectedCategory == 'Disimpan'
-                              ? 'Ketuk ikon hati pada foto destinasi untuk menyimpannya.'
-                              : 'Coba kata kunci lain atau lihat semua destinasi.',
-                          style: textTheme.bodyMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        OutlinedButton(
-                          onPressed: () {
-                            _searchController.clear();
-                            ref
-                                .read(destinationSearchProvider.notifier)
-                                .clear();
-                            ref
-                                .read(destinationCategoryProvider.notifier)
-                                .select('Semua');
-                          },
-                          child: const Text('Reset Filter'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              )
-            else
-              SliverToBoxAdapter(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1120),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 36),
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final width = constraints.maxWidth;
-                          final crossAxisCount = width >= 920
-                              ? 4
-                              : width >= 620
-                                  ? 3
-                                  : width >= 380
-                                      ? 2
-                                      : 1;
-                          final itemWidth =
-                              (width - (crossAxisCount - 1) * 18) /
-                                  crossAxisCount;
-                          final photoHeight = itemWidth * 3 / 4;
-                          final totalHeight = photoHeight + 86;
-
-                          return GridView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: destinations.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: crossAxisCount,
-                              mainAxisSpacing: 26,
-                              crossAxisSpacing: 18,
-                              mainAxisExtent: totalHeight,
-                            ),
-                            itemBuilder: (context, index) {
-                              final item = destinations[index];
-                              return DestinationCard(
-                                destination: item,
-                                isSaved: savedIds.contains(item.id),
-                                onTap: () => context.pushNamed(
-                                  'destination-detail',
-                                  pathParameters: {'id': item.id},
-                                ),
-                                onToggleSave: () => ref
-                                    .read(savedDestinationsProvider.notifier)
-                                    .toggle(item.id),
-                              );
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        ],
       ),
     );
   }
 }
 
-class _CategoryTab extends StatelessWidget {
-  const _CategoryTab({
+/// Asymmetric Bento Grid untuk layar lebar (Desktop/Tablet):
+/// Tiap blok 3 item membentuk komposisi 60/40 bergantian (kiri besar → kanan 2 tumpuk, lalu sebaliknya).
+class _DesktopBentoGrid extends StatelessWidget {
+  const _DesktopBentoGrid({
+    required this.items,
+    required this.savedIds,
+    required this.onTap,
+    required this.onToggleSave,
+  });
+
+  final List<Destination> items;
+  final Set<String> savedIds;
+  final ValueChanged<Destination> onTap;
+  final ValueChanged<String> onToggleSave;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    var i = 0;
+    var blockIndex = 0;
+
+    while (i < items.length) {
+      final remaining = items.length - i;
+
+      if (remaining >= 3) {
+        final a = items[i];
+        final b = items[i + 1];
+        final c = items[i + 2];
+        final reversed = blockIndex.isOdd;
+
+        final largeTile = Expanded(
+          flex: 3,
+          child: BentoDestinationTile(
+            destination: a,
+            isSaved: savedIds.contains(a.id),
+            variant: BentoTileVariant.large,
+            height: 416,
+            onTap: () => onTap(a),
+            onToggleSave: () => onToggleSave(a.id),
+          ),
+        );
+
+        final stackedTiles = Expanded(
+          flex: 2,
+          child: Column(
+            children: [
+              BentoDestinationTile(
+                destination: b,
+                isSaved: savedIds.contains(b.id),
+                variant: BentoTileVariant.compact,
+                height: 200,
+                onTap: () => onTap(b),
+                onToggleSave: () => onToggleSave(b.id),
+              ),
+              const SizedBox(height: 16),
+              BentoDestinationTile(
+                destination: c,
+                isSaved: savedIds.contains(c.id),
+                variant: BentoTileVariant.compact,
+                height: 200,
+                onTap: () => onTap(c),
+                onToggleSave: () => onToggleSave(c.id),
+              ),
+            ],
+          ),
+        );
+
+        rows.add(
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: reversed
+                ? [stackedTiles, const SizedBox(width: 16), largeTile]
+                : [largeTile, const SizedBox(width: 16), stackedTiles],
+          ),
+        );
+        i += 3;
+        blockIndex++;
+      } else if (remaining == 2) {
+        final a = items[i];
+        final b = items[i + 1];
+        rows.add(
+          Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: BentoDestinationTile(
+                  destination: a,
+                  isSaved: savedIds.contains(a.id),
+                  variant: BentoTileVariant.wide,
+                  height: 280,
+                  onTap: () => onTap(a),
+                  onToggleSave: () => onToggleSave(a.id),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                flex: 2,
+                child: BentoDestinationTile(
+                  destination: b,
+                  isSaved: savedIds.contains(b.id),
+                  variant: BentoTileVariant.compact,
+                  height: 280,
+                  onTap: () => onTap(b),
+                  onToggleSave: () => onToggleSave(b.id),
+                ),
+              ),
+            ],
+          ),
+        );
+        i += 2;
+      } else {
+        final a = items[i];
+        rows.add(
+          BentoDestinationTile(
+            destination: a,
+            isSaved: savedIds.contains(a.id),
+            variant: BentoTileVariant.wide,
+            height: 280,
+            onTap: () => onTap(a),
+            onToggleSave: () => onToggleSave(a.id),
+          ),
+        );
+        i += 1;
+      }
+
+      if (i < items.length) {
+        rows.add(const SizedBox(height: 16));
+      }
+    }
+
+    return Column(children: rows);
+  }
+}
+
+/// Asymmetric Bento Grid untuk layar Mobile:
+/// 1 kartu lebar panoramik → diikuti 2 kartu berdampingan → berulang.
+class _MobileBentoGrid extends StatelessWidget {
+  const _MobileBentoGrid({
+    required this.items,
+    required this.savedIds,
+    required this.onTap,
+    required this.onToggleSave,
+  });
+
+  final List<Destination> items;
+  final Set<String> savedIds;
+  final ValueChanged<Destination> onTap;
+  final ValueChanged<String> onToggleSave;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    var i = 0;
+
+    while (i < items.length) {
+      final first = items[i];
+      rows.add(
+        BentoDestinationTile(
+          destination: first,
+          isSaved: savedIds.contains(first.id),
+          variant: BentoTileVariant.wide,
+          height: 240,
+          onTap: () => onTap(first),
+          onToggleSave: () => onToggleSave(first.id),
+        ),
+      );
+      i++;
+
+      if (i < items.length) {
+        rows.add(const SizedBox(height: 14));
+        if (i + 1 < items.length) {
+          final left = items[i];
+          final right = items[i + 1];
+          rows.add(
+            Row(
+              children: [
+                Expanded(
+                  child: BentoDestinationTile(
+                    destination: left,
+                    isSaved: savedIds.contains(left.id),
+                    variant: BentoTileVariant.compact,
+                    height: 210,
+                    onTap: () => onTap(left),
+                    onToggleSave: () => onToggleSave(left.id),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: BentoDestinationTile(
+                    destination: right,
+                    isSaved: savedIds.contains(right.id),
+                    variant: BentoTileVariant.compact,
+                    height: 210,
+                    onTap: () => onTap(right),
+                    onToggleSave: () => onToggleSave(right.id),
+                  ),
+                ),
+              ],
+            ),
+          );
+          i += 2;
+        } else {
+          final single = items[i];
+          rows.add(
+            BentoDestinationTile(
+              destination: single,
+              isSaved: savedIds.contains(single.id),
+              variant: BentoTileVariant.wide,
+              height: 220,
+              onTap: () => onTap(single),
+              onToggleSave: () => onToggleSave(single.id),
+            ),
+          );
+          i++;
+        }
+      }
+
+      if (i < items.length) {
+        rows.add(const SizedBox(height: 14));
+      }
+    }
+
+    return Column(children: rows);
+  }
+}
+
+class _EditorialFilterChip extends StatelessWidget {
+  const _EditorialFilterChip({
     required this.label,
-    required this.icon,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
-  final IconData icon;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.textPrimary : AppColors.textSecondary;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        padding: const EdgeInsets.only(top: 6, bottom: 10),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: selected ? AppColors.textPrimary : Colors.transparent,
-              width: 2,
+    return Material(
+      color: selected ? AppColors.textPrimary : AppColors.surface,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected ? AppColors.textPrimary : AppColors.border,
             ),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 22, color: color),
-            const SizedBox(height: 5),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                color: color,
-              ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? Colors.white : AppColors.textPrimary,
             ),
-          ],
+          ),
         ),
       ),
     );
