@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="lightCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2623D"/>
+      <stop offset="100%" stop-color="#C94A26"/>
+    </linearGradient>
+    <linearGradient id="lightPin" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Alabaster light background -->
+  <rect width="512" height="512" fill="#FAFAF9"/>
+
+  <g transform="translate(24, 58) scale(1.0)">
+    <path d="M 86 146 C 81 134, 90 124, 104 124 C 116 124, 123 130, 129 142 L 178 244 C 181 250, 185 250, 188 244 L 237 138 C 244 124, 252 116, 264 116 C 277 116, 284 126, 278 140 L 205 280 C 198 293, 191 298, 183 298 C 175 298, 168 293, 161 280 Z"
+          fill="url(#lightCoral)"/>
+    <path d="M 310 144 C 310 134, 318 126, 328 126 C 338 126, 346 134, 346 144 L 346 276 C 346 286, 338 294, 328 294 C 318 294, 310 286, 310 276 Z"
+          fill="url(#lightCoral)"/>
+    <path fill-rule="evenodd" fill="url(#lightPin)"
+          d="M 328 22 C 304 22, 286 40, 286 64 C 286 92, 319 116, 326 121 C 327 122, 329 122, 330 121 C 337 116, 370 92, 370 64 C 370 40, 352 22, 328 22 Z M 328 48 C 337 48, 344 55, 344 64 C 344 73, 337 80, 328 80 C 319 80, 312 73, 312 64 C 312 55, 319 48, 328 48 Z"/>
+    <path d="M 183 324 Q 256 350 328 324" fill="none" stroke="url(#lightPin)" stroke-width="11" stroke-linecap="round"/>
+  </g>
+</svg>
