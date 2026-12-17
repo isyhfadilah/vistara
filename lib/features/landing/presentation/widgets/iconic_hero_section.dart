@@ -550,7 +550,7 @@ class _EditorialChapterTabState extends State<_EditorialChapterTab> {
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.0,
                       color: active
-                          ? const Color(0xFFFFB499)
+                          ? const Color(0xFF7DD3FC)
                           : Colors.white.withValues(alpha: 0.55),
                     ),
                   ),

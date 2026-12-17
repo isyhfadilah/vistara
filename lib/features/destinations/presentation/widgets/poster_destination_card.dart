@@ -224,7 +224,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: AppTypography.microLabel(
-                                          color: const Color(0xFFFFB499),
+                                          color: const Color(0xFF7DD3FC),
                                         ).copyWith(
                                           shadows: const [
                                             Shadow(

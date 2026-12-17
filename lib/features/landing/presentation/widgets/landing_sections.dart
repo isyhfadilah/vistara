@@ -460,7 +460,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                 text: 'tanpa menunggu nanti.',
                 style: AppTypography.sectionAccent(
                   isDesktop: isDesktop,
-                  color: const Color(0xFFFFE4D6),
+                  color: const Color(0xFFBAE6FD),
                 ),
               ),
             ],
@@ -629,7 +629,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.4,
-                            color: Color(0xFFFFC7B0),
+                            color: Color(0xFFBAE6FD),
                             shadows: [
                               Shadow(
                                 color: Color(0xB3000000),
@@ -1180,7 +1180,7 @@ class EditorialDarkFooter extends StatelessWidget {
                           TextButton(
                             onPressed: onLogin,
                             style: TextButton.styleFrom(
-                              foregroundColor: const Color(0xFFFFB499),
+                              foregroundColor: const Color(0xFF7DD3FC),
                             ),
                             child: const Text('Masuk'),
                           ),
@@ -1227,7 +1227,7 @@ class _DarkFooterColumn extends StatelessWidget {
             fontSize: 11,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.6,
-            color: Color(0xFFFFB499),
+            color: Color(0xFF7DD3FC),
           ),
         ),
         const SizedBox(height: 14),

@@ -104,7 +104,7 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [AppColors.primary, AppColors.primaryDark],
+                  colors: [AppColors.primary, AppColors.secondary],
                 ),
               ),
               child: SafeArea(
