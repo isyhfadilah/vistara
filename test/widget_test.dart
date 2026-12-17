@@ -84,7 +84,12 @@ void main() {
     );
     expect(find.text('Konfirmasi Reservasi'), findsNothing);
 
-    // Setelah klik Masuk, langsung diarahkan ke form reservasi tujuan
+    // Isi email & password lalu klik Masuk, langsung diarahkan ke form reservasi tujuan
+    await tester.enterText(
+      find.byType(TextFormField).at(0),
+      'user4@community.test',
+    );
+    await tester.enterText(find.byType(TextFormField).at(1), 'password123');
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
 
