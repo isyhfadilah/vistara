@@ -114,16 +114,17 @@ Gunakan pairing editorial majalah perjalanan: **Instrument Serif** (*display & i
 
 ---
 
-## 5. Layout, Spacing, & Gaya Komponen (Soft Pill & Borderless)
+## 5. Layout, Spacing, & Radius Konsisten (`AppSpacing` & `AppRadius`)
 
-- **Grid & Spacing:** Gunakan kelipatan `4 px` (`4, 8, 12, 16, 20, 24, 32`). Jarak antar section minimal `64–88 px` di desktop (`44–56 px` di mobile).
-- **Margin Halaman:** `20 px` untuk mobile, `28 px` untuk desktop (dengan batas konten `maxWidth: 1120`).
-- **Border Radius (`AppRadius`):**
-  - Tombol aksi, search bar, chip, & badge: `999 px` (*soft pill*)
-  - Kartu foto *borderless* & destinasi: `20–24 px`
-  - Kontainer section / showcase / CTA banner: `28–32 px`
-  - Input form standar: `14 px`
-- **Elevation & Permukaan:** Hindari "kotak di dalam kotak" dan shadow berat. Utamakan kartu foto *borderless* di atas kanvas bersih `#FFFFFF` dan permukaan halus `#F4F4F5` tanpa tumpukan border.
+- **Grid & Spacing (`AppSpacing`):** Gunakan skala kelipatan `4 px` (`xs: 4`, `sm: 8`, `md: 12`, `lg: 16`, `xl: 24`, `xxl: 32`, `xxxl: 48`).
+- **Jarak Antar Section:** `96 px` di desktop, `64 px` di mobile (`AppSpacing.sectionY`).
+- **Margin Halaman & Lebar Maksimum:** `40 px` di desktop, `20 px` di mobile (`AppSpacing.pageX`), dengan batas konten `1200 px` (`AppSpacing.maxContentWidth`).
+- **Border Radius (`AppRadius` — 4 Tier Konsisten):**
+  - `sm (12 px)`: Input form, kontrol dalam kartu, kotak *stepper*.
+  - `md (16 px)`: Foto editorial (*Story Spread*), *inner glass dock* pada kartu poster.
+  - `lg (22 px)`: Kartu destinasi utama (`PosterDestinationCard`), *Vistara Boarding Pass*.
+  - `pill (999 px)`: Tombol aksi, *search bar*, chip, & badge status.
+- **Elevation & Permukaan:** Gunakan kanvas hangat **Warm Paper (`#FAF7F2`)** dan permukaan **Warm Sand (`#F2ECE3`)** dengan *ambient shadow* lembut yang konsisten.
 
 ---
 
