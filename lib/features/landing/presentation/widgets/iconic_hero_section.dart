@@ -255,9 +255,9 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
                       AppSpacing.pageX(isDesktop),
-                      isDesktop ? AppSpacing.xl : AppSpacing.lg,
+                      isDesktop ? AppSpacing.lg : AppSpacing.lg,
                       AppSpacing.pageX(isDesktop),
-                      isDesktop ? 84 : 64,
+                      isDesktop ? 64 : 56,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -307,14 +307,14 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                           ],
                         ),
 
-                        SizedBox(height: isDesktop ? 40 : 28),
+                        SizedBox(height: isDesktop ? 28 : 24),
 
                         // Vertical Centered Hero Body (baik Desktop maupun Mobile)
                         heroHeaderContent,
-                        SizedBox(height: isDesktop ? 44 : 28),
+                        SizedBox(height: isDesktop ? 32 : 26),
                         ConstrainedBox(
                           constraints: BoxConstraints(
-                            maxWidth: isDesktop ? 740 : double.infinity,
+                            maxWidth: isDesktop ? 1080 : double.infinity,
                           ),
                           child: fannedCardDeck,
                         ),
@@ -358,7 +358,7 @@ class _FannedDestinationDeck extends StatelessWidget {
     final count = items.length;
     final prevIndex = (activeIndex - 1 + count) % count;
     final nextIndex = (activeIndex + 1) % count;
-    final deckHeight = isDesktop ? 370.0 : 290.0;
+    final deckHeight = isDesktop ? 340.0 : 280.0;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -370,20 +370,20 @@ class _FannedDestinationDeck extends StatelessWidget {
             alignment: Alignment.center,
             clipBehavior: Clip.none,
             children: [
-              // Back-Left Peeking Card
+              // Back-Left Peeking Card (wide panoramic spread on desktop)
               if (count >= 3)
                 Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 110 : 22,
+                      horizontal: isDesktop ? 250 : 22,
                       vertical: 14,
                     ),
                     child: Transform.translate(
-                      offset: Offset(isDesktop ? -104 : -22, 12),
+                      offset: Offset(isDesktop ? -235 : -22, 12),
                       child: Transform.rotate(
-                        angle: -0.075,
+                        angle: isDesktop ? -0.055 : -0.075,
                         child: Transform.scale(
-                          scale: 0.88,
+                          scale: 0.90,
                           child: _DeckCardItem(
                             destination: items[prevIndex],
                             isFront: false,
@@ -395,18 +395,18 @@ class _FannedDestinationDeck extends StatelessWidget {
                   ),
                 ),
 
-              // Back-Right Peeking Card
+              // Back-Right Peeking Card (wide panoramic spread on desktop)
               if (count >= 2)
                 Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 110 : 22,
+                      horizontal: isDesktop ? 250 : 22,
                       vertical: 14,
                     ),
                     child: Transform.translate(
-                      offset: Offset(isDesktop ? 104 : 24, 10),
+                      offset: Offset(isDesktop ? 235 : 24, 12),
                       child: Transform.rotate(
-                        angle: 0.08,
+                        angle: isDesktop ? 0.055 : 0.08,
                         child: Transform.scale(
                           scale: 0.90,
                           child: _DeckCardItem(
@@ -424,8 +424,8 @@ class _FannedDestinationDeck extends StatelessWidget {
               Positioned.fill(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: isDesktop ? 104 : 18,
-                    vertical: 6,
+                    horizontal: isDesktop ? 230 : 18,
+                    vertical: 4,
                   ),
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 380),
