@@ -17,98 +17,174 @@ class ReservationListPage extends ConsumerWidget {
     final reservations = ref.watch(filteredReservationsProvider);
     final activeFilter = ref.watch(reservationFilterProvider);
     final textTheme = Theme.of(context).textTheme;
+    final isDesktop = MediaQuery.sizeOf(context).width >= 820;
+    final pageX = AppSpacing.pageX(isDesktop);
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 20,
-        title: const Text('Reservasi Saya'),
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                child: Row(
-                  children: [
-                    _FilterChip(
-                      label: 'Semua',
-                      selected: activeFilter == null,
-                      onSelected: () => ref
-                          .read(reservationFilterProvider.notifier)
-                          .select(null),
-                    ),
-                    const SizedBox(width: 8),
-                    for (final status in ReservationStatus.values) ...[
-                      _FilterChip(
-                        label: status.label,
-                        selected: activeFilter == status,
-                        onSelected: () => ref
-                            .read(reservationFilterProvider.notifier)
-                            .select(status),
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                  ],
-                ),
-              ),
-              Expanded(
-                child: reservations.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(32),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: const BoxDecoration(
-                                  color: AppColors.primarySoft,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.confirmation_number_outlined,
-                                  size: 36,
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                'Belum ada reservasi',
-                                style: textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                'Yuk, pilih destinasi favoritmu dan jadwalkan kunjungan!',
-                                style: textTheme.bodyMedium,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 16),
-                              FilledButton(
-                                onPressed: () => context.goNamed('destinations'),
-                                child: const Text('Jelajah Destinasi'),
-                              ),
-                            ],
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        top: !isDesktop,
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 920),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Editorial Header
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    pageX,
+                    isDesktop ? AppSpacing.xxxl : AppSpacing.xl,
+                    pageX,
+                    AppSpacing.lg,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 24,
+                            height: 2.5,
+                            color: AppColors.primary,
                           ),
-                        ),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-                        itemCount: reservations.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          final item = reservations[index];
-                          return _ReservationCard(
-                            reservation: item,
-                            onTap: () => _showDetail(context, item),
-                          );
-                        },
+                          const SizedBox(width: 10),
+                          const Text(
+                            'TIKET & RIWAYAT',
+                            style: AppTypography.eyebrow,
+                          ),
+                        ],
                       ),
-              ),
-            ],
+                      const SizedBox(height: AppSpacing.md),
+                      Text.rich(
+                        TextSpan(
+                          style: AppTypography.displaySection(
+                            isDesktop: isDesktop,
+                          ),
+                          children: [
+                            const TextSpan(text: 'Reservasi '),
+                            TextSpan(
+                              text: 'saya.',
+                              style: AppTypography.sectionAccent(
+                                isDesktop: isDesktop,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Terracotta Underline Status Tabs
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: pageX),
+                  child: Container(
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: AppColors.border),
+                      ),
+                    ),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          _StatusUnderlineTab(
+                            label: 'Semua',
+                            selected: activeFilter == null,
+                            onTap: () => ref
+                                .read(reservationFilterProvider.notifier)
+                                .select(null),
+                          ),
+                          const SizedBox(width: 24),
+                          for (final status in ReservationStatus.values) ...[
+                            _StatusUnderlineTab(
+                              label: status.label,
+                              selected: activeFilter == status,
+                              onTap: () => ref
+                                  .read(reservationFilterProvider.notifier)
+                                  .select(status),
+                            ),
+                            const SizedBox(width: 24),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+
+                // Reservation List or Empty State
+                Expanded(
+                  child: reservations.isEmpty
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.xxl),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(AppSpacing.lg),
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.primarySoft,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.confirmation_number_outlined,
+                                    size: 34,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.lg),
+                                Text(
+                                  'Belum ada reservasi',
+                                  style: textTheme.titleMedium,
+                                ),
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  'Yuk, pilih destinasi favoritmu dan jadwalkan kunjungan!',
+                                  style: textTheme.bodyMedium,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: AppSpacing.lg),
+                                FilledButton.icon(
+                                  onPressed: () =>
+                                      context.goNamed('destinations'),
+                                  icon: const Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 18,
+                                  ),
+                                  iconAlignment: IconAlignment.end,
+                                  label: const Text('Jelajah Destinasi'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : ListView.separated(
+                          padding: EdgeInsets.fromLTRB(
+                            pageX,
+                            AppSpacing.xs,
+                            pageX,
+                            AppSpacing.xxl,
+                          ),
+                          itemCount: reservations.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: AppSpacing.md),
+                          itemBuilder: (context, index) {
+                            final item = reservations[index];
+                            return _ReservationPassCard(
+                              reservation: item,
+                              onTap: () => _showDetail(context, item),
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -121,14 +197,21 @@ class ReservationListPage extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.lg),
+        ),
       ),
       builder: (context) {
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.xs,
+              AppSpacing.xl,
+              AppSpacing.xl,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,39 +221,39 @@ class ReservationListPage extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         reservation.destinationName,
-                        style: textTheme.titleLarge,
+                        style: AppTypography.cardTitle(
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: AppSpacing.sm),
                     ReservationStatusBadge(status: reservation.status),
                   ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   reservation.destinationLocation,
                   style: textTheme.bodyMedium,
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
-                  child: Divider(),
-                ),
+                const Divider(height: AppSpacing.xxl),
                 _DetailRow(label: 'Kode Reservasi', value: reservation.id),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.md),
                 _DetailRow(
                   label: 'Jadwal Kunjungan',
                   value: formatDateIndo(reservation.visitDate),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.md),
                 _DetailRow(
                   label: 'Jumlah Pengunjung',
                   value: '${reservation.people} orang',
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.md),
                 _DetailRow(
                   label: 'Estimasi Total',
                   value: formatRupiah(reservation.totalPrice),
                   highlight: true,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSpacing.xl),
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
@@ -187,34 +270,48 @@ class ReservationListPage extends ConsumerWidget {
   }
 }
 
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({
+class _StatusUnderlineTab extends StatelessWidget {
+  const _StatusUnderlineTab({
     required this.label,
     required this.selected,
-    required this.onSelected,
+    required this.onTap,
   });
 
   final String label;
   final bool selected;
-  final VoidCallback onSelected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ChoiceChip(
-      label: Text(label),
-      selected: selected,
-      onSelected: (_) => onSelected(),
-      showCheckmark: false,
-      labelStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: selected ? AppColors.primaryDark : AppColors.textSecondary,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+    return InkWell(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.only(bottom: 12, top: 4),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: selected ? AppColors.primary : Colors.transparent,
+              width: 2.5,
+            ),
           ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? AppColors.textPrimary : AppColors.textSecondary,
+          ),
+        ),
+      ),
     );
   }
 }
 
-class _ReservationCard extends StatelessWidget {
-  const _ReservationCard({
+class _ReservationPassCard extends StatelessWidget {
+  const _ReservationPassCard({
     required this.reservation,
     required this.onTap,
   });
@@ -226,24 +323,29 @@ class _ReservationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Card(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.border),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 child: SizedBox(
-                  width: 78,
-                  height: 78,
+                  width: 82,
+                  height: 82,
                   child: reservation.destinationImageUrl != null
                       ? CachedNetworkImage(
                           imageUrl: reservation.destinationImageUrl!,
                           fit: BoxFit.cover,
-                          errorWidget: (_, __, ___) => Container(
+                          errorWidget: (_, _, _) => Container(
                             color: AppColors.primarySoft,
                             child: const Icon(
                               Icons.landscape_outlined,
@@ -260,7 +362,7 @@ class _ReservationCard extends StatelessWidget {
                         ),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,19 +374,21 @@ class _ReservationCard extends StatelessWidget {
                             reservation.destinationName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: textTheme.titleMedium,
+                            style: AppTypography.cardTitle(
+                              color: AppColors.textPrimary,
+                            ).copyWith(fontSize: 21),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.sm),
                         ReservationStatusBadge(status: reservation.status),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AppSpacing.xs),
                     Row(
                       children: [
                         const Icon(
                           Icons.calendar_today_outlined,
-                          size: 14,
+                          size: 13.5,
                           color: AppColors.textMuted,
                         ),
                         const SizedBox(width: 6),
@@ -298,7 +402,7 @@ class _ReservationCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AppSpacing.sm),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -308,7 +412,7 @@ class _ReservationCard extends StatelessWidget {
                         ),
                         Text(
                           formatRupiah(reservation.totalPrice),
-                          style: textTheme.labelLarge?.copyWith(
+                          style: AppTypography.priceMedium(
                             color: AppColors.primary,
                           ),
                         ),
@@ -341,17 +445,14 @@ class _DetailRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: textTheme.bodyMedium),
+        Expanded(child: Text(label, style: textTheme.bodyMedium)),
+        const SizedBox(width: AppSpacing.md),
         Text(
           value,
           style: highlight
-              ? textTheme.titleMedium?.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
-                )
-              : textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+              ? AppTypography.priceLarge().copyWith(fontSize: 18)
+              : AppTypography.priceMedium(),
         ),
       ],
     );

@@ -35,12 +35,12 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
   }
 
   DateTime get _combinedVisitDate => DateTime(
-        _selectedDate.year,
-        _selectedDate.month,
-        _selectedDate.day,
-        _selectedTime.hour,
-        _selectedTime.minute,
-      );
+    _selectedDate.year,
+    _selectedDate.month,
+    _selectedDate.day,
+    _selectedTime.hour,
+    _selectedTime.minute,
+  );
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
@@ -68,10 +68,10 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
 
   void _submit(Destination destination) {
     ref.read(reservationsProvider.notifier).createReservation(
-          destination: destination,
-          visitDate: _combinedVisitDate,
-          people: _people,
-        );
+      destination: destination,
+      visitDate: _combinedVisitDate,
+      people: _people,
+    );
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -85,9 +85,11 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
   Widget build(BuildContext context) {
     final destination = ref.watch(destinationByIdProvider(widget.destinationId));
     final textTheme = Theme.of(context).textTheme;
+    final isDesktop = MediaQuery.sizeOf(context).width >= 820;
 
     if (destination == null) {
       return Scaffold(
+        backgroundColor: AppColors.background,
         appBar: AppBar(title: const Text('Buat Reservasi')),
         body: Center(
           child: FilledButton(
@@ -101,161 +103,244 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
     final totalPrice = destination.price * _people;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Buat Reservasi')),
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.background,
+        title: const Text('Buat Reservasi'),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Row(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: SizedBox(
-                            width: 72,
-                            height: 72,
-                            child: destination.imageUrl != null
-                                ? CachedNetworkImage(
-                                    imageUrl: destination.imageUrl!,
-                                    fit: BoxFit.cover,
-                                    errorWidget: (_, __, ___) => Container(
-                                      color: AppColors.primarySoft,
-                                      child: const Icon(
-                                        Icons.landscape_outlined,
-                                        color: AppColors.primary,
-                                      ),
-                                    ),
-                                  )
-                                : Container(
-                                    color: AppColors.primarySoft,
-                                    child: const Icon(
-                                      Icons.landscape_outlined,
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.pageX(false),
+              AppSpacing.lg,
+              AppSpacing.pageX(false),
+              AppSpacing.xxxl,
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // 1. Vistara Pass Photo Header Strip
+                  ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(AppRadius.lg),
+                    ),
+                    child: SizedBox(
+                      height: 150,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (destination.imageUrl != null)
+                            CachedNetworkImage(
+                              imageUrl: destination.imageUrl!,
+                              fit: BoxFit.cover,
+                              errorWidget: (_, _, _) =>
+                                  Container(color: AppColors.darkCanvas),
+                            )
+                          else
+                            Container(color: AppColors.darkCanvas),
+                          const DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                stops: [0.0, 0.45, 1.0],
+                                colors: [
+                                  Color(0x66161311),
+                                  Color(0x33161311),
+                                  Color(0xE0161311),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                destination.name,
-                                style: textTheme.titleMedium,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                          Positioned(
+                            top: AppSpacing.md,
+                            left: AppSpacing.lg,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                destination.location,
-                                style: textTheme.bodyMedium,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${formatRupiah(destination.price)} / orang',
-                                style: textTheme.labelLarge?.copyWith(
-                                  color: AppColors.primary,
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.45),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.pill,
+                                ),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.25),
                                 ),
                               ),
-                            ],
+                              child: const Text(
+                                'VISTARA PASS',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.5,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                          Positioned(
+                            left: AppSpacing.lg,
+                            right: AppSpacing.lg,
+                            bottom: AppSpacing.lg,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  destination.location.toUpperCase(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.microLabel(
+                                    color: const Color(0xFFFFB499),
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  destination.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.cardTitle(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                Text('Jadwal Kunjungan', style: textTheme.titleMedium),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _pickDate,
-                        icon: const Icon(Icons.calendar_today_outlined, size: 18),
-                        label: Text(
-                          '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                        ),
-                      ),
+
+                  // 2. Form Controls
+                  Padding(
+                    padding: EdgeInsets.all(
+                      isDesktop ? AppSpacing.xl : AppSpacing.lg,
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _pickTime,
-                        icon: const Icon(Icons.schedule_outlined, size: 18),
-                        label: Text(_selectedTime.format(context)),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Dipilih: ${formatDateIndo(_combinedVisitDate)}',
-                  style: textTheme.labelSmall,
-                ),
-                const SizedBox(height: 24),
-                Text('Jumlah Pengunjung', style: textTheme.titleMedium),
-                const SizedBox(height: 10),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
-                    ),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        Text(
+                          'JADWAL KUNJUNGAN',
+                          style: AppTypography.microLabel(),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: _pickDate,
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.sm,
+                                    ),
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.calendar_today_outlined,
+                                  size: 17,
+                                ),
+                                label: Text(
+                                  '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: _pickTime,
+                                style: OutlinedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.sm,
+                                    ),
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.schedule_outlined,
+                                  size: 17,
+                                ),
+                                label: Text(_selectedTime.format(context)),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          'Dipilih: ${formatDateIndo(_combinedVisitDate)}',
+                          style: textTheme.labelSmall,
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+
+                        // Visitor Stepper
+                        Text(
+                          'JUMLAH PENGUNJUNG',
+                          style: AppTypography.microLabel(),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.lg,
+                            AppSpacing.md,
+                            AppSpacing.md,
+                            AppSpacing.md,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceSubtle,
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                          ),
+                          child: Row(
                             children: [
-                              Text('Pengunjung', style: textTheme.bodyLarge),
-                              Text(
-                                'Minimal 1, maksimal 100 orang',
-                                style: textTheme.labelSmall,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Pengunjung',
+                                      style: textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      'Fleksibel 1–100 orang',
+                                      style: textTheme.labelSmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              _PassStepperButton(
+                                icon: Icons.remove_rounded,
+                                onPressed: _people > 1
+                                    ? () => setState(() => _people--)
+                                    : null,
+                              ),
+                              SizedBox(
+                                width: 38,
+                                child: Text(
+                                  '$_people',
+                                  textAlign: TextAlign.center,
+                                  style: textTheme.titleLarge,
+                                ),
+                              ),
+                              _PassStepperButton(
+                                icon: Icons.add_rounded,
+                                primary: true,
+                                onPressed: _people < 100
+                                    ? () => setState(() => _people++)
+                                    : null,
                               ),
                             ],
                           ),
                         ),
-                        IconButton.outlined(
-                          onPressed: _people > 1
-                              ? () => setState(() => _people--)
-                              : null,
-                          icon: const Icon(Icons.remove_rounded),
-                        ),
-                        SizedBox(
-                          width: 44,
-                          child: Text(
-                            '$_people',
-                            textAlign: TextAlign.center,
-                            style: textTheme.titleLarge,
-                          ),
-                        ),
-                        IconButton.outlined(
-                          onPressed: _people < 100
-                              ? () => setState(() => _people++)
-                              : null,
-                          icon: const Icon(Icons.add_rounded),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Card(
-                  color: AppColors.surfaceSubtle,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
+                        const Divider(height: AppSpacing.xxl),
+
+                        // Summary
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -265,41 +350,83 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
                             ),
                             Text(
                               formatRupiah(totalPrice),
-                              style: textTheme.bodyLarge,
+                              style: AppTypography.priceMedium(),
                             ),
                           ],
                         ),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 12),
-                          child: Divider(),
-                        ),
+                        const SizedBox(height: AppSpacing.md),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Estimasi Total',
-                              style: textTheme.titleMedium,
+                            Expanded(
+                              child: Text(
+                                'ESTIMASI TOTAL',
+                                style: AppTypography.microLabel(),
+                              ),
                             ),
                             Text(
                               formatRupiah(totalPrice),
-                              style: textTheme.titleLarge?.copyWith(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
+                              style: AppTypography.priceLarge(),
                             ),
                           ],
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        FilledButton.icon(
+                          onPressed: () => _submit(destination),
+                          icon: const Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 18,
+                          ),
+                          iconAlignment: IconAlignment.end,
+                          label: const Text('Konfirmasi Reservasi'),
                         ),
                       ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: () => _submit(destination),
-                  child: const Text('Konfirmasi Reservasi'),
-                ),
-              ],
+                ],
+              ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PassStepperButton extends StatelessWidget {
+  const _PassStepperButton({
+    required this.icon,
+    required this.onPressed,
+    this.primary = false,
+  });
+
+  final IconData icon;
+  final VoidCallback? onPressed;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null;
+    return Material(
+      color: !enabled
+          ? AppColors.border
+          : primary
+          ? AppColors.primary
+          : Colors.white,
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onPressed,
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Icon(
+            icon,
+            size: 18,
+            color: !enabled
+                ? AppColors.textMuted
+                : primary
+                ? Colors.white
+                : AppColors.textPrimary,
           ),
         ),
       ),
