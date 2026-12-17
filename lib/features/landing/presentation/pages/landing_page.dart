@@ -16,6 +16,8 @@ class LandingPage extends ConsumerStatefulWidget {
 
 class _LandingPageState extends ConsumerState<LandingPage> {
   final _heroSearchController = TextEditingController();
+  final _storyKey = GlobalKey();
+  final _galleryKey = GlobalKey();
 
   @override
   void dispose() {
@@ -23,8 +25,26 @@ class _LandingPageState extends ConsumerState<LandingPage> {
     super.dispose();
   }
 
+  void _scrollToSection(GlobalKey key) {
+    final targetContext = key.currentContext;
+    if (targetContext == null) return;
+    Scrollable.ensureVisible(
+      targetContext,
+      duration: const Duration(milliseconds: 600),
+      curve: Curves.easeInOutCubic,
+      alignment: 0.04,
+    );
+  }
+
   void _submitSearch([String? customQuery]) {
     final query = (customQuery ?? _heroSearchController.text).trim();
+    if (query.isEmpty) {
+      // Tanpa kata kunci: arahkan user menelusuri konten Landing Page ke bawah
+      _scrollToSection(
+        _storyKey.currentContext != null ? _storyKey : _galleryKey,
+      );
+      return;
+    }
     ref.read(destinationCategoryProvider.notifier).select('Semua');
     ref.read(destinationSearchProvider.notifier).update(query);
     context.goNamed('destinations');
@@ -55,7 +75,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                 'destination-detail',
                 pathParameters: {'id': dest.id},
               ),
-              onExplore: () => context.goNamed('destinations'),
+              onExplore: () => _scrollToSection(_galleryKey),
               onReservations: () => context.goNamed('reservations'),
               onLogin: () => context.goNamed('login'),
             ),
@@ -76,6 +96,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                       if (destinations.isNotEmpty) ...[
                         SizedBox(height: AppSpacing.sectionY(isDesktop)),
                         EditorialStorySpread(
+                          key: _storyKey,
                           destination: destinations.length > 1
                               ? destinations[1]
                               : destinations.first,
@@ -105,6 +126,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
 
                       // Interactive Magazine Gallery with Terracotta Underline Tabs
                       EditorialGallerySection(
+                        key: _galleryKey,
                         destinations: destinations,
                         savedIds: savedIds,
                         isDesktop: isDesktop,
@@ -142,7 +164,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
             // Chapter 5: Full-Bleed Warm Espresso Editorial Footer (#161311)
             EditorialDarkFooter(
               isDesktop: isDesktop,
-              onExplore: () => context.goNamed('destinations'),
+              onExplore: () => _scrollToSection(_galleryKey),
               onReservations: () => context.goNamed('reservations'),
               onLogin: () => context.goNamed('login'),
             ),
