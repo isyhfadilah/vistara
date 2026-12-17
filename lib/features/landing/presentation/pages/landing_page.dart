@@ -1,12 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_theme.dart';
-import '../../../destinations/domain/destination.dart';
 import '../../../destinations/presentation/providers/destinations_provider.dart';
 import '../../../destinations/presentation/widgets/mindtrip_destination_card.dart';
+import '../widgets/iconic_hero_section.dart';
 import '../widgets/landing_sections.dart';
 
 class LandingPage extends ConsumerStatefulWidget {
@@ -35,7 +34,6 @@ class _LandingPageState extends ConsumerState<LandingPage> {
   @override
   Widget build(BuildContext context) {
     final destinations = ref.watch(destinationsProvider);
-    final showcase = destinations.take(3).toList();
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = width >= 820;
     final isCompactMobile = width < 420;
@@ -54,7 +52,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
             bottom: false,
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1120),
+                constraints: const BoxConstraints(maxWidth: 1180),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: isDesktop ? 28 : 20,
@@ -117,174 +115,28 @@ class _LandingPageState extends ConsumerState<LandingPage> {
       body: SingleChildScrollView(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1120),
+            constraints: const BoxConstraints(maxWidth: 1180),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: isDesktop ? 28 : 20),
+              padding: EdgeInsets.symmetric(horizontal: isDesktop ? 28 : 16),
               child: Column(
                 children: [
-                  // 1. Editorial Hero + Floating Search Pill + Quick Prompts
-                  SizedBox(height: isDesktop ? 64 : 36),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        CircleAvatar(
-                          radius: 3.5,
-                          backgroundColor: AppColors.primary,
-                        ),
-                        SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            'Katalog & Reservasi Wisata Nusantara',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                        ),
-                      ],
+                  // 1. Iconic Cinematic Editorial Hero (Interactive Live Switcher + Search Dock)
+                  SizedBox(height: isDesktop ? 20 : 14),
+                  IconicHeroSection(
+                    featuredDestinations: destinations,
+                    searchController: _heroSearchController,
+                    isDesktop: isDesktop,
+                    isCompactMobile: isCompactMobile,
+                    onSubmitSearch: _submitSearch,
+                    onOpenDestination: (dest) => context.pushNamed(
+                      'destination-detail',
+                      pathParameters: {'id': dest.id},
                     ),
                   ),
-                  const SizedBox(height: 20),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 780),
-                    child: Text(
-                      'Jelajah Nusantara,\natur kunjunganmu.',
-                      textAlign: TextAlign.center,
-                      style: AppTypography.displayHero(isDesktop: isDesktop),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 540),
-                    child: Text(
-                      'Temukan destinasi pilihan dari pegunungan hingga pantai, bandingkan informasi kunjungan, dan jadwalkan perjalananmu di satu tempat.',
-                      textAlign: TextAlign.center,
-                      style: textTheme.bodyLarge?.copyWith(
-                        fontSize: isDesktop ? 16.5 : 14.5,
-                        color: AppColors.textSecondary,
-                        height: 1.58,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 28),
 
-                  // Mindtrip-style Floating Search Pill
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 620),
-                    child: Container(
-                      padding: EdgeInsets.fromLTRB(
-                        isCompactMobile ? 14 : 18,
-                        6,
-                        6,
-                        6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                        border: Border.all(color: AppColors.border),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            blurRadius: 24,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.search_rounded,
-                            size: 20,
-                            color: AppColors.textSecondary,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: TextField(
-                              controller: _heroSearchController,
-                              onSubmitted: (_) => _submitSearch(),
-                              decoration: InputDecoration(
-                                hintText: isCompactMobile
-                                    ? 'Cari Bromo, Bali, Dieng...'
-                                    : 'Mau ke mana? Coba "Bromo", "Bali", atau "Dieng"...',
-                                hintStyle: const TextStyle(
-                                  fontSize: 14.5,
-                                  color: AppColors.textMuted,
-                                ),
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                filled: false,
-                                isDense: true,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          FilledButton(
-                            onPressed: _submitSearch,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.textPrimary,
-                              foregroundColor: Colors.white,
-                              minimumSize: const Size(0, 42),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: isCompactMobile ? 14 : 20,
-                                vertical: 10,
-                              ),
-                            ),
-                            child: const Text('Mulai Jelajah'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final q in const [
-                        'Labuan Bajo',
-                        'Bromo',
-                        'Bali',
-                        'Bandung',
-                      ])
-                        _SoftPromptPill(
-                          label: q,
-                          onTap: () => _submitSearch(q),
-                        ),
-                    ],
-                  ),
-                  SizedBox(height: isDesktop ? 48 : 32),
+                  SizedBox(height: isDesktop ? 84 : 52),
 
-                  // 2. Borderless Staggered Hero Photo Collage
-                  if (showcase.length >= 3)
-                    _HeroPhotoCollage(
-                      items: showcase,
-                      isDesktop: isDesktop,
-                      onTap: (dest) => context.pushNamed(
-                        'destination-detail',
-                        pathParameters: {'id': dest.id},
-                      ),
-                    ),
-
-                  SizedBox(height: isDesktop ? 88 : 56),
-
-                  // 3. Interactive Tabbed Product Showcase
+                  // 2. Interactive Tabbed Product Showcase
                   if (destinations.isNotEmpty)
                     InteractiveShowcaseSection(
                       featured: destinations.first,
@@ -292,9 +144,9 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                       onExplore: () => context.goNamed('destinations'),
                     ),
 
-                  SizedBox(height: isDesktop ? 88 : 56),
+                  SizedBox(height: isDesktop ? 84 : 52),
 
-                  // 4. Destinasi Pilihan — Horizontal Inspiration Strip
+                  // 3. Destinasi Pilihan — Horizontal Inspiration Strip
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -377,14 +229,14 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                       ),
                     ),
 
-                  SizedBox(height: isDesktop ? 88 : 56),
+                  SizedBox(height: isDesktop ? 84 : 52),
 
-                  // 5. Cara Kerja Singkat (3 Langkah Editorial)
+                  // 4. Cara Kerja Singkat (3 Langkah Editorial)
                   HowItWorksSection(isDesktop: isDesktop),
 
-                  SizedBox(height: isDesktop ? 88 : 56),
+                  SizedBox(height: isDesktop ? 84 : 52),
 
-                  // 6. Dark Editorial Closing CTA Banner
+                  // 5. Dark Editorial Closing CTA Banner
                   Container(
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(
@@ -449,7 +301,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
 
                   SizedBox(height: isDesktop ? 64 : 44),
 
-                  // Minimalist Footer
+                  // 6. Minimalist Footer
                   LandingFooter(
                     isDesktop: isDesktop,
                     onExplore: () => context.goNamed('destinations'),
@@ -483,189 +335,6 @@ class _NavTextLink extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-      ),
-    );
-  }
-}
-
-class _SoftPromptPill extends StatelessWidget {
-  const _SoftPromptPill({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.surfaceSubtle,
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.north_east_rounded,
-                size: 13,
-                color: AppColors.textSecondary,
-              ),
-              const SizedBox(width: 5),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HeroPhotoCollage extends StatelessWidget {
-  const _HeroPhotoCollage({
-    required this.items,
-    required this.isDesktop,
-    required this.onTap,
-  });
-
-  final List<Destination> items;
-  final bool isDesktop;
-  final ValueChanged<Destination> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!isDesktop) {
-      return SizedBox(
-        height: 270,
-        child: _ShowcasePhotoCard(
-          destination: items[0],
-          onTap: () => onTap(items[0]),
-        ),
-      );
-    }
-
-    return SizedBox(
-      height: 390,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            flex: 5,
-            child: _ShowcasePhotoCard(
-              destination: items[0],
-              onTap: () => onTap(items[0]),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            flex: 4,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 28),
-              child: _ShowcasePhotoCard(
-                destination: items[1],
-                onTap: () => onTap(items[1]),
-              ),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            flex: 3,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 28),
-              child: _ShowcasePhotoCard(
-                destination: items[2],
-                onTap: () => onTap(items[2]),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ShowcasePhotoCard extends StatelessWidget {
-  const _ShowcasePhotoCard({
-    required this.destination,
-    required this.onTap,
-  });
-
-  final Destination destination;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.photo),
-      child: Material(
-        color: const Color(0xFF18181B),
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (destination.imageUrl != null)
-                CachedNetworkImage(
-                  imageUrl: destination.imageUrl!,
-                  fit: BoxFit.cover,
-                  placeholder: (_, _) =>
-                      Container(color: AppColors.surfaceSubtle),
-                  errorWidget: (_, _, _) =>
-                      Container(color: AppColors.surfaceSubtle),
-                ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.5, 1.0],
-                    colors: [Colors.transparent, Color(0xCC111111)],
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 18,
-                right: 18,
-                bottom: 18,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      destination.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.4,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      destination.location,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.82),
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
