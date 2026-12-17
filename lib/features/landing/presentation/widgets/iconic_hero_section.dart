@@ -44,17 +44,14 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
 
     return Column(
       children: [
-        // Main Cinematic Framed Hero Canvas
+        // Main Cinematic Framed Hero Canvas (adaptif minHeight, bebas vertical overflow)
         ClipRRect(
           borderRadius: BorderRadius.circular(isDesktop ? 32 : 24),
-          child: SizedBox(
-            width: double.infinity,
-            height: isDesktop ? 590 : 540,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // 1. Live Cross-Fading Destination Photography
-                AnimatedSwitcher(
+          child: Stack(
+            children: [
+              // 1. Live Cross-Fading Destination Photography
+              Positioned.fill(
+                child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 550),
                   switchInCurve: Curves.easeOutCubic,
                   switchOutCurve: Curves.easeInCubic,
@@ -75,9 +72,11 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                           color: const Color(0xFF18181B),
                         ),
                 ),
+              ),
 
-                // 2. Editorial Readability Scrim (bukan gradien pastel)
-                const DecoratedBox(
+              // 2. Editorial Readability Scrim (bukan gradien pastel)
+              const Positioned.fill(
+                child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
@@ -91,8 +90,10 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                     ),
                   ),
                 ),
-                if (isDesktop)
-                  const DecoratedBox(
+              ),
+              if (isDesktop)
+                const Positioned.fill(
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.centerLeft,
@@ -106,11 +107,18 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                       ),
                     ),
                   ),
+                ),
 
-                // 3. Hero Foreground Content
-                Padding(
+              // 3. Hero Foreground Content
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: isDesktop ? 560 : 480,
+                ),
+                child: Padding(
                   padding: EdgeInsets.all(isDesktop ? 44 : 22),
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Top Bar inside Hero: Eyebrow + Active Destination Spot Link
@@ -175,104 +183,110 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                         ],
                       ),
 
-                      const Spacer(),
+                      SizedBox(height: isDesktop ? 132 : 96),
 
-                      // Editorial Display Headline + Subtitle
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: isDesktop ? 660 : double.infinity,
-                        ),
-                        child: Text(
-                          'Jelajah Nusantara,\natur kunjunganmu.',
-                          style: TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontFamilyFallback: AppTypography.fontFallback,
-                            fontSize: isDesktop ? 62 : 36,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: isDesktop ? -2.2 : -1.2,
-                            height: 1.03,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 480),
-                        child: Text(
-                          'Temukan destinasi alam & budaya terbaik, bandingkan informasi kunjungan, dan pesan tiket rombongan tanpa ribet.',
-                          style: TextStyle(
-                            fontSize: isDesktop ? 16 : 14,
-                            height: 1.55,
-                            color: Colors.white.withValues(alpha: 0.84),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: isDesktop ? 28 : 22),
-
-                      // Bottom Row: Floating White Search Dock + Interactive Switcher
-                      if (isDesktop)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              flex: 6,
-                              child: _HeroSearchDock(
-                                controller: widget.searchController,
-                                isCompact: false,
-                                onSubmit: () => widget.onSubmitSearch(null),
+                      // Lower Editorial Block: Headline + Subtitle + Search Dock + Switcher
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: isDesktop ? 660 : double.infinity,
+                            ),
+                            child: Text(
+                              'Jelajah Nusantara,\natur kunjunganmu.',
+                              style: TextStyle(
+                                fontFamily: AppTypography.fontFamily,
+                                fontFamilyFallback: AppTypography.fontFallback,
+                                fontSize: isDesktop ? 60 : 34,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: isDesktop ? -2.2 : -1.1,
+                                height: 1.04,
+                                color: Colors.white,
                               ),
                             ),
-                            if (items.length > 1) ...[
-                              const SizedBox(width: 24),
-                              Flexible(
-                                flex: 5,
-                                child: Align(
-                                  alignment: Alignment.bottomRight,
-                                  child: _DestinationSwitcherBar(
-                                    items: items,
-                                    activeIndex: _activeIndex,
-                                    onSelect: (index) =>
-                                        setState(() => _activeIndex = index),
+                          ),
+                          const SizedBox(height: 14),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 480),
+                            child: Text(
+                              'Temukan destinasi alam & budaya terbaik, bandingkan informasi kunjungan, dan pesan tiket rombongan tanpa ribet.',
+                              style: TextStyle(
+                                fontSize: isDesktop ? 16 : 14,
+                                height: 1.55,
+                                color: Colors.white.withValues(alpha: 0.84),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: isDesktop ? 28 : 20),
+
+                          // Bottom Row: Floating White Search Dock + Interactive Switcher
+                          if (isDesktop)
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Expanded(
+                                  flex: 6,
+                                  child: _HeroSearchDock(
+                                    controller: widget.searchController,
+                                    isCompact: false,
+                                    onSubmit: () => widget.onSubmitSearch(null),
                                   ),
+                                ),
+                                if (items.length > 1) ...[
+                                  const SizedBox(width: 24),
+                                  Flexible(
+                                    flex: 5,
+                                    child: Align(
+                                      alignment: Alignment.bottomRight,
+                                      child: _DestinationSwitcherBar(
+                                        items: items,
+                                        activeIndex: _activeIndex,
+                                        onSelect: (index) => setState(
+                                          () => _activeIndex = index,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            )
+                          else ...[
+                            _HeroSearchDock(
+                              controller: widget.searchController,
+                              isCompact: widget.isCompactMobile,
+                              onSubmit: () => widget.onSubmitSearch(null),
+                            ),
+                            if (items.length > 1) ...[
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                height: 42,
+                                child: ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: items.length,
+                                  separatorBuilder: (_, _) =>
+                                      const SizedBox(width: 8),
+                                  itemBuilder: (context, index) {
+                                    final item = items[index];
+                                    final selected = index == _activeIndex;
+                                    return _MobileDestinationChip(
+                                      destination: item,
+                                      selected: selected,
+                                      onTap: () =>
+                                          setState(() => _activeIndex = index),
+                                    );
+                                  },
                                 ),
                               ),
                             ],
                           ],
-                        )
-                      else ...[
-                        _HeroSearchDock(
-                          controller: widget.searchController,
-                          isCompact: widget.isCompactMobile,
-                          onSubmit: () => widget.onSubmitSearch(null),
-                        ),
-                        if (items.length > 1) ...[
-                          const SizedBox(height: 16),
-                          SizedBox(
-                            height: 44,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: items.length,
-                              separatorBuilder: (_, _) =>
-                                  const SizedBox(width: 8),
-                              itemBuilder: (context, index) {
-                                final item = items[index];
-                                final selected = index == _activeIndex;
-                                return _MobileDestinationChip(
-                                  destination: item,
-                                  selected: selected,
-                                  onTap: () =>
-                                      setState(() => _activeIndex = index),
-                                );
-                              },
-                            ),
-                          ),
                         ],
-                      ],
+                      ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
 
