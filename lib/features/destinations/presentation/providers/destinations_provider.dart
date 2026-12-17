@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../data/destinations_repository.dart';
 import '../../domain/destination.dart';
 
 const destinationCategories = <String>[
@@ -10,7 +12,7 @@ const destinationCategories = <String>[
   'Disimpan',
 ];
 
-/// Data contoh sementara untuk telaah UI User sebelum endpoint API disambungkan.
+/// Data katalog pratinjau sebelum pengguna login (endpoint GET /destinations memerlukan bearer token).
 const _previewDestinations = <Destination>[
   Destination(
     id: 'dest-6',
@@ -114,28 +116,49 @@ class SavedDestinationsNotifier extends Notifier<Set<String>> {
 
 final destinationSearchProvider =
     NotifierProvider<DestinationSearchNotifier, String>(
-  DestinationSearchNotifier.new,
-);
+      DestinationSearchNotifier.new,
+    );
 
 final destinationCategoryProvider =
     NotifierProvider<DestinationCategoryNotifier, String>(
-  DestinationCategoryNotifier.new,
-);
+      DestinationCategoryNotifier.new,
+    );
 
 final savedDestinationsProvider =
     NotifierProvider<SavedDestinationsNotifier, Set<String>>(
-  SavedDestinationsNotifier.new,
-);
+      SavedDestinationsNotifier.new,
+    );
+
+/// Memuat daftar destinasi asli dari API (GET /destinations) segera setelah pengguna login.
+final remoteDestinationsProvider = FutureProvider<List<Destination>>((
+  ref,
+) async {
+  final isLoggedIn = ref.watch(authProvider.select((s) => s.isLoggedIn));
+  if (!isLoggedIn) {
+    return _previewDestinations;
+  }
+
+  final repo = ref.watch(destinationsRepositoryProvider);
+  final items = await repo.fetchDestinations(page: 1, limit: 50);
+  return items;
+});
 
 final destinationsProvider = Provider<List<Destination>>((ref) {
-  return _previewDestinations;
+  final isLoggedIn = ref.watch(authProvider.select((s) => s.isLoggedIn));
+  final asyncItems = ref.watch(remoteDestinationsProvider);
+
+  return asyncItems.when(
+    data: (items) => items,
+    loading: () => isLoggedIn ? const [] : _previewDestinations,
+    error: (_, _) => isLoggedIn ? const [] : _previewDestinations,
+  );
 });
 
 final featuredDestinationsProvider = Provider<List<Destination>>((ref) {
-  return ref
-      .watch(destinationsProvider)
-      .where((item) => item.isFeatured)
-      .toList();
+  final items = ref.watch(destinationsProvider);
+  final flagged = items.where((item) => item.isFeatured).toList();
+  if (flagged.isNotEmpty) return flagged;
+  return items.take(3).toList();
 });
 
 final filteredDestinationsProvider = Provider<List<Destination>>((ref) {
@@ -159,8 +182,10 @@ final filteredDestinationsProvider = Provider<List<Destination>>((ref) {
   }).toList();
 });
 
-final destinationByIdProvider =
-    Provider.family<Destination?, String>((ref, id) {
+final destinationByIdProvider = Provider.family<Destination?, String>((
+  ref,
+  id,
+) {
   final items = ref.watch(destinationsProvider);
   for (final item in items) {
     if (item.id == id) return item;
