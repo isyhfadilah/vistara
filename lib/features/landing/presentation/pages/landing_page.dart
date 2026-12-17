@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../../destinations/presentation/providers/destinations_provider.dart';
-import '../../../destinations/presentation/widgets/mindtrip_destination_card.dart';
 import '../widgets/iconic_hero_section.dart';
 import '../widgets/landing_sections.dart';
 
@@ -34,10 +33,10 @@ class _LandingPageState extends ConsumerState<LandingPage> {
   @override
   Widget build(BuildContext context) {
     final destinations = ref.watch(destinationsProvider);
+    final savedIds = ref.watch(savedDestinationsProvider);
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = width >= 820;
     final isCompactMobile = width < 420;
-    final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -134,114 +133,51 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                     ),
                   ),
 
-                  SizedBox(height: isDesktop ? 84 : 52),
+                  SizedBox(height: isDesktop ? 76 : 48),
 
-                  // 2. Interactive Tabbed Product Showcase
-                  if (destinations.isNotEmpty)
-                    InteractiveShowcaseSection(
-                      featured: destinations.first,
-                      isDesktop: isDesktop,
-                      onExplore: () => context.goNamed('destinations'),
+                  // 2. Interactive Mood-Filtered Bento Discovery Grid
+                  BentoDiscoverySection(
+                    destinations: destinations,
+                    savedIds: savedIds,
+                    isDesktop: isDesktop,
+                    onOpenDestination: (dest) => context.pushNamed(
+                      'destination-detail',
+                      pathParameters: {'id': dest.id},
                     ),
-
-                  SizedBox(height: isDesktop ? 84 : 52),
-
-                  // 3. Destinasi Pilihan — Horizontal Inspiration Strip
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'PANDUAN & INSPIRASI',
-                              style: AppTypography.eyebrow,
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              'Destinasi Pilihan',
-                              style: textTheme.headlineMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      TextButton(
-                        onPressed: () => context.goNamed('destinations'),
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.textPrimary,
-                        ),
-                        child: const Text('Lihat Semua →'),
-                      ),
-                    ],
+                    onToggleSave: (id) =>
+                        ref.read(savedDestinationsProvider.notifier).toggle(id),
+                    onViewAll: () => context.goNamed('destinations'),
                   ),
-                  const SizedBox(height: 18),
-                  if (destinations.isEmpty)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 36,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceSubtle,
-                        borderRadius: BorderRadius.circular(AppRadius.card),
-                      ),
-                      child: Column(
-                        children: [
-                          const Icon(
-                            Icons.explore_off_outlined,
-                            size: 32,
-                            color: AppColors.textMuted,
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'Belum ada destinasi yang ditampilkan.',
-                            style: textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 12),
-                          OutlinedButton(
-                            onPressed: () => context.goNamed('destinations'),
-                            child: const Text('Buka Katalog'),
-                          ),
-                        ],
-                      ),
-                    )
-                  else
-                    SizedBox(
-                      height: 290,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: destinations.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 16),
-                        itemBuilder: (context, index) {
-                          final item = destinations[index];
-                          return MindtripInspirationCard(
-                            destination: item,
-                            onTap: () => context.pushNamed(
-                              'destination-detail',
-                              pathParameters: {'id': item.id},
-                            ),
-                          );
-                        },
-                      ),
+
+                  SizedBox(height: isDesktop ? 84 : 52),
+
+                  // 3. Interactive Trip Estimator (Live Cost Calculator + Direct Reserve CTA)
+                  InteractiveTripEstimatorSection(
+                    destinations: destinations,
+                    isDesktop: isDesktop,
+                    onReserve: (dest) => context.pushNamed(
+                      'reservation-create',
+                      pathParameters: {'id': dest.id},
                     ),
+                    onOpenDetail: (dest) => context.pushNamed(
+                      'destination-detail',
+                      pathParameters: {'id': dest.id},
+                    ),
+                  ),
 
-                  SizedBox(height: isDesktop ? 84 : 52),
+                  SizedBox(height: isDesktop ? 64 : 44),
 
-                  // 4. Cara Kerja Singkat (3 Langkah Editorial)
-                  HowItWorksSection(isDesktop: isDesktop),
+                  // 4. Compact Editorial Trust Strip
+                  EditorialTrustStrip(isDesktop: isDesktop),
 
-                  SizedBox(height: isDesktop ? 84 : 52),
+                  SizedBox(height: isDesktop ? 72 : 48),
 
                   // 5. Dark Editorial Closing CTA Banner
                   Container(
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(
                       horizontal: isDesktop ? 56 : 24,
-                      vertical: isDesktop ? 58 : 38,
+                      vertical: isDesktop ? 56 : 36,
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF141312),
@@ -299,7 +235,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                     ),
                   ),
 
-                  SizedBox(height: isDesktop ? 64 : 44),
+                  SizedBox(height: isDesktop ? 56 : 40),
 
                   // 6. Minimalist Footer
                   LandingFooter(
