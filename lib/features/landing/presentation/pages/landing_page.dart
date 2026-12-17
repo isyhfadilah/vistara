@@ -7,12 +7,33 @@ import '../../../../app/theme/app_theme.dart';
 import '../../../destinations/domain/destination.dart';
 import '../../../destinations/presentation/providers/destinations_provider.dart';
 import '../../../destinations/presentation/widgets/mindtrip_destination_card.dart';
+import '../widgets/landing_sections.dart';
 
-class LandingPage extends ConsumerWidget {
+class LandingPage extends ConsumerStatefulWidget {
   const LandingPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LandingPage> createState() => _LandingPageState();
+}
+
+class _LandingPageState extends ConsumerState<LandingPage> {
+  final _heroSearchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _heroSearchController.dispose();
+    super.dispose();
+  }
+
+  void _submitSearch([String? customQuery]) {
+    final query = (customQuery ?? _heroSearchController.text).trim();
+    ref.read(destinationCategoryProvider.notifier).select('Semua');
+    ref.read(destinationSearchProvider.notifier).update(query);
+    context.goNamed('destinations');
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final destinations = ref.watch(destinationsProvider);
     final showcase = destinations.take(3).toList();
     final width = MediaQuery.sizeOf(context).width;
@@ -45,24 +66,23 @@ class LandingPage extends ConsumerWidget {
                         fit: BoxFit.contain,
                       ),
                       const Spacer(),
-                      TextButton(
-                        onPressed: () => context.goNamed('destinations'),
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.textPrimary,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
-                          ),
+                      if (isDesktop) ...[
+                        _NavTextLink(
+                          label: 'Jelajah',
+                          onTap: () => context.goNamed('destinations'),
                         ),
-                        child: const Text(
-                          'Jelajah',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
+                        _NavTextLink(
+                          label: 'Reservasi',
+                          onTap: () => context.goNamed('reservations'),
                         ),
-                      ),
-                      const SizedBox(width: 8),
+                        const SizedBox(width: 12),
+                      ] else ...[
+                        _NavTextLink(
+                          label: 'Jelajah',
+                          onTap: () => context.goNamed('destinations'),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
                       FilledButton(
                         onPressed: () => context.goNamed('login'),
                         style: FilledButton.styleFrom(
@@ -101,7 +121,7 @@ class LandingPage extends ConsumerWidget {
               padding: EdgeInsets.symmetric(horizontal: isDesktop ? 28 : 20),
               child: Column(
                 children: [
-                  // 1. Mindtrip-Style Centered Editorial Hero
+                  // 1. Hero Section + Interactive Prompt Search Bar
                   SizedBox(height: isDesktop ? 64 : 36),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -133,7 +153,7 @@ class LandingPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 20),
                   ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 780),
+                    constraints: const BoxConstraints(maxWidth: 800),
                     child: Text(
                       'Jelajah Nusantara,\natur kunjunganmu.',
                       textAlign: TextAlign.center,
@@ -160,48 +180,97 @@ class LandingPage extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 28),
+
+                  // Mindtrip-style Hero Interactive Search Pill
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 620),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(18, 6, 8, 6),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: AppColors.border),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.06),
+                            blurRadius: 24,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.search_rounded,
+                            size: 20,
+                            color: AppColors.textSecondary,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: TextField(
+                              controller: _heroSearchController,
+                              onSubmitted: (_) => _submitSearch(),
+                              decoration: const InputDecoration(
+                                hintText:
+                                    'Mau ke mana? Coba "Bromo", "Bali", atau "Dieng"...',
+                                hintStyle: TextStyle(
+                                  fontSize: 14.5,
+                                  color: AppColors.textMuted,
+                                ),
+                                border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                filled: false,
+                                isDense: true,
+                                contentPadding: EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          FilledButton(
+                            onPressed: _submitSearch,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.textPrimary,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(0, 42),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 10,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            ),
+                            child: const Text('Mulai Jelajah'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
                   Wrap(
                     alignment: WrapAlignment.center,
-                    spacing: 12,
-                    runSpacing: 12,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      FilledButton.icon(
-                        onPressed: () => context.goNamed('destinations'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.textPrimary,
-                          foregroundColor: Colors.white,
-                          minimumSize: const Size(0, 50),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 26,
-                            vertical: 14,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999),
+                      for (final q in const ['Labuan Bajo', 'Bromo', 'Bali', 'Bandung'])
+                        ActionChip(
+                          label: Text(q),
+                          onPressed: () => _submitSearch(q),
+                          backgroundColor: AppColors.surfaceSubtle,
+                          labelStyle: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                        icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                        iconAlignment: IconAlignment.end,
-                        label: const Text('Mulai Jelajah'),
-                      ),
-                      OutlinedButton(
-                        onPressed: () => context.goNamed('login'),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 50),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 14,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                        ),
-                        child: const Text('Masuk Akun'),
-                      ),
                     ],
                   ),
-                  SizedBox(height: isDesktop ? 52 : 36),
+                  SizedBox(height: isDesktop ? 48 : 34),
 
-                  // 2. Staggered Visual Showcase Collage (Mindtrip-style photo story)
+                  // 2. Staggered Hero Photo Collage
                   if (showcase.length >= 3)
                     _HeroPhotoCollage(
                       items: showcase,
@@ -212,104 +281,87 @@ class LandingPage extends ConsumerWidget {
                       ),
                     ),
 
+                  SizedBox(height: isDesktop ? 92 : 64),
+
+                  // 3. Interactive Tabbed Product Showcase ("One place for every trip")
+                  if (destinations.isNotEmpty)
+                    InteractiveShowcaseSection(
+                      featured: destinations.first,
+                      isDesktop: isDesktop,
+                      onExplore: () => context.goNamed('destinations'),
+                    ),
+
+                  SizedBox(height: isDesktop ? 96 : 64),
+
+                  // 4. Alternating Feature Split A ("Tailored Discovery")
+                  EditorialFeatureSplit(
+                    eyebrow: 'KURASI DESTINASI',
+                    title: 'Temukan tempat yang pas dengan gayamu.',
+                    description:
+                        'Dari sunrise di pegunungan hingga pantai eksotis dan desa budaya, semua informasi penting disajikan rapi tanpa iklan yang mengganggu.',
+                    highlights: const [
+                      'Foto destinasi resolusi tinggi langsung dari pengelola',
+                      'Filter cepat berdasarkan kategori & pencarian lokasi',
+                      'Simpan destinasi favoritmu untuk rencana berikutnya',
+                    ],
+                    imageUrl: destinations[1].imageUrl ?? '',
+                    isDesktop: isDesktop,
+                  ),
+
                   SizedBox(height: isDesktop ? 84 : 56),
 
-                  // 3. How It Works — 3 Clean Modular Step Cards
-                  Text(
-                    'CARA KERJA',
-                    style: textTheme.labelSmall?.copyWith(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Dari inspirasi sampai reservasi,\nsemua serba ringkas.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: isDesktop ? 34 : 26,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.9,
-                      height: 1.15,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final wide = constraints.maxWidth >= 740;
-                      const cards = [
-                        _FeatureStepCard(
-                          step: '01',
-                          icon: Icons.explore_outlined,
-                          title: 'Pilih Destinasi',
-                          description:
-                              'Jelajahi katalog wisata Nusantara lengkap dengan foto, lokasi, dan harga tiket transparan.',
-                        ),
-                        _FeatureStepCard(
-                          step: '02',
-                          icon: Icons.calendar_month_outlined,
-                          title: 'Atur Jadwal & Jumlah',
-                          description:
-                              'Tentukan tanggal kunjungan serta jumlah pengunjung dengan estimasi biaya otomatis.',
-                        ),
-                        _FeatureStepCard(
-                          step: '03',
-                          icon: Icons.confirmation_number_outlined,
-                          title: 'Pantau Status',
-                          description:
-                              'Lihat seluruh riwayat dan status konfirmasi reservasimu dengan rapi di satu tempat.',
-                        ),
-                      ];
-
-                      if (wide) {
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: cards[0]),
-                            const SizedBox(width: 18),
-                            Expanded(child: cards[1]),
-                            const SizedBox(width: 18),
-                            Expanded(child: cards[2]),
-                          ],
-                        );
-                      }
-
-                      return Column(
-                        children: [
-                          cards[0],
-                          const SizedBox(height: 14),
-                          cards[1],
-                          const SizedBox(height: 14),
-                          cards[2],
-                        ],
-                      );
-                    },
+                  // 5. Alternating Feature Split B ("Book & Track in One Place")
+                  EditorialFeatureSplit(
+                    eyebrow: 'RESERVASI TERPADU',
+                    title: 'Jadwalkan kunjungan, pantau status tanpa ribet.',
+                    description:
+                        'Tidak perlu pindah-pindah aplikasi. Tentukan tanggal kunjungan dan jumlah rombongan langsung dari halaman detail destinasi.',
+                    highlights: const [
+                      'Validasi jadwal masa depan & kuota 1–100 pengunjung',
+                      'Estimasi total biaya tiket dihitung otomatis',
+                      'Riwayat & status konfirmasi tersimpan rapi di akunmu',
+                    ],
+                    imageUrl: destinations[2].imageUrl ?? '',
+                    isDesktop: isDesktop,
+                    reversed: true,
                   ),
 
-                  SizedBox(height: isDesktop ? 80 : 56),
+                  SizedBox(height: isDesktop ? 96 : 64),
 
-                  // 4. Preview Destinasi Pilihan Strip
+                  // 6. Curated Guides & Inspiration Strip
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Destinasi Pilihan',
-                        style: textTheme.headlineMedium,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'PANDUAN & INSPIRASI',
+                            style: textTheme.labelSmall?.copyWith(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Destinasi Pilihan',
+                            style: textTheme.headlineMedium,
+                          ),
+                        ],
                       ),
                       TextButton(
                         onPressed: () => context.goNamed('destinations'),
                         style: TextButton.styleFrom(
-                          foregroundColor: AppColors.primary,
+                          foregroundColor: AppColors.textPrimary,
                         ),
                         child: const Text('Lihat Semua →'),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 18),
                   SizedBox(
-                    height: 280,
+                    height: 290,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: destinations.length,
@@ -327,14 +379,24 @@ class LandingPage extends ConsumerWidget {
                     ),
                   ),
 
-                  SizedBox(height: isDesktop ? 80 : 56),
+                  SizedBox(height: isDesktop ? 96 : 64),
 
-                  // 5. Dark Editorial Closing CTA Banner
+                  // 7. Social Proof / Testimonials
+                  TestimonialsSection(isDesktop: isDesktop),
+
+                  SizedBox(height: isDesktop ? 96 : 64),
+
+                  // 8. Interactive FAQ Accordion
+                  LandingFaqSection(isDesktop: isDesktop),
+
+                  SizedBox(height: isDesktop ? 96 : 64),
+
+                  // 9. Dark Editorial Closing CTA Banner
                   Container(
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(
                       horizontal: isDesktop ? 56 : 24,
-                      vertical: isDesktop ? 56 : 36,
+                      vertical: isDesktop ? 60 : 38,
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF141312),
@@ -353,9 +415,9 @@ class LandingPage extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: isDesktop ? 36 : 26,
+                            fontSize: isDesktop ? 38 : 26,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: -0.9,
+                            letterSpacing: -1.0,
                             height: 1.12,
                           ),
                         ),
@@ -365,11 +427,11 @@ class LandingPage extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.72),
-                            fontSize: 14.5,
+                            fontSize: 15,
                             height: 1.5,
                           ),
                         ),
-                        const SizedBox(height: 26),
+                        const SizedBox(height: 28),
                         FilledButton.icon(
                           onPressed: () => context.goNamed('destinations'),
                           style: FilledButton.styleFrom(
@@ -395,20 +457,42 @@ class LandingPage extends ConsumerWidget {
                     ),
                   ),
 
-                  // 6. Clean Minimal Footer
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 32),
-                    child: Text(
-                      '© 2026 Vistara · Mobile Community Solution (Kelompok 4)',
-                      textAlign: TextAlign.center,
-                      style: textTheme.labelSmall,
-                    ),
+                  SizedBox(height: isDesktop ? 72 : 48),
+
+                  // 10. Multi-Column Minimalist Footer
+                  LandingFooter(
+                    isDesktop: isDesktop,
+                    onExplore: () => context.goNamed('destinations'),
+                    onReservations: () => context.goNamed('reservations'),
+                    onLogin: () => context.goNamed('login'),
                   ),
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _NavTextLink extends StatelessWidget {
+  const _NavTextLink({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.textPrimary,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       ),
     );
   }
@@ -429,7 +513,7 @@ class _HeroPhotoCollage extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!isDesktop) {
       return SizedBox(
-        height: 280,
+        height: 270,
         child: _ShowcasePhotoCard(
           destination: items[0],
           onTap: () => onTap(items[0]),
@@ -561,70 +645,6 @@ class _ShowcasePhotoCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _FeatureStepCard extends StatelessWidget {
-  const _FeatureStepCard({
-    required this.step,
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
-
-  final String step;
-  final IconData icon;
-  final String title;
-  final String description;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceSubtle,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: const BoxDecoration(
-                  color: AppColors.surface,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 21, color: AppColors.textPrimary),
-              ),
-              Text(
-                step,
-                style: textTheme.labelSmall?.copyWith(
-                  color: AppColors.textMuted,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Text(
-            title,
-            style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            description,
-            style: textTheme.bodyMedium?.copyWith(height: 1.5),
-          ),
-        ],
       ),
     );
   }
