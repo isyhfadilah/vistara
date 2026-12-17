@@ -4,7 +4,84 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:vistara/app/app.dart';
 import 'package:vistara/app/theme/app_theme.dart';
+import 'package:vistara/core/network/dio_client.dart';
+import 'package:vistara/core/storage/token_storage.dart';
+import 'package:vistara/features/auth/data/auth_repository.dart';
+import 'package:vistara/features/destinations/data/destinations_repository.dart';
+import 'package:vistara/features/destinations/domain/destination.dart';
 import 'package:vistara/features/destinations/presentation/pages/destination_list_page.dart';
+import 'package:vistara/features/reservations/data/reservations_repository.dart';
+import 'package:vistara/features/reservations/domain/reservation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class _FakeAuthRepository extends AuthRepository {
+  _FakeAuthRepository()
+    : super(
+        client: DioClient(
+          tokenStorage: const TokenStorage(FlutterSecureStorage()),
+        ),
+        tokenStorage: const TokenStorage(FlutterSecureStorage()),
+      );
+
+  @override
+  Future<String?> readSavedToken() async => null;
+
+  @override
+  Future<AuthUser> login({
+    required String email,
+    required String password,
+  }) async {
+    return AuthUser(
+      id: 'user-4',
+      name: 'User Kelompok 4',
+      email: email.trim(),
+      role: 'USER',
+      groupId: 4,
+    );
+  }
+
+  @override
+  Future<void> logout() async {}
+}
+
+class _FakeDestinationsRepository extends DestinationsRepository {
+  _FakeDestinationsRepository()
+    : super(
+        DioClient(tokenStorage: const TokenStorage(FlutterSecureStorage())),
+      );
+
+  @override
+  Future<List<Destination>> fetchDestinations({
+    int page = 1,
+    int limit = 50,
+    String? search,
+  }) async {
+    return const [
+      Destination(
+        id: 'dest-6',
+        name: 'Pulau Padar',
+        location: 'Labuan Bajo, NTT',
+        price: 150000,
+        category: 'Pantai',
+        isFeatured: true,
+        description: 'Pemandangan tiga teluk berpasir beda warna.',
+      ),
+    ];
+  }
+}
+
+class _FakeReservationsRepository extends ReservationsRepository {
+  _FakeReservationsRepository()
+    : super(
+        DioClient(tokenStorage: const TokenStorage(FlutterSecureStorage())),
+      );
+
+  @override
+  Future<List<Reservation>> fetchReservations({
+    int page = 1,
+    int limit = 50,
+  }) async => const [];
+}
 
 void main() {
   testWidgets('Landing Page Vistara sinematik tampil rapi di desktop', (
@@ -67,7 +144,20 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const ProviderScope(child: VistaraApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(_FakeAuthRepository()),
+          destinationsRepositoryProvider.overrideWithValue(
+            _FakeDestinationsRepository(),
+          ),
+          reservationsRepositoryProvider.overrideWithValue(
+            _FakeReservationsRepository(),
+          ),
+        ],
+        child: const VistaraApp(),
+      ),
+    );
     await tester.pump(const Duration(milliseconds: 300));
 
     final reserveBtn = find.text('Buat Reservasi Sekarang');

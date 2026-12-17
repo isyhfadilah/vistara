@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/vistara_button.dart';
+import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../theme/app_theme.dart';
 
 /// Navigasi adaptif bergaya Mindtrip.ai:
 /// - Layar lebar (>= 720px): Sticky Top Navbar minimalis dengan logo + menu bersih.
 /// - Layar mobile (< 720px): Clean minimal bottom navigation bar yang thumb-friendly.
-class UserShell extends StatelessWidget {
+class UserShell extends ConsumerWidget {
   const UserShell({
     required this.navigationShell,
     super.key,
@@ -23,9 +25,10 @@ class UserShell extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = width >= 720;
+    final isLoggedIn = ref.watch(authProvider.select((s) => s.isLoggedIn));
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -70,9 +73,21 @@ class UserShell extends StatelessWidget {
                           ),
                           const SizedBox(width: 16),
                           VistaraButton(
-                            label: 'Perjalananku',
+                            label: isLoggedIn ? 'Keluar' : 'Masuk',
+                            variant: isLoggedIn
+                                ? VistaraButtonVariant.outline
+                                : VistaraButtonVariant.primary,
                             size: VistaraButtonSize.sm,
-                            onPressed: () => _goBranch(1),
+                            onPressed: () async {
+                              if (isLoggedIn) {
+                                await ref.read(authProvider.notifier).logout();
+                                if (context.mounted) {
+                                  context.goNamed('landing');
+                                }
+                              } else {
+                                context.goNamed('login');
+                              }
+                            },
                           ),
                         ],
                       ),

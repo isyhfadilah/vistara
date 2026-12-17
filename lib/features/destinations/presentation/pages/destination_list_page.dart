@@ -76,6 +76,7 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final remoteAsync = ref.watch(remoteDestinationsProvider);
     final rawDestinations = ref.watch(filteredDestinationsProvider);
     final destinations = _applySort(rawDestinations);
     final featured = ref.watch(featuredDestinationsProvider);
@@ -419,8 +420,49 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
             ),
           ),
 
-          // 5. Traveloka-style Clean White Grid (or Empty State)
-          if (destinations.isEmpty)
+          // 5. Traveloka-style Clean White Grid (Loading / Error / Empty / Data)
+          if (remoteAsync.isLoading && destinations.isEmpty)
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (remoteAsync.hasError && destinations.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.cloud_off_rounded,
+                        size: 40,
+                        color: AppColors.error,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Gagal memuat destinasi',
+                        style: textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        remoteAsync.error.toString(),
+                        style: textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: () =>
+                            ref.invalidate(remoteDestinationsProvider),
+                        child: const Text('Coba Lagi'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          else if (destinations.isEmpty)
             SliverFillRemaining(
               hasScrollBody: false,
               child: Center(
