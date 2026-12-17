@@ -126,7 +126,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard> {
                             curve: Curves.easeOutCubic,
                             decoration: BoxDecoration(
                               color: widget.isSaved
-                                  ? AppColors.primary
+                                  ? AppColors.secondary
                                   : Colors.white.withValues(alpha: 0.18),
                               shape: BoxShape.circle,
                               border: Border.all(
@@ -224,7 +224,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: AppTypography.microLabel(
-                                          color: const Color(0xFF7DD3FC),
+                                          color: AppColors.secondaryLight,
                                         ).copyWith(
                                           shadows: const [
                                             Shadow(

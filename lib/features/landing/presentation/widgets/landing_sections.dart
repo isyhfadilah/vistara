@@ -50,7 +50,7 @@ class EditorialStorySpread extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(width: 24, height: 2, color: AppColors.primary),
+            Container(width: 24, height: 2.5, color: AppColors.secondary),
             const SizedBox(width: 10),
             const Text('SOROTAN MINGGU INI', style: AppTypography.eyebrow),
           ],
@@ -460,7 +460,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                 text: 'tanpa menunggu nanti.',
                 style: AppTypography.sectionAccent(
                   isDesktop: isDesktop,
-                  color: const Color(0xFFBAE6FD),
+                  color: AppColors.secondaryLight,
                 ),
               ),
             ],
@@ -629,7 +629,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.4,
-                            color: Color(0xFFBAE6FD),
+                            color: AppColors.secondaryLight,
                             shadows: [
                               Shadow(
                                 color: Color(0xB3000000),
@@ -1180,7 +1180,7 @@ class EditorialDarkFooter extends StatelessWidget {
                           TextButton(
                             onPressed: onLogin,
                             style: TextButton.styleFrom(
-                              foregroundColor: const Color(0xFF7DD3FC),
+                              foregroundColor: AppColors.secondaryLight,
                             ),
                             child: const Text('Masuk'),
                           ),
@@ -1227,7 +1227,7 @@ class _DarkFooterColumn extends StatelessWidget {
             fontSize: 11,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.6,
-            color: Color(0xFF7DD3FC),
+            color: AppColors.secondaryLight,
           ),
         ),
         const SizedBox(height: 14),

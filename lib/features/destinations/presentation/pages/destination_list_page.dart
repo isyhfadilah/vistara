@@ -104,7 +104,7 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [AppColors.primary, AppColors.secondary],
+                  colors: [AppColors.primary, AppColors.primaryGradientEnd],
                 ),
               ),
               child: SafeArea(
@@ -297,7 +297,7 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                             const Icon(
                               Icons.local_fire_department_rounded,
                               size: 20,
-                              color: AppColors.primary,
+                              color: AppColors.secondary,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -680,7 +680,7 @@ class _TravelokaDestinationCard extends StatelessWidget {
                                 : Icons.bookmark_border_rounded,
                             size: 17,
                             color: isSaved
-                                ? AppColors.primary
+                                ? AppColors.secondary
                                 : AppColors.textPrimary,
                           ),
                         ),

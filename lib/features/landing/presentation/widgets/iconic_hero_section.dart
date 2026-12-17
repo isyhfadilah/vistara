@@ -222,7 +222,7 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                                       width: 28,
                                       height: 3,
                                       decoration: BoxDecoration(
-                                        color: AppColors.primary,
+                                        color: AppColors.secondary,
                                         borderRadius: BorderRadius.circular(2),
                                       ),
                                     ),
@@ -537,7 +537,7 @@ class _EditorialChapterTabState extends State<_EditorialChapterTab> {
                 height: widget.selected ? 2.5 : (_hovered ? 1.8 : 1),
                 width: double.infinity,
                 color: widget.selected
-                    ? AppColors.primary
+                    ? AppColors.secondary
                     : Colors.white.withValues(alpha: _hovered ? 0.65 : 0.28),
               ),
               const SizedBox(height: 10),
@@ -550,7 +550,7 @@ class _EditorialChapterTabState extends State<_EditorialChapterTab> {
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.0,
                       color: active
-                          ? const Color(0xFF7DD3FC)
+                          ? AppColors.secondaryLight
                           : Colors.white.withValues(alpha: 0.55),
                     ),
                   ),

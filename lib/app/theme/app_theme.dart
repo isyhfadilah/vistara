@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 
 /// Palet warna Vistara — Travel Sky Blue & Crisp Cloud Neutrals.
 abstract final class AppColors {
-  // Brand Accent (Travel Sky Blue — segar, familier, dan trustworthy)
+  // Brand Accent (Travel Sky Blue + Sunlit Amber — seragam dengan logo Vistara)
   static const primary = Color(0xFF0284C7); // Travel Sky Blue
   static const primaryDark = Color(0xFF0369A1); // Deep Ocean Blue
+  static const primaryGradientEnd = Color(0xFF1D63ED); // Royal Travel Blue
   static const primarySoft = Color(0xFFE0F2FE); // Soft Sky Tint
 
-  static const secondary = Color(0xFF1D63ED); // Royal Travel Blue
-  static const secondarySoft = Color(0xFFDBEAFE);
+  static const secondary = Color(0xFFF59E0B); // Sunlit Amber (pin & route accent)
+  static const secondaryLight = Color(0xFFFCD34D); // Bright Sun Gold (on dark)
+  static const secondarySoft = Color(0xFFFEF3C7); // Warm Sun Tint
 
   // Crisp Cool Neutrals (Slate-inspired — bersih & modern untuk travel)
   static const background = Color(0xFFF8FAFC); // Crisp Cloud Canvas
@@ -108,7 +110,7 @@ abstract final class AppTypography {
 
   static TextStyle heroAccent({required bool isDesktop}) => editorialSerif(
     size: isDesktop ? 72 : 44,
-    color: const Color(0xFF7DD3FC),
+    color: AppColors.secondaryLight,
     italic: true,
     weight: FontWeight.w700,
     height: 1.04,
