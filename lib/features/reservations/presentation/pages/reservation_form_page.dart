@@ -25,7 +25,7 @@ class ReservationFormPage extends ConsumerStatefulWidget {
 class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
   late DateTime _selectedDate;
   TimeOfDay _selectedTime = const TimeOfDay(hour: 9, minute: 0);
-  int _people = 2;
+  int _people = 1;
 
   @override
   void initState() {

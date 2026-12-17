@@ -428,7 +428,7 @@ class SignatureTerracottaBand extends StatefulWidget {
 
 class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
   int _selectedIndex = 0;
-  int _people = 2;
+  int _people = 1;
 
   @override
   Widget build(BuildContext context) {
