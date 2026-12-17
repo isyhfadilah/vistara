@@ -59,4 +59,35 @@ void main() {
     expect(find.text('Jelajah Destinasi Nusantara'), findsOneWidget);
     expect(find.text('Destinasi Populer'), findsOneWidget);
   });
+
+  testWidgets('Pengguna belum login diarahkan ke Login saat mencoba reservasi', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const ProviderScope(child: VistaraApp()));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final reserveBtn = find.text('Buat Reservasi Sekarang');
+    await tester.ensureVisible(reserveBtn);
+    await tester.tap(reserveBtn);
+    await tester.pumpAndSettle();
+
+    // Tertahan di halaman Login dengan pesan pemberitahuan
+    expect(
+      find.text(
+        'Silakan masuk terlebih dahulu untuk membuat atau melihat reservasi.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Konfirmasi Reservasi'), findsNothing);
+
+    // Setelah klik Masuk, langsung diarahkan ke form reservasi tujuan
+    await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Konfirmasi Reservasi'), findsOneWidget);
+  });
 }
