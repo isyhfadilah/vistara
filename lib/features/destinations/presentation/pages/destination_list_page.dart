@@ -113,9 +113,9 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
                       20,
-                      isDesktop ? 56 : 28,
-                      20,
                       isDesktop ? 36 : 24,
+                      20,
+                      isDesktop ? 24 : 20,
                     ),
                     child: Column(
                       children: [
