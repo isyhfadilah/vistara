@@ -54,38 +54,43 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
     final items = widget.featuredDestinations.take(4).toList();
     final isDesktop = widget.isDesktop;
 
-    final leftContent = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final heroHeaderContent = Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text.rich(
-          TextSpan(
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontFamilyFallback: AppTypography.fontFallback,
-              fontSize: isDesktop ? 56 : 34,
-              fontWeight: FontWeight.w800,
-              letterSpacing: isDesktop ? -1.8 : -1.0,
-              height: 1.07,
-              color: Colors.white,
-            ),
-            children: const [
-              TextSpan(text: 'Jelajah '),
-              TextSpan(
-                text: 'Nusantara,',
-                style: TextStyle(color: AppColors.secondaryLight),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 780),
+          child: Text.rich(
+            TextSpan(
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontFamilyFallback: AppTypography.fontFallback,
+                fontSize: isDesktop ? 58 : 34,
+                fontWeight: FontWeight.w800,
+                letterSpacing: isDesktop ? -1.8 : -1.0,
+                height: 1.07,
+                color: Colors.white,
               ),
-              TextSpan(text: '\natur kunjunganmu.'),
-            ],
+              children: const [
+                TextSpan(text: 'Jelajah '),
+                TextSpan(
+                  text: 'Nusantara,',
+                  style: TextStyle(color: AppColors.secondaryLight),
+                ),
+                TextSpan(text: '\natur kunjunganmu.'),
+              ],
+            ),
+            textAlign: TextAlign.center,
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
+          constraints: const BoxConstraints(maxWidth: 560),
           child: Text(
             'Temukan destinasi pilihan dari pegunungan hingga pantai, bandingkan harga tiket transparan, dan jadwalkan kunjunganmu dalam satu aplikasi.',
+            textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: isDesktop ? 15.5 : 14,
+              fontSize: isDesktop ? 16 : 14,
               height: 1.6,
               color: Colors.white.withValues(alpha: 0.90),
             ),
@@ -93,9 +98,9 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
         ),
         const SizedBox(height: AppSpacing.xl),
 
-        // Pure-White Elevated Search Dock + Sunlit Amber CTA
+        // Pure-White Elevated Search Dock + Travel Sky Blue CTA
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
+          constraints: const BoxConstraints(maxWidth: 620),
           child: Container(
             padding: EdgeInsets.fromLTRB(
               widget.isCompactMobile ? 14 : 18,
@@ -171,6 +176,7 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
         const SizedBox(height: AppSpacing.md),
 
         Wrap(
+          alignment: WrapAlignment.center,
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
@@ -301,26 +307,17 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                           ],
                         ),
 
-                        SizedBox(height: isDesktop ? 44 : 28),
+                        SizedBox(height: isDesktop ? 40 : 28),
 
-                        if (isDesktop)
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Expanded(flex: 6, child: leftContent),
-                              const SizedBox(width: 36),
-                              Expanded(flex: 5, child: fannedCardDeck),
-                            ],
-                          )
-                        else
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              leftContent,
-                              const SizedBox(height: AppSpacing.xxl),
-                              fannedCardDeck,
-                            ],
+                        // Vertical Centered Hero Body (baik Desktop maupun Mobile)
+                        heroHeaderContent,
+                        SizedBox(height: isDesktop ? 44 : 28),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: isDesktop ? 740 : double.infinity,
                           ),
+                          child: fannedCardDeck,
+                        ),
                       ],
                     ),
                   ),
@@ -361,7 +358,7 @@ class _FannedDestinationDeck extends StatelessWidget {
     final count = items.length;
     final prevIndex = (activeIndex - 1 + count) % count;
     final nextIndex = (activeIndex + 1) % count;
-    final deckHeight = isDesktop ? 400.0 : 300.0;
+    final deckHeight = isDesktop ? 370.0 : 290.0;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -378,15 +375,15 @@ class _FannedDestinationDeck extends StatelessWidget {
                 Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 36 : 22,
+                      horizontal: isDesktop ? 110 : 22,
                       vertical: 14,
                     ),
                     child: Transform.translate(
-                      offset: Offset(isDesktop ? -34 : -22, 10),
+                      offset: Offset(isDesktop ? -104 : -22, 12),
                       child: Transform.rotate(
-                        angle: -0.09,
+                        angle: -0.075,
                         child: Transform.scale(
-                          scale: 0.90,
+                          scale: 0.88,
                           child: _DeckCardItem(
                             destination: items[prevIndex],
                             isFront: false,
@@ -403,15 +400,15 @@ class _FannedDestinationDeck extends StatelessWidget {
                 Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 36 : 22,
+                      horizontal: isDesktop ? 110 : 22,
                       vertical: 14,
                     ),
                     child: Transform.translate(
-                      offset: Offset(isDesktop ? 36 : 24, 6),
+                      offset: Offset(isDesktop ? 104 : 24, 10),
                       child: Transform.rotate(
-                        angle: 0.095,
+                        angle: 0.08,
                         child: Transform.scale(
-                          scale: 0.93,
+                          scale: 0.90,
                           child: _DeckCardItem(
                             destination: items[nextIndex],
                             isFront: false,
@@ -423,11 +420,11 @@ class _FannedDestinationDeck extends StatelessWidget {
                   ),
                 ),
 
-              // Active Front Card (smooth cross-fade & slight organic tilt)
+              // Active Front Card
               Positioned.fill(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: isDesktop ? 32 : 18,
+                    horizontal: isDesktop ? 104 : 18,
                     vertical: 6,
                   ),
                   child: AnimatedSwitcher(
