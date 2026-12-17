@@ -6,12 +6,10 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/destination.dart';
 
-/// Kartu destinasi modern: Full-Bleed Portrait Poster + Translucent Glass Dock.
-/// Dioptimalkan untuk transisi ultra-halus (zero "deg" / zero frame-1 hitch):
-/// - Bingkai kartu & shadow statis (tidak memicu re-blur shadow per frame)
-/// - Foto di-scale murni lewat GPU Transform di dalam RepaintBoundary terpisah
-///   dengan FilterQuality.medium dan kurva S-curve lembut (easeInOutCubic, 450ms)
-/// - Tombol panah Terracotta meluncur selaras dengan kurva yang sama.
+/// Kartu destinasi modern: Full-Bleed Portrait Poster + Authentic Glassmorphism Dock.
+/// - Foto full-bleed statis (sehingga BackdropFilter di-cache GPU & 0 stutter/deg)
+/// - Frosted glass dock dengan real blur (sigma 16), luminous glass sheen, & specular rim
+/// - Hover menggerakkan kilau tepi kaca + tombol panah Terracotta Coral dengan mulus.
 class PosterDestinationCard extends StatefulWidget {
   const PosterDestinationCard({
     required this.destination,
@@ -30,81 +28,22 @@ class PosterDestinationCard extends StatefulWidget {
   State<PosterDestinationCard> createState() => _PosterDestinationCardState();
 }
 
-class _PosterDestinationCardState extends State<PosterDestinationCard>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _hoverController;
-  late final Animation<double> _hoverAnim;
+class _PosterDestinationCardState extends State<PosterDestinationCard> {
+  bool _hovered = false;
   bool _pressed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _hoverController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 450),
-      reverseDuration: const Duration(milliseconds: 360),
-    );
-    // S-curve halus: mulai lembut dari kecepatan 0 (tidak "deg") lalu berhenti halus.
-    _hoverAnim = CurvedAnimation(
-      parent: _hoverController,
-      curve: Curves.easeInOutCubic,
-      reverseCurve: Curves.easeInOutCubic,
-    );
-  }
-
-  @override
-  void dispose() {
-    _hoverController.dispose();
-    super.dispose();
-  }
-
-  void _setHovered(bool value) {
-    if (value) {
-      _hoverController.forward();
-    } else {
-      _hoverController.reverse();
-      if (_pressed) setState(() => _pressed = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final dest = widget.destination;
 
-    // Pre-build & isolate photo texture with FilterQuality.medium for silky sub-pixel scaling
-    final photoChild = RepaintBoundary(
-      child: dest.imageUrl != null
-          ? CachedNetworkImage(
-              imageUrl: dest.imageUrl!,
-              fit: BoxFit.cover,
-              filterQuality: FilterQuality.medium,
-              placeholder: (_, _) => Container(color: AppColors.darkCanvas),
-              errorWidget: (_, _, _) => Container(
-                color: AppColors.darkCanvas,
-                alignment: Alignment.center,
-                child: const Icon(
-                  Icons.landscape_outlined,
-                  size: 36,
-                  color: Colors.white38,
-                ),
-              ),
-            )
-          : Container(
-              color: AppColors.darkCanvas,
-              alignment: Alignment.center,
-              child: const Icon(
-                Icons.landscape_outlined,
-                size: 36,
-                color: Colors.white38,
-              ),
-            ),
-    );
-
     return RepaintBoundary(
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
-        onEnter: (_) => _setHovered(true),
-        onExit: (_) => _setHovered(false),
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() {
+          _hovered = false;
+          _pressed = false;
+        }),
         child: GestureDetector(
           onTapDown: (_) => setState(() => _pressed = true),
           onTapUp: (_) => setState(() => _pressed = false),
@@ -115,7 +54,6 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
             duration: const Duration(milliseconds: 140),
             curve: Curves.easeOutCubic,
             child: DecoratedBox(
-              // Static ambient shadow — tidak di-blur ulang per frame sehingga 0 hitch
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(AppRadius.lg),
                 boxShadow: [
@@ -131,72 +69,97 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    // 1. Silky GPU-Only Photo Zoom (1.0 -> 1.045)
-                    AnimatedBuilder(
-                      animation: _hoverAnim,
-                      child: photoChild,
-                      builder: (context, child) {
-                        final scale = 1.0 + (0.045 * _hoverAnim.value);
-                        return Transform.scale(
-                          scale: scale,
+                    // 1. Full-Bleed Static Photo (membuat BackdropFilter 100% mulus & tajam)
+                    if (dest.imageUrl != null)
+                      CachedNetworkImage(
+                        imageUrl: dest.imageUrl!,
+                        fit: BoxFit.cover,
+                        filterQuality: FilterQuality.medium,
+                        placeholder: (_, _) =>
+                            Container(color: AppColors.darkCanvas),
+                        errorWidget: (_, _, _) => Container(
+                          color: AppColors.darkCanvas,
                           alignment: Alignment.center,
-                          child: child,
-                        );
-                      },
-                    ),
+                          child: const Icon(
+                            Icons.landscape_outlined,
+                            size: 36,
+                            color: Colors.white38,
+                          ),
+                        ),
+                      )
+                    else
+                      Container(
+                        color: AppColors.darkCanvas,
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.landscape_outlined,
+                          size: 36,
+                          color: Colors.white38,
+                        ),
+                      ),
 
-                    // 2. Editorial Vignette (statis)
+                    // 2. Soft Editorial Vignette (menjaga keterbacaan di atas foto terang)
                     const DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          stops: [0.0, 0.48, 1.0],
+                          stops: [0.0, 0.55, 1.0],
                           colors: [
-                            Color(0x33161311),
+                            Color(0x2E161311),
                             Colors.transparent,
-                            Color(0xB8161311),
+                            Color(0x88161311),
                           ],
                         ),
                       ),
                     ),
 
-                    // 3. Minimalist Bookmark Button (Top-Right)
+                    // 3. Glassmorphic Bookmark Pill (Top-Right)
                     Positioned(
                       top: AppSpacing.md,
                       right: AppSpacing.md,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        decoration: BoxDecoration(
-                          color: widget.isSaved
-                              ? AppColors.primary
-                              : const Color(0x99161311),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.22),
-                          ),
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          shape: const CircleBorder(),
-                          clipBehavior: Clip.antiAlias,
-                          child: InkWell(
-                            onTap: widget.onToggleSave,
-                            child: SizedBox(
-                              width: 38,
-                              height: 38,
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 220),
-                                transitionBuilder: (child, anim) =>
-                                    ScaleTransition(scale: anim, child: child),
-                                child: Icon(
-                                  widget.isSaved
-                                      ? Icons.bookmark_rounded
-                                      : Icons.bookmark_border_rounded,
-                                  key: ValueKey(widget.isSaved),
-                                  size: 18,
-                                  color: Colors.white,
+                      child: ClipOval(
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            decoration: BoxDecoration(
+                              color: widget.isSaved
+                                  ? AppColors.primary
+                                  : Colors.white.withValues(alpha: 0.18),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white.withValues(
+                                  alpha: widget.isSaved ? 0.35 : 0.38,
+                                ),
+                              ),
+                            ),
+                            child: Material(
+                              color: Colors.transparent,
+                              shape: const CircleBorder(),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                onTap: widget.onToggleSave,
+                                child: SizedBox(
+                                  width: 38,
+                                  height: 38,
+                                  child: AnimatedSwitcher(
+                                    duration: const Duration(milliseconds: 200),
+                                    transitionBuilder: (child, anim) =>
+                                        ScaleTransition(
+                                          scale: anim,
+                                          child: child,
+                                        ),
+                                    child: Icon(
+                                      widget.isSaved
+                                          ? Icons.bookmark_rounded
+                                          : Icons.bookmark_border_rounded,
+                                      key: ValueKey(widget.isSaved),
+                                      size: 18,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -205,18 +168,18 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                       ),
                     ),
 
-                    // 4. Sleek Translucent Dark-Glass Dock (border & arrow synced smoothly)
+                    // 4. Authentic Frosted Glassmorphism Dock (Bottom)
                     Positioned(
                       left: AppSpacing.md,
                       right: AppSpacing.md,
                       bottom: AppSpacing.md,
-                      child: AnimatedBuilder(
-                        animation: _hoverAnim,
-                        builder: (context, _) {
-                          final t = _hoverAnim.value;
-                          final borderAlpha = lerpDouble(0.16, 0.34, t)!;
-
-                          return Container(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 240),
+                            curve: Curves.easeOutCubic,
                             padding: const EdgeInsets.fromLTRB(
                               AppSpacing.lg,
                               AppSpacing.md,
@@ -224,19 +187,27 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                               AppSpacing.md,
                             ),
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
+                              gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                                 colors: [
-                                  Color(0xCC231E1B),
-                                  Color(0xD914110F),
+                                  Colors.white.withValues(
+                                    alpha: _hovered ? 0.24 : 0.18,
+                                  ),
+                                  Colors.white.withValues(
+                                    alpha: _hovered ? 0.10 : 0.06,
+                                  ),
                                 ],
+                              ),
+                              color: const Color(0xFF161311).withValues(
+                                alpha: 0.28,
                               ),
                               borderRadius: BorderRadius.circular(AppRadius.md),
                               border: Border.all(
                                 color: Colors.white.withValues(
-                                  alpha: borderAlpha,
+                                  alpha: _hovered ? 0.45 : 0.28,
                                 ),
+                                width: 1.1,
                               ),
                             ),
                             child: Row(
@@ -253,7 +224,14 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: AppTypography.microLabel(
-                                          color: const Color(0xFFFF9670),
+                                          color: const Color(0xFFFFB499),
+                                        ).copyWith(
+                                          shadows: const [
+                                            Shadow(
+                                              color: Color(0x66000000),
+                                              blurRadius: 6,
+                                            ),
+                                          ],
                                         ),
                                       ),
                                       const SizedBox(height: AppSpacing.xs),
@@ -261,7 +239,15 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                         dest.name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: AppTypography.cardTitle(),
+                                        style: AppTypography.cardTitle()
+                                            .copyWith(
+                                              shadows: const [
+                                                Shadow(
+                                                  color: Color(0x66000000),
+                                                  blurRadius: 10,
+                                                ),
+                                              ],
+                                            ),
                                       ),
                                       const SizedBox(height: AppSpacing.xs),
                                       Text(
@@ -270,7 +256,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                         overflow: TextOverflow.ellipsis,
                                         style: AppTypography.priceMedium(
                                           color: Colors.white.withValues(
-                                            alpha: 0.88,
+                                            alpha: 0.94,
                                           ),
                                         ).copyWith(fontSize: 12.5),
                                       ),
@@ -278,21 +264,32 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.md),
-                                Transform.scale(
-                                  scale: 1.0 + (0.06 * t),
+                                AnimatedScale(
+                                  scale: _hovered ? 1.07 : 1.0,
+                                  duration: const Duration(milliseconds: 220),
+                                  curve: Curves.easeOutCubic,
                                   child: Container(
                                     width: 40,
                                     height: 40,
                                     decoration: BoxDecoration(
-                                      color: Color.lerp(
-                                        AppColors.primary,
-                                        AppColors.primaryDark,
-                                        t * 0.3,
-                                      ),
+                                      color: _hovered
+                                          ? AppColors.primaryDark
+                                          : AppColors.primary,
                                       shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: Colors.white.withValues(
+                                          alpha: 0.25,
+                                        ),
+                                      ),
                                     ),
-                                    child: Transform.translate(
-                                      offset: Offset(2.5 * t, 0),
+                                    child: AnimatedSlide(
+                                      offset: _hovered
+                                          ? const Offset(0.08, 0)
+                                          : Offset.zero,
+                                      duration: const Duration(
+                                        milliseconds: 220,
+                                      ),
+                                      curve: Curves.easeOutCubic,
                                       child: const Icon(
                                         Icons.arrow_forward_rounded,
                                         size: 18,
@@ -303,8 +300,8 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                 ),
                               ],
                             ),
-                          );
-                        },
+                          ),
+                        ),
                       ),
                     ),
                   ],
