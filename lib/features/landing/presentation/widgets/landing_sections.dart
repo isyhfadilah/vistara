@@ -517,175 +517,328 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
     );
 
     final ticketCard = Container(
-      padding: EdgeInsets.all(isDesktop ? 30 : 22),
       decoration: BoxDecoration(
         color: AppColors.background,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF161311).withValues(alpha: 0.22),
+            blurRadius: 30,
+            offset: const Offset(0, 14),
+          ),
+        ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      selected.location.toUpperCase(),
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.4,
-                        color: AppColors.primary,
+          // 1. Ticket Photo Header Strip + VISTARA PASS Stamp
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            child: SizedBox(
+              height: 124,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 350),
+                    child: selected.imageUrl != null
+                        ? CachedNetworkImage(
+                            key: ValueKey('ticket-${selected.id}'),
+                            imageUrl: selected.imageUrl!,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: double.infinity,
+                            placeholder: (_, _) =>
+                                Container(color: AppColors.darkCanvas),
+                            errorWidget: (_, _, _) =>
+                                Container(color: AppColors.darkCanvas),
+                          )
+                        : Container(
+                            key: const ValueKey('ticket-fallback'),
+                            color: AppColors.darkCanvas,
+                          ),
+                  ),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.45, 1.0],
+                        colors: [
+                          Color(0x66161311),
+                          Color(0x33161311),
+                          Color(0xD9161311),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      selected.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.editorialSerif(
-                        size: 26,
-                        color: AppColors.textPrimary,
-                      ),
+                  ),
+                  Positioned(
+                    top: 14,
+                    left: 18,
+                    right: 18,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.45),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.24),
+                            ),
+                          ),
+                          child: const Text(
+                            'VISTARA PASS',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.5,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          'NO. 0${_selectedIndex + 1}',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.4,
+                            color: Colors.white.withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  Positioned(
+                    left: 18,
+                    right: 18,
+                    bottom: 14,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          selected.location.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.4,
+                            color: Color(0xFFFFA582),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          selected.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.editorialSerif(
+                            size: 26,
+                            color: Colors.white,
+                            height: 1.1,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              Text(
-                formatRupiah(selected.price),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
+            ),
           ),
-          const Divider(height: 28),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+
+          // 2. Ticket Body: Metadata + Stepper
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              isDesktop ? 26 : 20,
+              20,
+              isDesktop ? 26 : 20,
+              18,
+            ),
+            child: Column(
+              children: [
+                Row(
                   children: [
-                    const Text(
-                      'Jumlah Pengunjung',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                    Expanded(
+                      child: _TicketMetaCell(
+                        label: 'KATEGORI',
+                        value: selected.category,
                       ),
                     ),
-                    Text(
-                      'Fleksibel 1–100 orang',
-                      style: Theme.of(context).textTheme.labelSmall,
+                    Expanded(
+                      child: _TicketMetaCell(
+                        label: 'TIKET / ORANG',
+                        value: formatRupiah(selected.price),
+                        alignEnd: true,
+                      ),
                     ),
                   ],
                 ),
-              ),
-              Container(
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceSubtle,
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                const SizedBox(height: 18),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceSubtle,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Jumlah Pengunjung',
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            Text(
+                              'Fleksibel 1–100 orang',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _StepperCircleButton(
+                            icon: Icons.remove_rounded,
+                            tooltip: 'Kurangi',
+                            onPressed: _people > 1
+                                ? () => setState(() => _people--)
+                                : null,
+                          ),
+                          SizedBox(
+                            width: 34,
+                            child: Text(
+                              '$_people',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ),
+                          _StepperCircleButton(
+                            icon: Icons.add_rounded,
+                            tooltip: 'Tambah',
+                            primary: true,
+                            onPressed: _people < 100
+                                ? () => setState(() => _people++)
+                                : null,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+              ],
+            ),
+          ),
+
+          // 3. Iconic Ticket Perforation Line + Terracotta Semicircle Notches
+          const _TicketPerforationRow(notchColor: AppColors.primary),
+
+          // 4. Ticket Stub: Right-Aligned Total + Primary CTA
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              isDesktop ? 26 : 20,
+              16,
+              isDesktop ? 26 : 20,
+              22,
+            ),
+            child: Column(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
-                    IconButton(
-                      tooltip: 'Kurangi',
-                      onPressed: _people > 1
-                          ? () => setState(() => _people--)
-                          : null,
-                      icon: const Icon(Icons.remove_rounded, size: 18),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'ESTIMASI TOTAL',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.3,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '$_people orang · tanpa biaya tersembunyi',
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                      ],
                     ),
-                    SizedBox(
-                      width: 30,
-                      child: Text(
-                        '$_people',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          switchInCurve: Curves.easeOutCubic,
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(
+                                opacity: animation,
+                                child: SlideTransition(
+                                  position: Tween<Offset>(
+                                    begin: const Offset(0, 0.2),
+                                    end: Offset.zero,
+                                  ).animate(animation),
+                                  child: child,
+                                ),
+                              ),
+                          child: Text(
+                            formatRupiah(total),
+                            key: ValueKey(total),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.6,
+                              color: AppColors.primary,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                    IconButton(
-                      tooltip: 'Tambah',
-                      onPressed: _people < 100
-                          ? () => setState(() => _people++)
-                          : null,
-                      icon: const Icon(Icons.add_rounded, size: 18),
-                    ),
                   ],
                 ),
-              ),
-            ],
-          ),
-          const Divider(height: 28),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Estimasi Total',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Flexible(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
-                  switchInCurve: Curves.easeOutCubic,
-                  transitionBuilder: (child, animation) => FadeTransition(
-                    opacity: animation,
-                    child: SlideTransition(
-                      position: Tween<Offset>(
-                        begin: const Offset(0, 0.25),
-                        end: Offset.zero,
-                      ).animate(animation),
-                      child: child,
-                    ),
-                  ),
-                  child: Text(
-                    formatRupiah(total),
-                    key: ValueKey(total),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.end,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
-                      color: AppColors.primary,
-                    ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => widget.onReserve(selected),
+                    icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                    iconAlignment: IconAlignment.end,
+                    label: const Text('Buat Reservasi Sekarang'),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: () => widget.onReserve(selected),
-              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-              iconAlignment: IconAlignment.end,
-              label: const Text('Buat Reservasi Sekarang'),
-            ),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: TextButton(
-              onPressed: () => widget.onOpenDetail(selected),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.textSecondary,
-              ),
-              child: const Text('Lihat Detail Destinasi'),
+                const SizedBox(height: 6),
+                SizedBox(
+                  width: double.infinity,
+                  child: TextButton(
+                    onPressed: () => widget.onOpenDetail(selected),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.textSecondary,
+                    ),
+                    child: const Text('Lihat Detail Destinasi'),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
