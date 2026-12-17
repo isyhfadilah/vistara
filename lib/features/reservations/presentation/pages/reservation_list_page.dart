@@ -404,12 +404,16 @@ class _ReservationPassCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          '${reservation.people} orang',
-                          style: textTheme.bodyMedium,
+                        Expanded(
+                          child: Text(
+                            '${reservation.people} orang',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodyMedium,
+                          ),
                         ),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           formatRupiah(reservation.totalPrice),
                           style: AppTypography.priceMedium(

@@ -342,12 +342,16 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
 
                         // Summary
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              '${formatRupiah(destination.price)} × $_people orang',
-                              style: textTheme.bodyMedium,
+                            Expanded(
+                              child: Text(
+                                '${formatRupiah(destination.price)} × $_people orang',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodyMedium,
+                              ),
                             ),
+                            const SizedBox(width: AppSpacing.md),
                             Text(
                               formatRupiah(totalPrice),
                               style: AppTypography.priceMedium(),
