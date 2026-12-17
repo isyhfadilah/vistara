@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
@@ -90,8 +88,7 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
           ),
         ),
 
-        // 2. Dual Editorial Scrim (kiri-ke-kanan + vertikal) agar kontras teks selalu tinggi
-        //    sementara sisi kanan fotografi tetap cerah dan hidup.
+        // 2. Crisp Oceanic Midnight Scrim (#0B1324 — segar & bersih untuk palet Travel Sky Blue)
         const Positioned.fill(
           child: DecoratedBox(
             decoration: BoxDecoration(
@@ -100,10 +97,10 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                 end: Alignment.bottomCenter,
                 stops: [0.0, 0.36, 0.72, 1.0],
                 colors: [
-                  Color(0xB3161311),
-                  Color(0x5C161311),
-                  Color(0xB8161311),
-                  Color(0xF2161311),
+                  Color(0xA60B1324),
+                  Color(0x4D0B1324),
+                  Color(0xAD0B1324),
+                  Color(0xEB0B1324),
                 ],
               ),
             ),
@@ -115,11 +112,11 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
               gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
-                stops: [0.0, 0.55, 1.0],
+                stops: [0.0, 0.56, 1.0],
                 colors: [
-                  Color(0xB8161311),
-                  Color(0x52161311),
-                  Color(0x14161311),
+                  Color(0xA60B1324),
+                  Color(0x450B1324),
+                  Color(0x0D0B1324),
                 ],
               ),
             ),
@@ -253,42 +250,39 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                             ),
                           const SizedBox(height: 18),
 
-                          // Iconic High-Contrast Editorial Headline
+                          // Fresh Modern Geometric Display Headline (senada dengan wordmark vistara)
                           ConstrainedBox(
                             constraints: BoxConstraints(
                               maxWidth: isDesktop ? 760 : double.infinity,
                             ),
                             child: Text.rich(
                               TextSpan(
-                                style: AppTypography.displayHero(
-                                  isDesktop: isDesktop,
-                                ).copyWith(
-                                  fontWeight: FontWeight.w700,
+                                style: TextStyle(
+                                  fontFamily: AppTypography.fontFamily,
+                                  fontFamilyFallback:
+                                      AppTypography.fontFallback,
+                                  fontSize: isDesktop ? 62 : 36,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: isDesktop ? -2.0 : -1.1,
+                                  height: 1.06,
+                                  color: Colors.white,
                                   shadows: const [
                                     Shadow(
-                                      color: Color(0x88000000),
+                                      color: Color(0x770B1324),
                                       blurRadius: 20,
                                       offset: Offset(0, 4),
                                     ),
                                   ],
                                 ),
-                                children: [
-                                  const TextSpan(text: 'Jelajah '),
+                                children: const [
+                                  TextSpan(text: 'Jelajah '),
                                   TextSpan(
                                     text: 'Nusantara,',
-                                    style: AppTypography.heroAccent(
-                                      isDesktop: isDesktop,
-                                    ).copyWith(
-                                      shadows: const [
-                                        Shadow(
-                                          color: Color(0x99000000),
-                                          blurRadius: 20,
-                                          offset: Offset(0, 4),
-                                        ),
-                                      ],
+                                    style: TextStyle(
+                                      color: AppColors.secondaryLight,
                                     ),
                                   ),
-                                  const TextSpan(text: '\natur kunjunganmu.'),
+                                  TextSpan(text: '\natur kunjunganmu.'),
                                 ],
                               ),
                             ),
@@ -301,102 +295,92 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                               style: TextStyle(
                                 fontSize: isDesktop ? 16 : 14.5,
                                 height: 1.6,
-                                color: Colors.white.withValues(alpha: 0.86),
+                                color: Colors.white.withValues(alpha: 0.88),
                               ),
                             ),
                           ),
                           SizedBox(height: isDesktop ? 32 : 24),
 
-                          // Translucent Editorial Search Bar + Heroic Terracotta CTA
+                          // Crisp Pure-White Elevated Search Dock (fresh & familier ala travel modern)
                           ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 620),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(
-                                AppRadius.pill,
+                            child: Container(
+                              padding: EdgeInsets.fromLTRB(
+                                widget.isCompactMobile ? 14 : 20,
+                                6,
+                                6,
+                                6,
                               ),
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(
-                                  sigmaX: 14,
-                                  sigmaY: 14,
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.pill,
                                 ),
-                                child: Container(
-                                  padding: EdgeInsets.fromLTRB(
-                                    widget.isCompactMobile ? 14 : 20,
-                                    6,
-                                    6,
-                                    6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.14),
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadius.pill,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.darkCanvas.withValues(
+                                      alpha: 0.34,
                                     ),
-                                    border: Border.all(
-                                      color: Colors.white.withValues(
-                                        alpha: 0.28,
-                                      ),
-                                    ),
+                                    blurRadius: 28,
+                                    offset: const Offset(0, 12),
                                   ),
-                                  child: Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.search_rounded,
-                                        size: 20,
-                                        color: Colors.white,
+                                ],
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(
+                                    Icons.search_rounded,
+                                    size: 21,
+                                    color: AppColors.primary,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: TextField(
+                                      controller: widget.searchController,
+                                      onSubmitted: (_) =>
+                                          widget.onSubmitSearch(null),
+                                      style: const TextStyle(
+                                        fontSize: 14.5,
+                                        color: AppColors.textPrimary,
                                       ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: TextField(
-                                          controller: widget.searchController,
-                                          onSubmitted: (_) =>
-                                              widget.onSubmitSearch(null),
-                                          style: const TextStyle(
-                                            fontSize: 14.5,
-                                            color: Colors.white,
-                                          ),
-                                          cursorColor: Colors.white,
-                                          decoration: InputDecoration(
-                                            hintText: widget.isCompactMobile
-                                                ? 'Cari Bromo, Bali, Padar...'
-                                                : 'Cari tujuanmu: Pulau Padar, Bromo, Dieng...',
-                                            hintStyle: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.white.withValues(
-                                                alpha: 0.72,
-                                              ),
+                                      decoration: InputDecoration(
+                                        hintText: widget.isCompactMobile
+                                            ? 'Cari Bromo, Bali, Padar...'
+                                            : 'Mau ke mana? Coba Pulau Padar, Bromo, Dieng...',
+                                        hintStyle: const TextStyle(
+                                          fontSize: 14,
+                                          color: AppColors.textMuted,
+                                        ),
+                                        border: InputBorder.none,
+                                        enabledBorder: InputBorder.none,
+                                        focusedBorder: InputBorder.none,
+                                        filled: false,
+                                        isDense: true,
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                              vertical: 12,
                                             ),
-                                            border: InputBorder.none,
-                                            enabledBorder: InputBorder.none,
-                                            focusedBorder: InputBorder.none,
-                                            filled: false,
-                                            isDense: true,
-                                            contentPadding:
-                                                const EdgeInsets.symmetric(
-                                                  vertical: 12,
-                                                ),
-                                          ),
-                                        ),
                                       ),
-                                      const SizedBox(width: 8),
-                                      FilledButton(
-                                        onPressed: () =>
-                                            widget.onSubmitSearch(null),
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor: AppColors.primary,
-                                          foregroundColor: Colors.white,
-                                          minimumSize: const Size(0, 44),
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: widget.isCompactMobile
-                                                ? 14
-                                                : 22,
-                                            vertical: 10,
-                                          ),
-                                        ),
-                                        child: const Text('Mulai Jelajah'),
-                                      ),
-                                    ],
+                                    ),
                                   ),
-                                ),
+                                  const SizedBox(width: 8),
+                                  FilledButton(
+                                    onPressed: () =>
+                                        widget.onSubmitSearch(null),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: AppColors.primary,
+                                      foregroundColor: Colors.white,
+                                      minimumSize: const Size(0, 44),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: widget.isCompactMobile
+                                            ? 14
+                                            : 22,
+                                        vertical: 10,
+                                      ),
+                                    ),
+                                    child: const Text('Mulai Jelajah'),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
