@@ -133,13 +133,15 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
             bottom: false,
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1220),
+                constraints: const BoxConstraints(
+                  maxWidth: AppSpacing.maxContentWidth,
+                ),
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
-                    isDesktop ? 40 : 20,
-                    isDesktop ? 22 : 14,
-                    isDesktop ? 40 : 20,
-                    isDesktop ? 36 : 24,
+                    AppSpacing.pageX(isDesktop),
+                    isDesktop ? AppSpacing.xl : AppSpacing.lg,
+                    AppSpacing.pageX(isDesktop),
+                    isDesktop ? AppSpacing.xxl : AppSpacing.xl,
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -274,13 +276,9 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                                   const TextSpan(text: 'Jelajah '),
                                   TextSpan(
                                     text: 'Nusantara,',
-                                    style: AppTypography.editorialSerif(
-                                      size: isDesktop ? 76 : 45,
-                                      color: const Color(0xFFFF8559),
-                                      italic: true,
-                                      height: 1.02,
+                                    style: AppTypography.heroAccent(
+                                      isDesktop: isDesktop,
                                     ).copyWith(
-                                      fontWeight: FontWeight.w700,
                                       shadows: const [
                                         Shadow(
                                           color: Color(0x99000000),

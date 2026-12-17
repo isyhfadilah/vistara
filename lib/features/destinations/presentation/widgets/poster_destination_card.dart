@@ -117,7 +117,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
             child: DecoratedBox(
               // Static ambient shadow — tidak di-blur ulang per frame sehingga 0 hitch
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFF161311).withValues(alpha: 0.14),
@@ -127,7 +127,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                 ],
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -163,8 +163,8 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
 
                     // 3. Minimalist Bookmark Button (Top-Right)
                     Positioned(
-                      top: 14,
-                      right: 14,
+                      top: AppSpacing.md,
+                      right: AppSpacing.md,
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOutCubic,
@@ -207,9 +207,9 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
 
                     // 4. Sleek Translucent Dark-Glass Dock (border & arrow synced smoothly)
                     Positioned(
-                      left: 12,
-                      right: 12,
-                      bottom: 12,
+                      left: AppSpacing.md,
+                      right: AppSpacing.md,
+                      bottom: AppSpacing.md,
                       child: AnimatedBuilder(
                         animation: _hoverAnim,
                         builder: (context, _) {
@@ -217,7 +217,12 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                           final borderAlpha = lerpDouble(0.16, 0.34, t)!;
 
                           return Container(
-                            padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+                            padding: const EdgeInsets.fromLTRB(
+                              AppSpacing.lg,
+                              AppSpacing.md,
+                              AppSpacing.md,
+                              AppSpacing.md,
+                            ),
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
                                 begin: Alignment.topLeft,
@@ -227,7 +232,7 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                   Color(0xD914110F),
                                 ],
                               ),
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                               border: Border.all(
                                 color: Colors.white.withValues(
                                   alpha: borderAlpha,
@@ -247,41 +252,32 @@ class _PosterDestinationCardState extends State<PosterDestinationCard>
                                         '${dest.category.toUpperCase()}  ·  ${dest.location}',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 10.5,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 1.1,
-                                          color: Color(0xFFFF9670),
+                                        style: AppTypography.microLabel(
+                                          color: const Color(0xFFFF9670),
                                         ),
                                       ),
-                                      const SizedBox(height: 4),
+                                      const SizedBox(height: AppSpacing.xs),
                                       Text(
                                         dest.name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: AppTypography.editorialSerif(
-                                          size: 24,
-                                          color: Colors.white,
-                                          height: 1.1,
-                                        ),
+                                        style: AppTypography.cardTitle(),
                                       ),
-                                      const SizedBox(height: 5),
+                                      const SizedBox(height: AppSpacing.xs),
                                       Text(
                                         '${formatRupiah(dest.price)} / orang',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w600,
+                                        style: AppTypography.priceMedium(
                                           color: Colors.white.withValues(
                                             alpha: 0.88,
                                           ),
-                                        ),
+                                        ).copyWith(fontSize: 12.5),
                                       ),
                                     ],
                                   ),
                                 ),
-                                const SizedBox(width: 10),
+                                const SizedBox(width: AppSpacing.md),
                                 Transform.scale(
                                   scale: 1.0 + (0.06 * t),
                                   child: Container(
