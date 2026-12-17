@@ -28,7 +28,7 @@ class EditorialStorySpread extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppRadius.md),
         child: AspectRatio(
-          aspectRatio: isDesktop ? 4 / 5 : 4 / 3,
+          aspectRatio: isDesktop ? 4 / 3 : 16 / 10,
           child: destination.imageUrl != null
               ? CachedNetworkImage(
                   imageUrl: destination.imageUrl!,
@@ -169,8 +169,8 @@ class EditorialStorySpread extends StatelessWidget {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Expanded(flex: 6, child: photo),
-          const SizedBox(width: 64),
+          Expanded(flex: 5, child: photo),
+          const SizedBox(width: 48),
           Expanded(flex: 5, child: story),
         ],
       );
