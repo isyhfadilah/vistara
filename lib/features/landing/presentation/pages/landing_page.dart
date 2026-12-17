@@ -63,16 +63,18 @@ class _LandingPageState extends ConsumerState<LandingPage> {
             // Chapter 2 & 3: Warm Paper Editorial Canvas (#FAF7F2)
             Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1220),
+                constraints: const BoxConstraints(
+                  maxWidth: AppSpacing.maxContentWidth,
+                ),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: isDesktop ? 40 : 20,
+                    horizontal: AppSpacing.pageX(isDesktop),
                   ),
                   child: Column(
                     children: [
                       // Editorial Asymmetric Story Spread
                       if (destinations.isNotEmpty) ...[
-                        SizedBox(height: isDesktop ? 104 : 64),
+                        SizedBox(height: AppSpacing.sectionY(isDesktop)),
                         EditorialStorySpread(
                           destination: destinations.length > 1
                               ? destinations[1]
@@ -99,7 +101,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                         ),
                       ],
 
-                      SizedBox(height: isDesktop ? 112 : 72),
+                      SizedBox(height: AppSpacing.sectionY(isDesktop)),
 
                       // Interactive Magazine Gallery with Terracotta Underline Tabs
                       EditorialGallerySection(
@@ -116,7 +118,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                         onViewAll: () => context.goNamed('destinations'),
                       ),
 
-                      SizedBox(height: isDesktop ? 104 : 64),
+                      SizedBox(height: AppSpacing.sectionY(isDesktop)),
                     ],
                   ),
                 ),

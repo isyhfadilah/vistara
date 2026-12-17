@@ -26,7 +26,7 @@ class EditorialStorySpread extends StatelessWidget {
     final photo = GestureDetector(
       onTap: onOpenDestination,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: AspectRatio(
           aspectRatio: isDesktop ? 4 / 5 : 4 / 3,
           child: destination.imageUrl != null
@@ -246,10 +246,8 @@ class _EditorialGallerySectionState extends State<EditorialGallerySection> {
                         const TextSpan(text: 'Pilih '),
                         TextSpan(
                           text: 'rute perjalananmu.',
-                          style: AppTypography.editorialSerif(
-                            size: isDesktop ? 44 : 30,
-                            color: AppColors.primary,
-                            italic: true,
+                          style: AppTypography.sectionAccent(
+                            isDesktop: isDesktop,
                           ),
                         ),
                       ],
@@ -460,10 +458,9 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
               const TextSpan(text: 'Rencanakan kunjunganmu,\n'),
               TextSpan(
                 text: 'tanpa menunggu nanti.',
-                style: AppTypography.editorialSerif(
-                  size: isDesktop ? 44 : 30,
+                style: AppTypography.sectionAccent(
+                  isDesktop: isDesktop,
                   color: const Color(0xFFFFE4D6),
-                  italic: true,
                 ),
               ),
             ],
@@ -519,7 +516,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
     final ticketCard = Container(
       decoration: BoxDecoration(
         color: AppColors.background,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF161311).withValues(alpha: 0.22),
@@ -533,7 +530,9 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
         children: [
           // 1. Ticket Photo Header Strip + VISTARA PASS Stamp
           ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(AppRadius.lg),
+            ),
             child: SizedBox(
               height: 124,
               child: Stack(
@@ -637,11 +636,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                           selected.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTypography.editorialSerif(
-                            size: 26,
-                            color: Colors.white,
-                            height: 1.1,
-                          ),
+                          style: AppTypography.cardTitle(),
                         ),
                       ],
                     ),
@@ -680,10 +675,15 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                 ),
                 const SizedBox(height: 18),
                 Container(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.md,
+                    AppSpacing.md,
+                    AppSpacing.md,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Row(
                     children: [
@@ -804,12 +804,7 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.6,
-                          color: AppColors.primary,
-                        ),
+                        style: AppTypography.priceLarge(),
                       ),
                     ),
                   ],
@@ -845,12 +840,18 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
     return Container(
       width: double.infinity,
       color: AppColors.primary,
-      padding: EdgeInsets.symmetric(vertical: isDesktop ? 84 : 52),
+      padding: EdgeInsets.symmetric(
+        vertical: AppSpacing.sectionY(isDesktop),
+      ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1220),
+          constraints: const BoxConstraints(
+            maxWidth: AppSpacing.maxContentWidth,
+          ),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: isDesktop ? 40 : 20),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.pageX(isDesktop),
+            ),
             child: isDesktop
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -1063,12 +1064,18 @@ class EditorialDarkFooter extends StatelessWidget {
     return Container(
       width: double.infinity,
       color: AppColors.darkCanvas,
-      padding: EdgeInsets.symmetric(vertical: isDesktop ? 56 : 40),
+      padding: EdgeInsets.symmetric(
+        vertical: isDesktop ? AppSpacing.xxxl : AppSpacing.xxl,
+      ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1220),
+          constraints: const BoxConstraints(
+            maxWidth: AppSpacing.maxContentWidth,
+          ),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: isDesktop ? 40 : 20),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.pageX(isDesktop),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
