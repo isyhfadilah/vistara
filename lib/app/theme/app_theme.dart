@@ -38,6 +38,53 @@ abstract final class AppColors {
   static const infoText = Color(0xFF075985);
 }
 
+/// Token sudut membulat lembut (Soft Pill & Borderless Photo-First).
+abstract final class AppRadius {
+  static const double input = 14;
+  static const double card = 22;
+  static const double photo = 24;
+  static const double container = 28;
+  static const double pill = 999;
+}
+
+/// Token tipografi editorial Vistara (Plus Jakarta Sans + tight display scale).
+abstract final class AppTypography {
+  static const String fontFamily = 'Plus Jakarta Sans';
+  static const List<String> fontFallback = ['Inter', 'Roboto', 'sans-serif'];
+
+  static TextStyle displayHero({required bool isDesktop}) => TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFallback,
+    fontSize: isDesktop ? 56 : 36,
+    fontWeight: FontWeight.w700,
+    letterSpacing: isDesktop ? -2.0 : -1.2,
+    height: 1.06,
+    color: AppColors.textPrimary,
+  );
+
+  static TextStyle displaySection({
+    required bool isDesktop,
+    Color color = AppColors.textPrimary,
+  }) => TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFallback,
+    fontSize: isDesktop ? 36 : 26,
+    fontWeight: FontWeight.w700,
+    letterSpacing: isDesktop ? -1.1 : -0.7,
+    height: 1.12,
+    color: color,
+  );
+
+  static const TextStyle eyebrow = TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFallback,
+    fontSize: 11.5,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.4,
+    color: AppColors.primary,
+  );
+}
+
 abstract final class AppTheme {
   static ThemeData get light {
     final colorScheme = ColorScheme.fromSeed(
@@ -62,6 +109,20 @@ abstract final class AppTheme {
     );
 
     const textTheme = TextTheme(
+      displayLarge: TextStyle(
+        fontSize: 56,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -2.0,
+        height: 1.06,
+        color: AppColors.textPrimary,
+      ),
+      displayMedium: TextStyle(
+        fontSize: 36,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -1.1,
+        height: 1.12,
+        color: AppColors.textPrimary,
+      ),
       headlineLarge: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.w700,
@@ -112,6 +173,8 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.fontFamily,
+      fontFamilyFallback: AppTypography.fontFallback,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.background,
       textTheme: textTheme,
@@ -135,34 +198,34 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.card),
           side: const BorderSide(color: AppColors.border),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceSubtle,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         hintStyle: const TextStyle(color: AppColors.textMuted),
         labelStyle: const TextStyle(color: AppColors.textSecondary),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.input),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.input),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.input),
           borderSide: const BorderSide(color: AppColors.textPrimary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.input),
           borderSide: const BorderSide(color: AppColors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.input),
           borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
       ),
@@ -171,9 +234,9 @@ abstract final class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
           textStyle: const TextStyle(
             fontSize: 14,
@@ -186,10 +249,10 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.textPrimary,
           minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
           side: const BorderSide(color: AppColors.border),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
           textStyle: const TextStyle(
             fontSize: 14,

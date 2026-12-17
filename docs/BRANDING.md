@@ -95,33 +95,35 @@ Dipilih berdasarkan prinsip UX aplikasi wisata: foto destinasi (yang didominasi 
 
 ---
 
-## 4. Tipografi
+## 4. Tipografi Editorial
 
-Gunakan gaya sans-serif modern yang bersih dan mudah dipindai.
+Gunakan pairing tipografi modern **Plus Jakarta Sans** (UI & body) dengan skala *editorial display* ber-tracking rapat (*tight letter-spacing* `-1.0` hingga `-2.0`) agar headline terasa tajam dan berkarakter seperti majalah perjalanan modern.
 
-| Level | Ukuran | Weight | Penggunaan |
-|---|---|---|---|
-| **Headline Large** | `28 sp` | Bold (`700`) | Judul utama halaman login / hero |
-| **Headline Medium** | `22 sp` | Bold (`700`) | Judul halaman & nama destinasi di detail |
-| **Title Large** | `18 sp` | SemiBold (`600`) | Judul AppBar, judul section |
-| **Title Medium** | `16 sp` | SemiBold (`600`) | Nama destinasi pada kartu |
-| **Body Large** | `15 sp` | Regular (`400`) | Deskripsi utama, teks form |
-| **Body Medium** | `14 sp` | Regular (`400`) | Subjudul, alamat/lokasi, detail reservasi |
-| **Label Large** | `14 sp` | SemiBold (`600`) | Teks tombol (*button*) |
-| **Label Small** | `12 sp` | Medium (`500`) | Badge status, chip, caption |
+| Level | Ukuran | Weight | Tracking | Penggunaan |
+|---|---|---|---|---|
+| **Display Large (Hero)** | `56 sp` (Desktop) / `36 sp` (Mobile) | Bold (`700`) | `-2.0` / `-1.2` | Headline utama Landing Page |
+| **Display Medium** | `38 sp` (Desktop) / `26 sp` (Mobile) | Bold (`700`) | `-1.1` | Judul section utama & banner CTA |
+| **Headline Large** | `28 sp` | Bold (`700`) | `-0.8` | Judul utama halaman login / hero sekunder |
+| **Headline Medium** | `22 sp` | Bold (`700`) | `-0.5` | Judul halaman & nama destinasi di detail |
+| **Title Large** | `18 sp` | SemiBold (`600`) | `-0.3` | Judul AppBar, judul sub-section |
+| **Title Medium** | `15–16 sp` | SemiBold (`600`) | `-0.2` | Nama destinasi pada kartu |
+| **Body Large** | `15–16 sp` | Regular (`400`) | `0` | Deskripsi utama, subheadline hero |
+| **Body Medium** | `14 sp` | Regular (`400`) | `0` | Lokasi, metadata, detail reservasi |
+| **Label Large** | `14 sp` | SemiBold (`600`) | `-0.1` | Teks tombol (*pill button*) |
+| **Label Small** | `12 sp` | Medium (`500`) | `0` | Eyebrow, badge status, chip, caption |
 
 ---
 
-## 5. Layout, Spacing, & Radius
+## 5. Layout, Spacing, & Gaya Komponen (Soft Pill & Borderless)
 
-- **Grid & Spacing:** Gunakan kelipatan `4 px` (`4, 8, 12, 16, 20, 24, 32`).
-- **Margin Halaman:** `16 px` untuk mobile standar, `20–24 px` untuk halaman form/login.
-- **Jarak antar kartu:** `12–16 px` agar tampilan terasa lega (*airy*).
-- **Border Radius:**
-  - Kartu destinasi & reservasi: `16 px`
-  - Tombol & input field: `12 px`
-  - Badge status & filter chip: `999 px` (pill) atau `10 px`
-- **Elevation:** Hindari shadow berat. Gunakan kartu putih `#FFFFFF` di atas latar `#FAFAF9` dengan border halus `1 px` (`#E7E5E4`).
+- **Grid & Spacing:** Gunakan kelipatan `4 px` (`4, 8, 12, 16, 20, 24, 32`). Jarak antar section minimal `64–88 px` di desktop (`44–56 px` di mobile).
+- **Margin Halaman:** `20 px` untuk mobile, `28 px` untuk desktop (dengan batas konten `maxWidth: 1120`).
+- **Border Radius (`AppRadius`):**
+  - Tombol aksi, search bar, chip, & badge: `999 px` (*soft pill*)
+  - Kartu foto *borderless* & destinasi: `20–24 px`
+  - Kontainer section / showcase / CTA banner: `28–32 px`
+  - Input form standar: `14 px`
+- **Elevation & Permukaan:** Hindari "kotak di dalam kotak" dan shadow berat. Utamakan kartu foto *borderless* di atas kanvas bersih `#FFFFFF` dan permukaan halus `#F4F4F5` tanpa tumpukan border.
 
 ---
 
