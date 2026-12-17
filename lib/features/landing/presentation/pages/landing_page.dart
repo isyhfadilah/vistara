@@ -34,243 +34,118 @@ class _LandingPageState extends ConsumerState<LandingPage> {
   Widget build(BuildContext context) {
     final destinations = ref.watch(destinationsProvider);
     final savedIds = ref.watch(savedDestinationsProvider);
-    final width = MediaQuery.sizeOf(context).width;
-    final isDesktop = width >= 820;
-    final isCompactMobile = width < 420;
+    final size = MediaQuery.sizeOf(context);
+    final isDesktop = size.width >= 820;
+    final isCompactMobile = size.width < 420;
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(68),
-        child: Container(
-          decoration: const BoxDecoration(
-            color: AppColors.surface,
-            border: Border(bottom: BorderSide(color: AppColors.border)),
-          ),
-          child: SafeArea(
-            bottom: false,
-            child: Center(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Chapter 1: 100% Full-Bleed Cinematic Viewport Hero + Floating Transparent Navbar
+            IconicHeroSection(
+              featuredDestinations: destinations,
+              searchController: _heroSearchController,
+              isDesktop: isDesktop,
+              isCompactMobile: isCompactMobile,
+              viewportHeight: size.height,
+              onSubmitSearch: _submitSearch,
+              onOpenDestination: (dest) => context.pushNamed(
+                'destination-detail',
+                pathParameters: {'id': dest.id},
+              ),
+              onExplore: () => context.goNamed('destinations'),
+              onReservations: () => context.goNamed('reservations'),
+              onLogin: () => context.goNamed('login'),
+            ),
+
+            // Chapter 2 & 3: Warm Paper Editorial Canvas (#FAF7F2)
+            Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1180),
+                constraints: const BoxConstraints(maxWidth: 1220),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: isDesktop ? 28 : 20,
+                    horizontal: isDesktop ? 40 : 20,
                   ),
-                  child: Row(
+                  child: Column(
                     children: [
-                      Image.asset(
-                        'assets/branding/vistara_logo.png',
-                        height: 28,
-                        fit: BoxFit.contain,
-                      ),
-                      const Spacer(),
-                      if (isDesktop) ...[
-                        _NavTextLink(
-                          label: 'Jelajah',
-                          onTap: () => context.goNamed('destinations'),
+                      // Editorial Asymmetric Story Spread
+                      if (destinations.isNotEmpty) ...[
+                        SizedBox(height: isDesktop ? 104 : 64),
+                        EditorialStorySpread(
+                          destination: destinations.length > 1
+                              ? destinations[1]
+                              : destinations.first,
+                          isDesktop: isDesktop,
+                          onOpenDestination: () {
+                            final spot = destinations.length > 1
+                                ? destinations[1]
+                                : destinations.first;
+                            context.pushNamed(
+                              'destination-detail',
+                              pathParameters: {'id': spot.id},
+                            );
+                          },
+                          onReserve: () {
+                            final spot = destinations.length > 1
+                                ? destinations[1]
+                                : destinations.first;
+                            context.pushNamed(
+                              'reservation-create',
+                              pathParameters: {'id': spot.id},
+                            );
+                          },
                         ),
-                        _NavTextLink(
-                          label: 'Reservasi',
-                          onTap: () => context.goNamed('reservations'),
-                        ),
-                        const SizedBox(width: 12),
-                      ] else ...[
-                        _NavTextLink(
-                          label: 'Jelajah',
-                          onTap: () => context.goNamed('destinations'),
-                        ),
-                        const SizedBox(width: 6),
                       ],
-                      FilledButton(
-                        onPressed: () => context.goNamed('login'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.textPrimary,
-                          foregroundColor: Colors.white,
-                          minimumSize: const Size(0, 40),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 10,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.pill),
-                          ),
+
+                      SizedBox(height: isDesktop ? 112 : 72),
+
+                      // Interactive Magazine Gallery with Terracotta Underline Tabs
+                      EditorialGallerySection(
+                        destinations: destinations,
+                        savedIds: savedIds,
+                        isDesktop: isDesktop,
+                        onOpenDestination: (dest) => context.pushNamed(
+                          'destination-detail',
+                          pathParameters: {'id': dest.id},
                         ),
-                        child: const Text(
-                          'Masuk',
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        onToggleSave: (id) => ref
+                            .read(savedDestinationsProvider.notifier)
+                            .toggle(id),
+                        onViewAll: () => context.goNamed('destinations'),
                       ),
+
+                      SizedBox(height: isDesktop ? 104 : 64),
                     ],
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1180),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: isDesktop ? 28 : 16),
-              child: Column(
-                children: [
-                  // 1. Iconic Cinematic Editorial Hero (Interactive Live Switcher + Search Dock)
-                  SizedBox(height: isDesktop ? 20 : 14),
-                  IconicHeroSection(
-                    featuredDestinations: destinations,
-                    searchController: _heroSearchController,
-                    isDesktop: isDesktop,
-                    isCompactMobile: isCompactMobile,
-                    onSubmitSearch: _submitSearch,
-                    onOpenDestination: (dest) => context.pushNamed(
-                      'destination-detail',
-                      pathParameters: {'id': dest.id},
-                    ),
-                  ),
 
-                  SizedBox(height: isDesktop ? 76 : 48),
-
-                  // 2. Interactive Mood-Filtered Bento Discovery Grid
-                  BentoDiscoverySection(
-                    destinations: destinations,
-                    savedIds: savedIds,
-                    isDesktop: isDesktop,
-                    onOpenDestination: (dest) => context.pushNamed(
-                      'destination-detail',
-                      pathParameters: {'id': dest.id},
-                    ),
-                    onToggleSave: (id) =>
-                        ref.read(savedDestinationsProvider.notifier).toggle(id),
-                    onViewAll: () => context.goNamed('destinations'),
-                  ),
-
-                  SizedBox(height: isDesktop ? 84 : 52),
-
-                  // 3. Interactive Trip Estimator (Live Cost Calculator + Direct Reserve CTA)
-                  InteractiveTripEstimatorSection(
-                    destinations: destinations,
-                    isDesktop: isDesktop,
-                    onReserve: (dest) => context.pushNamed(
-                      'reservation-create',
-                      pathParameters: {'id': dest.id},
-                    ),
-                    onOpenDetail: (dest) => context.pushNamed(
-                      'destination-detail',
-                      pathParameters: {'id': dest.id},
-                    ),
-                  ),
-
-                  SizedBox(height: isDesktop ? 64 : 44),
-
-                  // 4. Compact Editorial Trust Strip
-                  EditorialTrustStrip(isDesktop: isDesktop),
-
-                  SizedBox(height: isDesktop ? 72 : 48),
-
-                  // 5. Dark Editorial Closing CTA Banner
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 56 : 24,
-                      vertical: isDesktop ? 56 : 36,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF141312),
-                      borderRadius: BorderRadius.circular(AppRadius.container),
-                    ),
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'assets/branding/vistara_logo_white.png',
-                          height: 30,
-                          fit: BoxFit.contain,
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Siap untuk perjalanan\nberikutnya?',
-                          textAlign: TextAlign.center,
-                          style: AppTypography.displaySection(
-                            isDesktop: isDesktop,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 460),
-                          child: Text(
-                            'Mulai telusuri destinasi favorit dan jadwalkan kunjunganmu bersama Vistara.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.72),
-                              fontSize: 15,
-                              height: 1.55,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-                        FilledButton.icon(
-                          onPressed: () => context.goNamed('destinations'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size(0, 50),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 28,
-                              vertical: 14,
-                            ),
-                          ),
-                          icon: const Icon(
-                            Icons.arrow_forward_rounded,
-                            size: 18,
-                          ),
-                          iconAlignment: IconAlignment.end,
-                          label: const Text('Jelajah Destinasi'),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(height: isDesktop ? 56 : 40),
-
-                  // 6. Minimalist Footer
-                  LandingFooter(
-                    isDesktop: isDesktop,
-                    onExplore: () => context.goNamed('destinations'),
-                    onReservations: () => context.goNamed('reservations'),
-                    onLogin: () => context.goNamed('login'),
-                  ),
-                ],
+            // Chapter 4: Full-Bleed Signature Terracotta Coral Band (#D95D39)
+            SignatureTerracottaBand(
+              destinations: destinations,
+              isDesktop: isDesktop,
+              onReserve: (dest) => context.pushNamed(
+                'reservation-create',
+                pathParameters: {'id': dest.id},
+              ),
+              onOpenDetail: (dest) => context.pushNamed(
+                'destination-detail',
+                pathParameters: {'id': dest.id},
               ),
             ),
-          ),
+
+            // Chapter 5: Full-Bleed Warm Espresso Editorial Footer (#161311)
+            EditorialDarkFooter(
+              isDesktop: isDesktop,
+              onExplore: () => context.goNamed('destinations'),
+              onReservations: () => context.goNamed('reservations'),
+              onLogin: () => context.goNamed('login'),
+            ),
+          ],
         ),
-      ),
-    );
-  }
-}
-
-class _NavTextLink extends StatelessWidget {
-  const _NavTextLink({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: onTap,
-      style: TextButton.styleFrom(
-        foregroundColor: AppColors.textPrimary,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       ),
     );
   }

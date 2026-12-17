@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vistara/app/app.dart';
 
 void main() {
-  testWidgets('Landing Page Vistara tampil rapi dan interaktif di desktop', (
+  testWidgets('Landing Page Vistara sinematik tampil rapi di desktop', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 900);
@@ -15,14 +15,14 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: VistaraApp()));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Jelajah Nusantara,\natur kunjunganmu.'), findsOneWidget);
-    expect(find.text('Mau suasana seperti apa?'), findsOneWidget);
-    expect(find.text('SIMULASI CEPAT'), findsOneWidget);
+    expect(find.textContaining('Nusantara'), findsWidgets);
+    expect(find.text('SOROTAN MINGGU INI'), findsOneWidget);
+    expect(find.text('KURASI NUSANTARA'), findsOneWidget);
+    expect(find.text('Buat Reservasi Sekarang'), findsOneWidget);
     expect(find.text('Mulai Jelajah'), findsOneWidget);
-    expect(find.text('Masuk'), findsWidgets);
   });
 
-  testWidgets('Landing Page Vistara tampil rapi di layar mobile tanpa overflow', (
+  testWidgets('Landing Page Vistara sinematik tampil rapi di mobile tanpa overflow', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(375, 812);
@@ -32,9 +32,8 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: VistaraApp()));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Jelajah Nusantara,\natur kunjunganmu.'), findsOneWidget);
-    expect(find.text('Mau suasana seperti apa?'), findsOneWidget);
+    expect(find.textContaining('Nusantara'), findsWidgets);
+    expect(find.text('Buat Reservasi Sekarang'), findsOneWidget);
     expect(find.text('Mulai Jelajah'), findsOneWidget);
-    expect(find.text('Masuk'), findsWidgets);
   });
 }
