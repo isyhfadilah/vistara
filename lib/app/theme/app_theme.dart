@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 
-/// Palet warna Vistara — Modern Editorial Minimalist (90% Crisp Neutral, 10% Terracotta Accent).
+/// Palet warna Vistara — Travel Sky Blue & Crisp Cloud Neutrals.
 abstract final class AppColors {
-  // Brand Accent (digunakan secara terukur untuk CTA, logo, dan aksen aktif)
-  static const primary = Color(0xFFD95D39); // Terracotta Coral
-  static const primaryDark = Color(0xFFB84423); // Deep Terracotta
-  static const primarySoft = Color(0xFFFDF0EB); // Subtle Blush
+  // Brand Accent (Travel Sky Blue — segar, familier, dan trustworthy)
+  static const primary = Color(0xFF0284C7); // Travel Sky Blue
+  static const primaryDark = Color(0xFF0369A1); // Deep Ocean Blue
+  static const primarySoft = Color(0xFFE0F2FE); // Soft Sky Tint
 
-  static const secondary = Color(0xFFF59E0B); // Warm Amber (pin accent)
-  static const secondarySoft = Color(0xFFFEF3C7);
+  static const secondary = Color(0xFF1D63ED); // Royal Travel Blue
+  static const secondarySoft = Color(0xFFDBEAFE);
 
-  // Warm Editorial Neutrals (Paper & Espresso Ink — bukan abu dingin SaaS)
-  static const background = Color(0xFFFAF7F2); // Warm Paper Canvas
+  // Crisp Cool Neutrals (Slate-inspired — bersih & modern untuk travel)
+  static const background = Color(0xFFF8FAFC); // Crisp Cloud Canvas
   static const surface = Color(0xFFFFFFFF); // Pure White
-  static const surfaceSubtle = Color(0xFFF2ECE3); // Warm Sand
-  static const border = Color(0xFFE5DDD2); // Warm Hairline Border
+  static const surfaceSubtle = Color(0xFFF1F5F9); // Slate 100
+  static const border = Color(0xFFE2E8F0); // Slate 200
 
-  static const textPrimary = Color(0xFF1A1614); // Deep Espresso Ink
-  static const textSecondary = Color(0xFF6B625B); // Warm Stone
-  static const textMuted = Color(0xFF9C9289); // Muted Clay
-  static const darkCanvas = Color(0xFF161311); // Deep Editorial Charcoal
+  static const textPrimary = Color(0xFF0F172A); // Deep Slate Ink
+  static const textSecondary = Color(0xFF475569); // Slate 600
+  static const textMuted = Color(0xFF94A3B8); // Slate 400
+  static const darkCanvas = Color(0xFF0B1324); // Deep Midnight Ocean
 
-  // Semantic Status
+  // Semantic Status (terpisah jelas dari warna brand Sky Blue)
   static const success = Color(0xFF10B981);
   static const successSoft = Color(0xFFDCFCE7);
   static const successText = Color(0xFF065F46);
@@ -34,9 +34,9 @@ abstract final class AppColors {
   static const errorSoft = Color(0xFFFEE2E2);
   static const errorText = Color(0xFF991B1B);
 
-  static const info = Color(0xFF0284C7);
-  static const infoSoft = Color(0xFFE0F2FE);
-  static const infoText = Color(0xFF075985);
+  static const info = Color(0xFF4F46E5); // Indigo untuk status Selesai
+  static const infoSoft = Color(0xFFEEF2FF);
+  static const infoText = Color(0xFF3730A3);
 }
 
 /// Token skala jarak konsisten (kelipatan 4 px) untuk seluruh halaman Vistara.
@@ -108,7 +108,7 @@ abstract final class AppTypography {
 
   static TextStyle heroAccent({required bool isDesktop}) => editorialSerif(
     size: isDesktop ? 72 : 44,
-    color: const Color(0xFFFF8559),
+    color: const Color(0xFF7DD3FC),
     italic: true,
     weight: FontWeight.w700,
     height: 1.04,
