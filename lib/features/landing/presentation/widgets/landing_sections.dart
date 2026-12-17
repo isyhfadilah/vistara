@@ -4,11 +4,192 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../destinations/domain/destination.dart';
 
-/// 1. Interactive Mood-Filtered Bento Discovery Grid.
-/// Pengunjung langsung bisa memilih suasana (Semua / Gunung / Pantai / Budaya),
-/// menyimpan favorit, dan menjelajahi destinasi tanpa harus pindah halaman dulu.
-class BentoDiscoverySection extends StatefulWidget {
-  const BentoDiscoverySection({
+/// 1. Editorial Asymmetric Story Spread (ref: Aman / Kinfolk / NatGeo).
+/// Memecah ritme kotak simetris dengan spread majalah: foto besar + narasi lega.
+class EditorialStorySpread extends StatelessWidget {
+  const EditorialStorySpread({
+    required this.destination,
+    required this.isDesktop,
+    required this.onOpenDestination,
+    required this.onReserve,
+    super.key,
+  });
+
+  final Destination destination;
+  final bool isDesktop;
+  final VoidCallback onOpenDestination;
+  final VoidCallback onReserve;
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = GestureDetector(
+      onTap: onOpenDestination,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: AspectRatio(
+          aspectRatio: isDesktop ? 4 / 5 : 4 / 3,
+          child: destination.imageUrl != null
+              ? CachedNetworkImage(
+                  imageUrl: destination.imageUrl!,
+                  fit: BoxFit.cover,
+                  placeholder: (_, _) =>
+                      Container(color: AppColors.surfaceSubtle),
+                  errorWidget: (_, _, _) =>
+                      Container(color: AppColors.surfaceSubtle),
+                )
+              : Container(color: AppColors.surfaceSubtle),
+        ),
+      ),
+    );
+
+    final story = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(width: 24, height: 2, color: AppColors.primary),
+            const SizedBox(width: 10),
+            const Text('SOROTAN MINGGU INI', style: AppTypography.eyebrow),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Text(
+          destination.name,
+          style: AppTypography.displaySection(isDesktop: isDesktop),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          destination.location,
+          style: AppTypography.editorialSerif(
+            size: isDesktop ? 22 : 18,
+            color: AppColors.primary,
+            italic: true,
+          ),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          destination.description,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: AppColors.textSecondary,
+            height: 1.7,
+            fontSize: isDesktop ? 16 : 14.5,
+          ),
+        ),
+        const SizedBox(height: 28),
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: const BoxDecoration(
+            border: Border(
+              top: BorderSide(color: AppColors.border),
+              bottom: BorderSide(color: AppColors.border),
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'TIKET MASUK',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        letterSpacing: 1.2,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${formatRupiah(destination.price)} / orang',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'KATEGORI',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        letterSpacing: 1.2,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      destination.category,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 14,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            FilledButton.icon(
+              onPressed: onReserve,
+              icon: const Icon(Icons.arrow_forward_rounded, size: 17),
+              iconAlignment: IconAlignment.end,
+              label: const Text('Pesan Kunjungan'),
+            ),
+            TextButton(
+              onPressed: onOpenDestination,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.textPrimary,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+              ),
+              child: const Text(
+                'Baca Detail Lengkap →',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+
+    if (isDesktop) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(flex: 6, child: photo),
+          const SizedBox(width: 64),
+          Expanded(flex: 5, child: story),
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        photo,
+        const SizedBox(height: 28),
+        story,
+      ],
+    );
+  }
+}
+
+/// 2. Editorial Magazine Gallery dengan tab bergaris bawah Terracotta Coral.
+/// Foto bersih tanpa teks bertumpuk; tipografi editorial tenang di bawah foto.
+class EditorialGallerySection extends StatefulWidget {
+  const EditorialGallerySection({
     required this.destinations,
     required this.savedIds,
     required this.isDesktop,
@@ -26,33 +207,28 @@ class BentoDiscoverySection extends StatefulWidget {
   final VoidCallback onViewAll;
 
   @override
-  State<BentoDiscoverySection> createState() => _BentoDiscoverySectionState();
+  State<EditorialGallerySection> createState() =>
+      _EditorialGallerySectionState();
 }
 
-class _BentoDiscoverySectionState extends State<BentoDiscoverySection> {
-  String _selectedMood = 'Semua';
+class _EditorialGallerySectionState extends State<EditorialGallerySection> {
+  String _selectedCategory = 'Semua';
 
-  static const _moods = <({String key, String label, IconData icon})>[
-    (key: 'Semua', label: 'Semua', icon: Icons.auto_awesome_outlined),
-    (key: 'Gunung', label: 'Gunung & Kawah', icon: Icons.terrain_outlined),
-    (key: 'Pantai', label: 'Pantai & Pulau', icon: Icons.waves_rounded),
-    (key: 'Budaya', label: 'Desa & Budaya', icon: Icons.temple_hindu_outlined),
-  ];
+  static const _categories = <String>['Semua', 'Gunung', 'Pantai', 'Budaya'];
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _selectedMood == 'Semua'
+    final filtered = _selectedCategory == 'Semua'
         ? widget.destinations
         : widget.destinations
-              .where((d) => d.category == _selectedMood)
+              .where((d) => d.category == _selectedCategory)
               .toList();
-    final visible = filtered.take(4).toList();
     final isDesktop = widget.isDesktop;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Header + View All
+        // Editorial Section Header
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -60,11 +236,23 @@ class _BentoDiscoverySectionState extends State<BentoDiscoverySection> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('EKSPLORASI CEPAT', style: AppTypography.eyebrow),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Mau suasana seperti apa?',
-                    style: AppTypography.displaySection(isDesktop: isDesktop),
+                  const Text('KURASI NUSANTARA', style: AppTypography.eyebrow),
+                  const SizedBox(height: 8),
+                  Text.rich(
+                    TextSpan(
+                      style: AppTypography.displaySection(isDesktop: isDesktop),
+                      children: [
+                        const TextSpan(text: 'Pilih '),
+                        TextSpan(
+                          text: 'rute perjalananmu.',
+                          style: AppTypography.editorialSerif(
+                            size: isDesktop ? 44 : 30,
+                            color: AppColors.primary,
+                            italic: true,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -75,190 +263,130 @@ class _BentoDiscoverySectionState extends State<BentoDiscoverySection> {
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.textPrimary,
               ),
-              child: const Text('Lihat Semua →'),
+              child: const Text('Semua Destinasi →'),
             ),
           ],
         ),
-        const SizedBox(height: 18),
-
-        // Interactive Mood Filter Pills
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final mood in _moods) ...[
-                _MoodFilterPill(
-                  label: mood.label,
-                  icon: mood.icon,
-                  selected: _selectedMood == mood.key,
-                  onTap: () => setState(() => _selectedMood = mood.key),
-                ),
-                const SizedBox(width: 8),
-              ],
-            ],
-          ),
-        ),
         const SizedBox(height: 22),
 
-        // Asymmetric Editorial Bento Grid
-        if (visible.isEmpty)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceSubtle,
-              borderRadius: BorderRadius.circular(AppRadius.card),
-            ),
-            child: Column(
+        // Editorial Underline Category Tabs (bukan chip generik)
+        Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: AppColors.border)),
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
               children: [
-                const Icon(
-                  Icons.explore_off_outlined,
-                  size: 32,
-                  color: AppColors.textMuted,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Belum ada destinasi untuk kategori ini.',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () => setState(() => _selectedMood = 'Semua'),
-                  child: const Text('Tampilkan Semua'),
-                ),
+                for (final cat in _categories) ...[
+                  _UnderlineCategoryTab(
+                    label: cat,
+                    selected: _selectedCategory == cat,
+                    onTap: () => setState(() => _selectedCategory = cat),
+                  ),
+                  const SizedBox(width: 28),
+                ],
               ],
             ),
-          )
-        else if (isDesktop && visible.length >= 3)
-          Column(
-            children: [
-              SizedBox(
-                height: 430,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Left Hero Bento Tile (dominant)
-                    Expanded(
-                      flex: 6,
-                      child: _BentoPhotoCard(
-                        destination: visible[0],
-                        isSaved: widget.savedIds.contains(visible[0].id),
-                        large: true,
-                        onTap: () => widget.onOpenDestination(visible[0]),
-                        onToggleSave: () => widget.onToggleSave(visible[0].id),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    // Right Stacked Pair
-                    Expanded(
-                      flex: 5,
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: _BentoPhotoCard(
-                              destination: visible[1],
-                              isSaved: widget.savedIds.contains(visible[1].id),
-                              onTap: () => widget.onOpenDestination(visible[1]),
-                              onToggleSave: () =>
-                                  widget.onToggleSave(visible[1].id),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Expanded(
-                            child: _BentoPhotoCard(
-                              destination: visible[2],
-                              isSaved: widget.savedIds.contains(visible[2].id),
-                              onTap: () => widget.onOpenDestination(visible[2]),
-                              onToggleSave: () =>
-                                  widget.onToggleSave(visible[2].id),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (visible.length >= 4) ...[
-                const SizedBox(height: 16),
-                SizedBox(
-                  height: 220,
-                  child: _BentoPhotoCard(
-                    destination: visible[3],
-                    isSaved: widget.savedIds.contains(visible[3].id),
-                    wideBanner: true,
-                    onTap: () => widget.onOpenDestination(visible[3]),
-                    onToggleSave: () => widget.onToggleSave(visible[3].id),
+          ),
+        ),
+        const SizedBox(height: 30),
+
+        // Borderless Magazine Grid
+        if (filtered.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 40),
+            child: Center(
+              child: Column(
+                children: [
+                  Text(
+                    'Belum ada destinasi di kategori ini.',
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                ),
-              ],
-            ],
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: () =>
+                        setState(() => _selectedCategory = 'Semua'),
+                    child: const Text('Tampilkan Semua'),
+                  ),
+                ],
+              ),
+            ),
           )
         else
-          // Mobile / Filtered Compact Grid
-          Column(
-            children: [
-              for (var i = 0; i < visible.length; i++) ...[
-                if (i > 0) const SizedBox(height: 14),
-                SizedBox(
-                  height: i == 0 ? 270 : 210,
-                  child: _BentoPhotoCard(
-                    destination: visible[i],
-                    isSaved: widget.savedIds.contains(visible[i].id),
-                    large: i == 0,
-                    onTap: () => widget.onOpenDestination(visible[i]),
-                    onToggleSave: () => widget.onToggleSave(visible[i].id),
-                  ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final maxW = constraints.maxWidth;
+              final crossAxisCount = maxW >= 900
+                  ? 3
+                  : maxW >= 580
+                  ? 2
+                  : 1;
+              final spacing = isDesktop ? 28.0 : 20.0;
+              final itemWidth =
+                  (maxW - (crossAxisCount - 1) * spacing) / crossAxisCount;
+              final photoHeight = itemWidth * 4 / 5;
+              final totalHeight = photoHeight + 138;
+
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: filtered.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  crossAxisSpacing: spacing,
+                  mainAxisSpacing: 36,
+                  mainAxisExtent: totalHeight,
                 ),
-              ],
-            ],
+                itemBuilder: (context, index) {
+                  final dest = filtered[index];
+                  return _MagazineDestinationCard(
+                    destination: dest,
+                    isSaved: widget.savedIds.contains(dest.id),
+                    onTap: () => widget.onOpenDestination(dest),
+                    onToggleSave: () => widget.onToggleSave(dest.id),
+                  );
+                },
+              );
+            },
           ),
       ],
     );
   }
 }
 
-class _MoodFilterPill extends StatelessWidget {
-  const _MoodFilterPill({
+class _UnderlineCategoryTab extends StatelessWidget {
+  const _UnderlineCategoryTab({
     required this.label,
-    required this.icon,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
-  final IconData icon;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.textPrimary : AppColors.surfaceSubtle,
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: 16,
-                color: selected ? Colors.white : AppColors.textPrimary,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? Colors.white : AppColors.textPrimary,
-                ),
-              ),
-            ],
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.only(bottom: 12, top: 4),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: selected ? AppColors.primary : Colors.transparent,
+              width: 2.5,
+            ),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 14.5,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? AppColors.textPrimary : AppColors.textSecondary,
           ),
         ),
       ),
@@ -266,169 +394,153 @@ class _MoodFilterPill extends StatelessWidget {
   }
 }
 
-class _BentoPhotoCard extends StatelessWidget {
-  const _BentoPhotoCard({
+class _MagazineDestinationCard extends StatelessWidget {
+  const _MagazineDestinationCard({
     required this.destination,
     required this.isSaved,
     required this.onTap,
     required this.onToggleSave,
-    this.large = false,
-    this.wideBanner = false,
   });
 
   final Destination destination;
   final bool isSaved;
   final VoidCallback onTap;
   final VoidCallback onToggleSave;
-  final bool large;
-  final bool wideBanner;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.photo),
-      child: Material(
-        color: const Color(0xFF18181B),
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(
-            fit: StackFit.expand,
+    final textTheme = Theme.of(context).textTheme;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 5 / 4,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (destination.imageUrl != null)
+                    CachedNetworkImage(
+                      imageUrl: destination.imageUrl!,
+                      fit: BoxFit.cover,
+                      placeholder: (_, _) =>
+                          Container(color: AppColors.surfaceSubtle),
+                      errorWidget: (_, _, _) =>
+                          Container(color: AppColors.surfaceSubtle),
+                    )
+                  else
+                    Container(color: AppColors.surfaceSubtle),
+                  Positioned(
+                    top: 12,
+                    right: 12,
+                    child: Material(
+                      color: AppColors.background.withValues(alpha: 0.92),
+                      shape: const CircleBorder(),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: onToggleSave,
+                        child: SizedBox(
+                          width: 34,
+                          height: 34,
+                          child: Icon(
+                            isSaved
+                                ? Icons.bookmark_rounded
+                                : Icons.bookmark_border_rounded,
+                            size: 17,
+                            color: isSaved
+                                ? AppColors.primary
+                                : AppColors.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Row(
             children: [
-              if (destination.imageUrl != null)
-                CachedNetworkImage(
-                  imageUrl: destination.imageUrl!,
-                  fit: BoxFit.cover,
-                  placeholder: (_, _) =>
-                      Container(color: AppColors.surfaceSubtle),
-                  errorWidget: (_, _, _) =>
-                      Container(color: AppColors.surfaceSubtle),
-                ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.35, 1.0],
-                    colors: [Colors.transparent, Color(0xD9111111)],
-                  ),
+              Text(
+                destination.category.toUpperCase(),
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                  color: AppColors.primary,
                 ),
               ),
-              // Single clean utility bookmark button (top-right)
-              Positioned(
-                top: 14,
-                right: 14,
-                child: Material(
-                  color: Colors.white.withValues(alpha: 0.92),
-                  shape: const CircleBorder(),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: onToggleSave,
-                    child: SizedBox(
-                      width: 36,
-                      height: 36,
-                      child: Icon(
-                        isSaved
-                            ? Icons.bookmark_rounded
-                            : Icons.bookmark_border_rounded,
-                        size: 18,
-                        color: isSaved
-                            ? AppColors.primary
-                            : AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                ),
+              const Text(
+                '  ·  ',
+                style: TextStyle(color: AppColors.textMuted, fontSize: 11),
               ),
-              // Clean Editorial Bottom Caption
-              Positioned(
-                left: 20,
-                right: 20,
-                bottom: 18,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '${destination.category.toUpperCase()} · ${destination.location}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.8,
-                              color: Colors.white.withValues(alpha: 0.80),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            destination.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: large ? 24 : 18.5,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                          if (large || wideBanner) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              destination.description,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.78),
-                                fontSize: 13,
-                                height: 1.4,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          formatRupiah(destination.price),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        Text(
-                          '/ orang',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.72),
-                            fontSize: 11.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+              Expanded(
+                child: Text(
+                  destination.location,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelSmall,
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 5),
+          Text(
+            destination.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.editorialSerif(
+              size: 23,
+              color: AppColors.textPrimary,
+              height: 1.15,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            destination.description,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: textTheme.bodyMedium?.copyWith(fontSize: 13, height: 1.45),
+          ),
+          const Spacer(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${formatRupiah(destination.price)} / orang',
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              const Text(
+                'Jelajahi →',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
 
-/// 2. Interactive Trip Estimator ("Hitung Estimasi Kunjunganmu").
-/// Mengajak pengunjung mencoba langsung simulasi harga & rombongan,
-/// lalu langsung klik ke form reservasi destinasi pilihan mereka.
-class InteractiveTripEstimatorSection extends StatefulWidget {
-  const InteractiveTripEstimatorSection({
+/// 3. Full-Bleed Signature Terracotta Coral Band (#D95D39).
+/// Momen ikonik khas Vistara yang membuat warna brand langsung melekat di ingatan,
+/// dilengkapi kalkulator estimasi kunjungan real-time.
+class SignatureTerracottaBand extends StatefulWidget {
+  const SignatureTerracottaBand({
     required this.destinations,
     required this.isDesktop,
     required this.onReserve,
@@ -442,12 +554,11 @@ class InteractiveTripEstimatorSection extends StatefulWidget {
   final ValueChanged<Destination> onOpenDetail;
 
   @override
-  State<InteractiveTripEstimatorSection> createState() =>
-      _InteractiveTripEstimatorSectionState();
+  State<SignatureTerracottaBand> createState() =>
+      _SignatureTerracottaBandState();
 }
 
-class _InteractiveTripEstimatorSectionState
-    extends State<InteractiveTripEstimatorSection> {
+class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
   int _selectedIndex = 0;
   int _people = 2;
 
@@ -460,130 +571,63 @@ class _InteractiveTripEstimatorSectionState
     final total = selected.price * _people;
     final isDesktop = widget.isDesktop;
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(isDesktop ? 40 : 22),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceSubtle,
-        borderRadius: BorderRadius.circular(AppRadius.container),
-      ),
-      child: isDesktop
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  flex: 6,
-                  child: _EstimatorControls(
-                    items: items,
-                    selectedIndex: _selectedIndex,
-                    people: _people,
-                    total: total,
-                    isDesktop: true,
-                    onSelectDestination: (i) =>
-                        setState(() => _selectedIndex = i),
-                    onChangePeople: (p) => setState(() => _people = p),
-                    onReserve: () => widget.onReserve(selected),
-                    onOpenDetail: () => widget.onOpenDetail(selected),
-                  ),
-                ),
-                const SizedBox(width: 40),
-                Expanded(
-                  flex: 5,
-                  child: _EstimatorVisualCard(
-                    destination: selected,
-                    people: _people,
-                    total: total,
-                    onTap: () => widget.onOpenDetail(selected),
-                  ),
-                ),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _EstimatorVisualCard(
-                  destination: selected,
-                  people: _people,
-                  total: total,
-                  onTap: () => widget.onOpenDetail(selected),
-                ),
-                const SizedBox(height: 24),
-                _EstimatorControls(
-                  items: items,
-                  selectedIndex: _selectedIndex,
-                  people: _people,
-                  total: total,
-                  isDesktop: false,
-                  onSelectDestination: (i) =>
-                      setState(() => _selectedIndex = i),
-                  onChangePeople: (p) => setState(() => _people = p),
-                  onReserve: () => widget.onReserve(selected),
-                  onOpenDetail: () => widget.onOpenDetail(selected),
-                ),
-              ],
-            ),
-    );
-  }
-}
-
-class _EstimatorControls extends StatelessWidget {
-  const _EstimatorControls({
-    required this.items,
-    required this.selectedIndex,
-    required this.people,
-    required this.total,
-    required this.isDesktop,
-    required this.onSelectDestination,
-    required this.onChangePeople,
-    required this.onReserve,
-    required this.onOpenDetail,
-  });
-
-  final List<Destination> items;
-  final int selectedIndex;
-  final int people;
-  final int total;
-  final bool isDesktop;
-  final ValueChanged<int> onSelectDestination;
-  final ValueChanged<int> onChangePeople;
-  final VoidCallback onReserve;
-  final VoidCallback onOpenDetail;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Column(
+    final leftColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('SIMULASI CEPAT', style: AppTypography.eyebrow),
-        const SizedBox(height: 8),
-        Text(
-          'Hitung estimasi kunjunganmu\ndalam hitungan detik.',
-          style: AppTypography.displaySection(isDesktop: isDesktop),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          'Pilih destinasi dan atur jumlah rombongan untuk melihat total tiket transparan sebelum memesan.',
-          style: textTheme.bodyMedium?.copyWith(height: 1.55),
+        Image.asset(
+          'assets/branding/vistara_logo_white.png',
+          height: 26,
+          fit: BoxFit.contain,
         ),
         const SizedBox(height: 22),
-
-        // Destination Selector Pills
+        Text.rich(
+          TextSpan(
+            style: AppTypography.displaySection(
+              isDesktop: isDesktop,
+              color: Colors.white,
+            ),
+            children: [
+              const TextSpan(text: 'Rencanakan kunjunganmu,\n'),
+              TextSpan(
+                text: 'tanpa menunggu nanti.',
+                style: AppTypography.editorialSerif(
+                  size: isDesktop ? 44 : 30,
+                  color: const Color(0xFFFFE4D6),
+                  italic: true,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: Text(
+            'Pilih destinasi favorit, tentukan jumlah rombongan (1–100 orang), dan lihat estimasi total tiket secara langsung.',
+            style: TextStyle(
+              fontSize: 15,
+              height: 1.6,
+              color: Colors.white.withValues(alpha: 0.88),
+            ),
+          ),
+        ),
+        const SizedBox(height: 26),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: List.generate(items.length, (i) {
-            final active = i == selectedIndex;
+            final active = i == _selectedIndex;
             return Material(
-              color: active ? AppColors.textPrimary : AppColors.surface,
+              color: active
+                  ? Colors.white
+                  : Colors.white.withValues(alpha: 0.16),
               borderRadius: BorderRadius.circular(AppRadius.pill),
               child: InkWell(
-                onTap: () => onSelectDestination(i),
+                onTap: () => setState(() => _selectedIndex = i),
                 borderRadius: BorderRadius.circular(AppRadius.pill),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
+                    horizontal: 15,
                     vertical: 9,
                   ),
                   child: Text(
@@ -591,7 +635,7 @@ class _EstimatorControls extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: active ? Colors.white : AppColors.textPrimary,
+                      color: active ? AppColors.primaryDark : Colors.white,
                     ),
                   ),
                 ),
@@ -599,188 +643,187 @@ class _EstimatorControls extends StatelessWidget {
             );
           }),
         ),
-        const SizedBox(height: 22),
-
-        // People Counter Row
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Jumlah Pengunjung', style: textTheme.titleMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Mendukung 1–100 orang per reservasi',
-                    style: textTheme.labelSmall,
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    tooltip: 'Kurangi',
-                    onPressed: people > 1
-                        ? () => onChangePeople(people - 1)
-                        : null,
-                    icon: const Icon(Icons.remove_rounded, size: 18),
-                  ),
-                  SizedBox(
-                    width: 34,
-                    child: Text(
-                      '$people',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: 'Tambah',
-                    onPressed: people < 100
-                        ? () => onChangePeople(people + 1)
-                        : null,
-                    icon: const Icon(Icons.add_rounded, size: 18),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-
-        // Actions
-        Wrap(
-          spacing: 12,
-          runSpacing: 10,
-          children: [
-            FilledButton.icon(
-              onPressed: onReserve,
-              icon: const Icon(Icons.arrow_forward_rounded, size: 17),
-              iconAlignment: IconAlignment.end,
-              label: Text('Reservasi · ${formatRupiah(total)}'),
-            ),
-            OutlinedButton(
-              onPressed: onOpenDetail,
-              child: const Text('Lihat Detail'),
-            ),
-          ],
-        ),
       ],
     );
-  }
-}
 
-class _EstimatorVisualCard extends StatelessWidget {
-  const _EstimatorVisualCard({
-    required this.destination,
-    required this.people,
-    required this.total,
-    required this.onTap,
-  });
-
-  final Destination destination;
-  final int people;
-  final int total;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.photo),
-        child: AspectRatio(
-          aspectRatio: 4 / 3,
-          child: Stack(
-            fit: StackFit.expand,
+    final ticketCard = Container(
+      padding: EdgeInsets.all(isDesktop ? 30 : 22),
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 350),
-                child: destination.imageUrl != null
-                    ? CachedNetworkImage(
-                        key: ValueKey(destination.id),
-                        imageUrl: destination.imageUrl!,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
-                        placeholder: (_, _) =>
-                            Container(color: AppColors.border),
-                        errorWidget: (_, _, _) =>
-                            Container(color: AppColors.border),
-                      )
-                    : Container(color: AppColors.border),
-              ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.45, 1.0],
-                    colors: [Colors.transparent, Color(0xD9111111)],
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 20,
-                right: 20,
-                bottom: 18,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            destination.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.4,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${destination.location} · $people orang',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.82),
-                              fontSize: 13,
-                            ),
-                          ),
-                        ],
+                    Text(
+                      selected.location.toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.4,
+                        color: AppColors.primary,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(height: 4),
                     Text(
-                      formatRupiah(total),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                      selected.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.editorialSerif(
+                        size: 26,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
                 ),
               ),
+              Text(
+                formatRupiah(selected.price),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ],
+          ),
+          const Divider(height: 28),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Jumlah Pengunjung',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      'Fleksibel 1–100 orang',
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceSubtle,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: 'Kurangi',
+                      onPressed: _people > 1
+                          ? () => setState(() => _people--)
+                          : null,
+                      icon: const Icon(Icons.remove_rounded, size: 18),
+                    ),
+                    SizedBox(
+                      width: 30,
+                      child: Text(
+                        '$_people',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Tambah',
+                      onPressed: _people < 100
+                          ? () => setState(() => _people++)
+                          : null,
+                      icon: const Icon(Icons.add_rounded, size: 18),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 28),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Estimasi Total',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              Text(
+                formatRupiah(total),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.5,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => widget.onReserve(selected),
+              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              iconAlignment: IconAlignment.end,
+              label: const Text('Buat Reservasi Sekarang'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: TextButton(
+              onPressed: () => widget.onOpenDetail(selected),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.textSecondary,
+              ),
+              child: const Text('Lihat Detail Destinasi'),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Container(
+      width: double.infinity,
+      color: AppColors.primary,
+      padding: EdgeInsets.symmetric(vertical: isDesktop ? 84 : 52),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1220),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: isDesktop ? 40 : 20),
+            child: isDesktop
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(flex: 6, child: leftColumn),
+                      const SizedBox(width: 56),
+                      Expanded(flex: 5, child: ticketCard),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      leftColumn,
+                      const SizedBox(height: 32),
+                      ticketCard,
+                    ],
+                  ),
           ),
         ),
       ),
@@ -788,96 +831,9 @@ class _EstimatorVisualCard extends StatelessWidget {
   }
 }
 
-/// 3. Compact Editorial Trust Strip (menggantikan dinding teks Cara Kerja).
-class EditorialTrustStrip extends StatelessWidget {
-  const EditorialTrustStrip({required this.isDesktop, super.key});
-
-  final bool isDesktop;
-
-  static const _items = [
-    (
-      title: 'Harga Tiket Transparan',
-      subtitle: 'Langsung dari data resmi pengelola destinasi.',
-    ),
-    (
-      title: 'Rombongan 1–100 Orang',
-      subtitle: 'Cocok untuk solo trip, keluarga, maupun komunitas.',
-    ),
-    (
-      title: 'Status Tiket Real-Time',
-      subtitle: 'Pantau konfirmasi kunjungan rapi dalam satu akun.',
-    ),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    if (isDesktop) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var i = 0; i < _items.length; i++) ...[
-            if (i > 0) const SizedBox(width: 28),
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.only(top: 16),
-                decoration: const BoxDecoration(
-                  border: Border(top: BorderSide(color: AppColors.border)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _items[i].title,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(_items[i].subtitle, style: textTheme.bodyMedium),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ],
-      );
-    }
-
-    return Column(
-      children: [
-        for (var i = 0; i < _items.length; i++) ...[
-          if (i > 0) const SizedBox(height: 18),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.only(top: 14),
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: AppColors.border)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _items[i].title,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(_items[i].subtitle, style: textTheme.bodyMedium),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// 4. Minimalist Multi-Column Footer.
-class LandingFooter extends StatelessWidget {
-  const LandingFooter({
+/// 4. Full-Bleed Warm Espresso Editorial Footer (#161311).
+class EditorialDarkFooter extends StatelessWidget {
+  const EditorialDarkFooter({
     required this.isDesktop,
     required this.onExplore,
     required this.onReservations,
@@ -892,108 +848,131 @@ class LandingFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(0, 44, 0, 36),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.border)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (isDesktop)
-            Row(
+      color: AppColors.darkCanvas,
+      padding: EdgeInsets.symmetric(vertical: isDesktop ? 56 : 40),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1220),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: isDesktop ? 40 : 20),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  flex: 4,
-                  child: Column(
+                if (isDesktop)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Image.asset(
+                              'assets/branding/vistara_logo_white.png',
+                              height: 26,
+                              fit: BoxFit.contain,
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              'Jelajah destinasi, atur kunjunganmu.\nKatalog wisata & reservasi Nusantara.',
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.6,
+                                color: Colors.white.withValues(alpha: 0.68),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Spacer(),
+                      _DarkFooterColumn(
+                        title: 'NAVIGASI',
+                        links: [
+                          ('Jelajah Destinasi', onExplore),
+                          ('Reservasi Saya', onReservations),
+                          ('Masuk Akun', onLogin),
+                        ],
+                      ),
+                      const SizedBox(width: 64),
+                      _DarkFooterColumn(
+                        title: 'VISTARA',
+                        links: [
+                          ('Kelompok 4 · Mobile Community', onExplore),
+                          ('Web & Android', onExplore),
+                        ],
+                      ),
+                    ],
+                  )
+                else
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Image.asset(
-                        'assets/branding/vistara_logo.png',
+                        'assets/branding/vistara_logo_white.png',
                         height: 26,
                         fit: BoxFit.contain,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       Text(
-                        'Jelajah destinasi, atur kunjunganmu.\nAplikasi katalog wisata & reservasi Nusantara.',
-                        style: textTheme.bodyMedium,
+                        'Jelajah destinasi, atur kunjunganmu.',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.white.withValues(alpha: 0.68),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      Wrap(
+                        spacing: 16,
+                        runSpacing: 8,
+                        children: [
+                          TextButton(
+                            onPressed: onExplore,
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                            ),
+                            child: const Text('Jelajah'),
+                          ),
+                          TextButton(
+                            onPressed: onReservations,
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                            ),
+                            child: const Text('Reservasi'),
+                          ),
+                          TextButton(
+                            onPressed: onLogin,
+                            style: TextButton.styleFrom(
+                              foregroundColor: const Color(0xFFFFB499),
+                            ),
+                            child: const Text('Masuk'),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ),
-                const Spacer(),
-                _FooterColumn(
-                  title: 'Produk',
-                  links: [
-                    ('Jelajah Destinasi', onExplore),
-                    ('Reservasi Saya', onReservations),
-                    ('Masuk Akun', onLogin),
-                  ],
-                ),
-                const SizedBox(width: 56),
-                _FooterColumn(
-                  title: 'Proyek',
-                  links: [
-                    ('Kelompok 4 · Mobile Community', onExplore),
-                    ('Flutter Web & Android', onExplore),
-                  ],
-                ),
-              ],
-            )
-          else
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Image.asset(
-                  'assets/branding/vistara_logo.png',
-                  height: 26,
-                  fit: BoxFit.contain,
-                ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 36),
+                Divider(color: Colors.white.withValues(alpha: 0.14)),
+                const SizedBox(height: 20),
                 Text(
-                  'Jelajah destinasi, atur kunjunganmu.',
-                  style: textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 18),
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 8,
-                  children: [
-                    TextButton(
-                      onPressed: onExplore,
-                      child: const Text('Jelajah'),
-                    ),
-                    TextButton(
-                      onPressed: onReservations,
-                      child: const Text('Reservasi'),
-                    ),
-                    TextButton(
-                      onPressed: onLogin,
-                      child: const Text('Masuk'),
-                    ),
-                  ],
+                  '© 2026 Vistara · Mobile Community Solution (Kelompok 4)',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.white.withValues(alpha: 0.50),
+                  ),
                 ),
               ],
             ),
-          const SizedBox(height: 32),
-          const Divider(),
-          const SizedBox(height: 20),
-          Text(
-            '© 2026 Vistara · Mobile Community Solution (Kelompok 4)',
-            style: textTheme.labelSmall,
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _FooterColumn extends StatelessWidget {
-  const _FooterColumn({
+class _DarkFooterColumn extends StatelessWidget {
+  const _DarkFooterColumn({
     required this.title,
     required this.links,
   });
@@ -1009,25 +988,27 @@ class _FooterColumn extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontSize: 13,
+            fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            letterSpacing: 1.6,
+            color: Color(0xFFFFB499),
           ),
         ),
-        const SizedBox(height: 12),
-        for (final (label, onTap) in links) ...[
+        const SizedBox(height: 14),
+        for (final (label, onTap) in links)
           InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(6),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Text(
                 label,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.white.withValues(alpha: 0.78),
+                ),
               ),
             ),
           ),
-        ],
       ],
     );
   }
