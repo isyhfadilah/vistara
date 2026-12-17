@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import '../theme/app_theme.dart';
 
-/// Floating dark-ink pill navigation bar — modern, ringan, dan tidak memotong konten.
+/// Navigasi adaptif bergaya Mindtrip.ai:
+/// - Layar lebar (>= 720px): Sticky Top Navbar minimalis dengan logo + menu bersih.
+/// - Layar mobile (< 720px): Clean minimal bottom navigation bar yang thumb-friendly.
 class UserShell extends StatelessWidget {
   const UserShell({
     required this.navigationShell,
@@ -12,67 +14,162 @@ class UserShell extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
+  void _goBranch(int index) {
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final isDesktop = width >= 720;
+
     return Scaffold(
-      extendBody: true,
-      body: navigationShell,
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF141312),
-                  borderRadius: BorderRadius.circular(999),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.22),
-                      blurRadius: 24,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
+      backgroundColor: AppColors.background,
+      appBar: isDesktop
+          ? PreferredSize(
+              preferredSize: const Size.fromHeight(68),
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: AppColors.surface,
+                  border: Border(bottom: BorderSide(color: AppColors.border)),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _PillNavItem(
-                      icon: Icons.explore_outlined,
-                      activeIcon: Icons.explore_rounded,
-                      label: 'Jelajah',
-                      selected: navigationShell.currentIndex == 0,
-                      onTap: () => navigationShell.goBranch(
-                        0,
-                        initialLocation: navigationShell.currentIndex == 0,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1160),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      child: Row(
+                        children: [
+                          InkWell(
+                            onTap: () => _goBranch(0),
+                            borderRadius: BorderRadius.circular(8),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Image.asset(
+                                'assets/branding/vistara_logo.png',
+                                height: 28,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          _TopNavLink(
+                            label: 'Jelajah',
+                            selected: navigationShell.currentIndex == 0,
+                            onTap: () => _goBranch(0),
+                          ),
+                          const SizedBox(width: 8),
+                          _TopNavLink(
+                            label: 'Reservasi Saya',
+                            selected: navigationShell.currentIndex == 1,
+                            onTap: () => _goBranch(1),
+                          ),
+                          const SizedBox(width: 16),
+                          FilledButton(
+                            onPressed: () => _goBranch(1),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.textPrimary,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(0, 40),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 10,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            ),
+                            child: const Text(
+                              'Perjalananku',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    _PillNavItem(
-                      icon: Icons.confirmation_number_outlined,
-                      activeIcon: Icons.confirmation_number_rounded,
-                      label: 'Reservasi',
-                      selected: navigationShell.currentIndex == 1,
-                      onTap: () => navigationShell.goBranch(
-                        1,
-                        initialLocation: navigationShell.currentIndex == 1,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ],
-          ),
+            )
+          : null,
+      body: navigationShell,
+      bottomNavigationBar: isDesktop
+          ? null
+          : Container(
+              decoration: const BoxDecoration(
+                color: AppColors.surface,
+                border: Border(top: BorderSide(color: AppColors.border)),
+              ),
+              child: SafeArea(
+                top: false,
+                child: SizedBox(
+                  height: 62,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _MobileNavItem(
+                        icon: Icons.explore_outlined,
+                        activeIcon: Icons.explore_rounded,
+                        label: 'Jelajah',
+                        selected: navigationShell.currentIndex == 0,
+                        onTap: () => _goBranch(0),
+                      ),
+                      _MobileNavItem(
+                        icon: Icons.confirmation_number_outlined,
+                        activeIcon: Icons.confirmation_number_rounded,
+                        label: 'Reservasi',
+                        selected: navigationShell.currentIndex == 1,
+                        onTap: () => _goBranch(1),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+class _TopNavLink extends StatelessWidget {
+  const _TopNavLink({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor:
+            selected ? AppColors.textPrimary : AppColors.textSecondary,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
         ),
       ),
     );
   }
 }
 
-class _PillNavItem extends StatelessWidget {
-  const _PillNavItem({
+class _MobileNavItem extends StatelessWidget {
+  const _MobileNavItem({
     required this.icon,
     required this.activeIcon,
     required this.label,
@@ -88,37 +185,27 @@ class _PillNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.primary : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                selected ? activeIcon : icon,
-                size: 19,
-                color: selected
-                    ? Colors.white
-                    : Colors.white.withValues(alpha: 0.68),
+    final color = selected ? AppColors.textPrimary : AppColors.textSecondary;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(selected ? activeIcon : icon, size: 22, color: color),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                color: color,
               ),
-              const SizedBox(width: 7),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: selected
-                      ? Colors.white
-                      : Colors.white.withValues(alpha: 0.68),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
