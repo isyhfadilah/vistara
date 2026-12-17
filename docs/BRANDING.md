@@ -58,31 +58,32 @@ Dari gagasan tersebut, logo dirancang sebagai **Custom Travel Wordmark (`vistara
 
 ---
 
-## 3. Palet Warna (Terracotta Coral & Warm Neutral)
+## 3. Palet Warna (Travel Sky Blue & Crisp Cloud)
 
-Dipilih berdasarkan prinsip UX aplikasi wisata: foto destinasi (yang didominasi biru langit/laut & hijau alam) menjadi pusat perhatian di atas latar netral hangat, sementara tombol aksi utama berwarna Terracotta Coral kontras secara alami tanpa bentrok dengan warna status reservasi.
+Dipilih agar langsung terasa familier, segar, dan *trustworthy* layaknya aplikasi travel modern (seperti Traveloka/Agoda), sekaligus membiarkan foto destinasi alam tampil bersih di atas kanvas netral sejuk.
 
 ### Warna Utama & Aksen
 
 | Peran | Nama | Hex | Penggunaan |
 |---|---|---|---|
-| **Primary** | Terracotta Coral | `#D95D39` | Tombol utama (*Buat Reservasi*, *Masuk*), navigasi aktif, fokus input, link |
-| **Primary Dark** | Deep Terracotta | `#B84423` | State hover/pressed, teks di atas container coral muda |
-| **Primary Soft** | Warm Blush | `#FDECE6` | Container/badge aktif, highlight ringan |
-| **Secondary / Accent** | Golden Sand | `#D97706` | Highlight rating/populer, aksen hangat sekunder |
-| **Secondary Soft** | Warm Cream | `#FEF3C7` | Container badge aksen |
+| **Primary** | Travel Sky Blue | `#0284C7` | Tombol utama (*Mulai Jelajah*, *Buat Reservasi*, *Masuk*), navigasi aktif, harga utama |
+| **Primary Dark** | Deep Ocean Blue | `#0369A1` | State hover/pressed, teks di atas container biru muda |
+| **Primary Soft** | Soft Sky Tint | `#E0F2FE` | Container/badge aktif, highlight ringan |
+| **Secondary** | Royal Travel Blue | `#1D63ED` | Pasangan gradien header Jelajah & aksen sekunder |
+| **Secondary Soft** | Ice Blue | `#DBEAFE` | Container badge aksen |
 
-### Warna Netral (Warm Clean & Airy)
+### Warna Netral (Crisp Cloud & Slate)
 
 | Peran | Nama | Hex | Penggunaan |
 |---|---|---|---|
-| **Scaffold Background** | Warm Alabaster | `#FAFAF9` | Latar belakang utama halaman |
+| **Scaffold Background** | Crisp Cloud | `#F8FAFC` | Latar belakang utama halaman |
 | **Surface / Card** | Pure White | `#FFFFFF` | Kartu destinasi, bottom sheet, dialog, AppBar |
-| **Surface Subtle** | Warm Stone | `#F5F5F4` | Isi input field, chip non-aktif, placeholder gambar |
-| **Border / Divider** | Stone Border | `#E7E5E4` | Garis tepi kartu, divider, border input |
-| **Text Primary** | Warm Charcoal | `#1C1917` | Judul, teks utama, angka harga/kuota |
-| **Text Secondary** | Stone Gray | `#57534E` | Deskripsi, lokasi, metadata |
-| **Text Muted** | Muted Stone | `#A8A29E` | Placeholder input, caption, timestamp |
+| **Surface Subtle** | Slate 100 | `#F1F5F9` | Isi input field, chip non-aktif, placeholder gambar |
+| **Border / Divider** | Slate 200 | `#E2E8F0` | Garis tepi kartu, divider, border input |
+| **Text Primary** | Deep Slate Ink | `#0F172A` | Judul, teks utama, angka harga/kuota |
+| **Text Secondary** | Slate 600 | `#475569` | Deskripsi, lokasi, metadata |
+| **Text Muted** | Slate 400 | `#94A3B8` | Placeholder input, caption, timestamp |
+| **Dark Canvas** | Midnight Ocean | `#0B1324` | Footer gelap & latar fallback sinematik |
 
 ### Warna Semantik (Status Reservasi & Feedback)
 
@@ -91,7 +92,7 @@ Dipilih berdasarkan prinsip UX aplikasi wisata: foto destinasi (yang didominasi 
 | **Success** | `#10B981` | `#DCFCE7` | `#065F46` | Reservasi dikonfirmasi, aksi berhasil |
 | **Warning** | `#F59E0B` | `#FEF3C7` | `#92400E` | Menunggu konfirmasi (*pending*) |
 | **Error** | `#DC2626` | `#FEE2E2` | `#991B1B` | Dibatalkan, ditolak, error validasi/API |
-| **Info** | `#0284C7` | `#E0F2FE` | `#075985` | Selesai (*completed*), informasi sistem |
+| **Info** | `#4F46E5` | `#EEF2FF` | `#3730A3` | Selesai (*completed*), informasi sistem |
 
 ---
 
