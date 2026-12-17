@@ -141,12 +141,16 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                           backgroundColor: AppColors.primary,
                         ),
                         SizedBox(width: 8),
-                        Text(
-                          'Katalog & Reservasi Wisata Nusantara',
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
+                        Flexible(
+                          child: Text(
+                            'Katalog & Reservasi Wisata Nusantara',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         ),
                       ],
@@ -295,20 +299,23 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'PANDUAN & INSPIRASI',
-                            style: AppTypography.eyebrow,
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Destinasi Pilihan',
-                            style: textTheme.headlineMedium,
-                          ),
-                        ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'PANDUAN & INSPIRASI',
+                              style: AppTypography.eyebrow,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Destinasi Pilihan',
+                              style: textTheme.headlineMedium,
+                            ),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 12),
                       TextButton(
                         onPressed: () => context.goNamed('destinations'),
                         style: TextButton.styleFrom(
