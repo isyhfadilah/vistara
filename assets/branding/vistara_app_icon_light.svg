@@ -11,8 +11,8 @@
     </linearGradient>
   </defs>
 
-  <!-- Warm Alabaster light background -->
-  <rect width="512" height="512" fill="#FAFAF9"/>
+  <!-- Crisp Cloud light background -->
+  <rect width="512" height="512" fill="#F8FAFC"/>
 
   <g transform="translate(24, 58) scale(1.0)">
     <path d="M 86 146 C 81 134, 90 124, 104 124 C 116 124, 123 130, 129 142 L 178 244 C 181 250, 185 250, 188 244 L 237 138 C 244 124, 252 116, 264 116 C 277 116, 284 126, 278 140 L 205 280 C 198 293, 191 298, 183 298 C 175 298, 168 293, 161 280 Z"
