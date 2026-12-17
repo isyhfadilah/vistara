@@ -264,24 +264,24 @@ class LandingPage extends ConsumerWidget {
                       ];
 
                       if (wide) {
-                        return const Row(
+                        return Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(child: cards[0]),
-                            SizedBox(width: 18),
+                            const SizedBox(width: 18),
                             Expanded(child: cards[1]),
-                            SizedBox(width: 18),
+                            const SizedBox(width: 18),
                             Expanded(child: cards[2]),
                           ],
                         );
                       }
 
-                      return const Column(
+                      return Column(
                         children: [
                           cards[0],
-                          SizedBox(height: 14),
+                          const SizedBox(height: 14),
                           cards[1],
-                          SizedBox(height: 14),
+                          const SizedBox(height: 14),
                           cards[2],
                         ],
                       );
