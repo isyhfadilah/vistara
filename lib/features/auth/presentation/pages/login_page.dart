@@ -61,26 +61,32 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Centered Vistara App Icon
+              // Centered Vistara App Icon (klik untuk kembali ke Beranda)
               Center(
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.24),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    onTap: () => context.goNamed('landing'),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withValues(alpha: 0.24),
+                            blurRadius: 20,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Image.asset(
-                      'assets/branding/vistara_app_icon.png',
-                      width: 72,
-                      height: 72,
-                      fit: BoxFit.cover,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: Image.asset(
+                          'assets/branding/vistara_app_icon.png',
+                          width: 72,
+                          height: 72,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -201,14 +207,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 expanded: true,
                 onPressed: _handleLogin,
               ),
-              const SizedBox(height: AppSpacing.sm),
-              VistaraButton(
-                label: 'Kembali ke Beranda',
-                variant: VistaraButtonVariant.ghost,
-                size: VistaraButtonSize.md,
-                expanded: true,
-                onPressed: () => context.goNamed('landing'),
-              ),
             ],
           ),
         ),
@@ -295,26 +293,13 @@ class _DesktopRouteArtPanel extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      InkWell(
-                        onTap: onBackHome,
-                        child: Image.asset(
-                          'assets/branding/vistara_logo_white.png',
-                          height: 28,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      const Spacer(),
-                      VistaraButton(
-                        label: 'Beranda',
-                        icon: Icons.arrow_back_rounded,
-                        trailingIcon: false,
-                        variant: VistaraButtonVariant.onBrand,
-                        size: VistaraButtonSize.sm,
-                        onPressed: onBackHome,
-                      ),
-                    ],
+                  InkWell(
+                    onTap: onBackHome,
+                    child: Image.asset(
+                      'assets/branding/vistara_logo_white.png',
+                      height: 28,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                   const Spacer(),
 
