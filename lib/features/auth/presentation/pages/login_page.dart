@@ -301,28 +301,15 @@ class _DesktopRouteArtPanel extends StatelessWidget {
                       fit: BoxFit.contain,
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(height: AppSpacing.xxxl),
 
-                  // Centerpiece: Tilted Tactile Digital Boarding Pass (0 Foto)
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 420),
-                      child: Transform.rotate(
-                        angle: -0.028,
-                        child: const _VectorBoardingPassCard(),
-                      ),
-                    ),
-                  ),
-
-                  const Spacer(),
-
-                  // Brand Statement + 3 Crisp Value Bullets
+                  // Brand Statement + 3 Crisp Value Bullets (di atas)
                   const Text.rich(
                     TextSpan(
                       style: TextStyle(
-                        fontSize: 34,
+                        fontSize: 36,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: -1.0,
+                        letterSpacing: -1.1,
                         height: 1.12,
                         color: Colors.white,
                       ),
@@ -346,6 +333,20 @@ class _DesktopRouteArtPanel extends StatelessWidget {
                       _ValueTag(label: 'Pantau status real-time'),
                     ],
                   ),
+
+                  const Spacer(),
+
+                  // Centerpiece: Tilted Tactile Digital Boarding Pass (di bawah)
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: Transform.rotate(
+                        angle: -0.028,
+                        child: const _VectorBoardingPassCard(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
                 ],
               ),
             ),
