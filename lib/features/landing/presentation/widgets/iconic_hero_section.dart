@@ -90,19 +90,36 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
           ),
         ),
 
-        // 2. Cinematic Editorial Vignette (hangat & dalam, tanpa warna pastel)
+        // 2. Dual Editorial Scrim (kiri-ke-kanan + vertikal) agar kontras teks selalu tinggi
+        //    sementara sisi kanan fotografi tetap cerah dan hidup.
         const Positioned.fill(
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0.0, 0.35, 0.72, 1.0],
+                stops: [0.0, 0.36, 0.72, 1.0],
                 colors: [
-                  Color(0x99161311),
-                  Color(0x2E161311),
-                  Color(0x88161311),
-                  Color(0xEB161311),
+                  Color(0xB3161311),
+                  Color(0x5C161311),
+                  Color(0xB8161311),
+                  Color(0xF2161311),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                stops: [0.0, 0.55, 1.0],
+                colors: [
+                  Color(0xB8161311),
+                  Color(0x52161311),
+                  Color(0x14161311),
                 ],
               ),
             ),
@@ -201,8 +218,11 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                                   children: [
                                     Container(
                                       width: 28,
-                                      height: 2,
-                                      color: AppColors.primary,
+                                      height: 3,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primary,
+                                        borderRadius: BorderRadius.circular(2),
+                                      ),
                                     ),
                                     const SizedBox(width: 12),
                                     Flexible(
@@ -211,10 +231,17 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
-                                          fontSize: 11.5,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w700,
                                           letterSpacing: 1.8,
                                           color: Colors.white,
+                                          shadows: [
+                                            Shadow(
+                                              color: Color(0x99000000),
+                                              blurRadius: 10,
+                                              offset: Offset(0, 2),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     ),
@@ -224,7 +251,7 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                             ),
                           const SizedBox(height: 18),
 
-                          // Iconic Editorial Serif Headline
+                          // Iconic High-Contrast Editorial Headline
                           ConstrainedBox(
                             constraints: BoxConstraints(
                               maxWidth: isDesktop ? 760 : double.infinity,
@@ -233,6 +260,15 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                               TextSpan(
                                 style: AppTypography.displayHero(
                                   isDesktop: isDesktop,
+                                ).copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  shadows: const [
+                                    Shadow(
+                                      color: Color(0x88000000),
+                                      blurRadius: 20,
+                                      offset: Offset(0, 4),
+                                    ),
+                                  ],
                                 ),
                                 children: [
                                   const TextSpan(text: 'Jelajah '),
@@ -240,9 +276,18 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                                     text: 'Nusantara,',
                                     style: AppTypography.editorialSerif(
                                       size: isDesktop ? 76 : 45,
-                                      color: const Color(0xFFFFB499),
+                                      color: const Color(0xFFFF8559),
                                       italic: true,
                                       height: 1.02,
+                                    ).copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      shadows: const [
+                                        Shadow(
+                                          color: Color(0x99000000),
+                                          blurRadius: 20,
+                                          offset: Offset(0, 4),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   const TextSpan(text: '\natur kunjunganmu.'),
