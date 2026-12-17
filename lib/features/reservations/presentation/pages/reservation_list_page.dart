@@ -14,7 +14,7 @@ class ReservationListPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final reservations = ref.watch(filteredReservationsProvider);
+    final reservationsAsync = ref.watch(filteredReservationsProvider);
     final activeFilter = ref.watch(reservationFilterProvider);
     final textTheme = Theme.of(context).textTheme;
 
@@ -56,57 +56,102 @@ class ReservationListPage extends ConsumerWidget {
                 ),
               ),
               Expanded(
-                child: reservations.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(32),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: const BoxDecoration(
-                                  color: AppColors.primarySoft,
-                                  shape: BoxShape.circle,
+                child: reservationsAsync.when(
+                  loading: () => const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                  error: (error, _) => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.cloud_off_rounded,
+                            size: 40,
+                            color: AppColors.error,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Gagal memuat reservasi',
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            error.toString(),
+                            style: textTheme.bodyMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            onPressed: () => ref
+                                .read(reservationsProvider.notifier)
+                                .refresh(),
+                            child: const Text('Coba Lagi'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  data: (reservations) => reservations.isEmpty
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(32),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.primarySoft,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.confirmation_number_outlined,
+                                    size: 36,
+                                    color: AppColors.primary,
+                                  ),
                                 ),
-                                child: const Icon(
-                                  Icons.confirmation_number_outlined,
-                                  size: 36,
-                                  color: AppColors.primary,
+                                const SizedBox(height: 16),
+                                Text(
+                                  'Belum ada reservasi',
+                                  style: textTheme.titleMedium,
                                 ),
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                'Belum ada reservasi',
-                                style: textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                'Yuk, pilih destinasi favoritmu dan jadwalkan kunjungan!',
-                                style: textTheme.bodyMedium,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 16),
-                              FilledButton(
-                                onPressed: () => context.goNamed('destinations'),
-                                child: const Text('Jelajah Destinasi'),
-                              ),
-                            ],
+                                const SizedBox(height: 6),
+                                Text(
+                                  'Yuk, pilih destinasi favoritmu dan jadwalkan kunjungan!',
+                                  style: textTheme.bodyMedium,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 16),
+                                FilledButton(
+                                  onPressed: () =>
+                                      context.goNamed('destinations'),
+                                  child: const Text('Jelajah Destinasi'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : RefreshIndicator(
+                          onRefresh: () => ref
+                              .read(reservationsProvider.notifier)
+                              .refresh(),
+                          child: ListView.separated(
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+                            itemCount: reservations.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 12),
+                            itemBuilder: (context, index) {
+                              final item = reservations[index];
+                              return _ReservationCard(
+                                reservation: item,
+                                onTap: () => _showDetail(context, item),
+                              );
+                            },
                           ),
                         ),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-                        itemCount: reservations.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          final item = reservations[index];
-                          return _ReservationCard(
-                            reservation: item,
-                            onTap: () => _showDetail(context, item),
-                          );
-                        },
-                      ),
+                ),
               ),
             ],
           ),

@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../../../core/network/api_exception.dart';
+import '../../../../core/widgets/vistara_button.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../destinations/domain/destination.dart';
 import '../../../destinations/presentation/providers/destinations_provider.dart';
@@ -27,6 +29,7 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
   late DateTime _selectedDate;
   TimeOfDay _selectedTime = const TimeOfDay(hour: 9, minute: 0);
   int _people = 1;
+  bool _submitting = false;
 
   @override
   void initState() {
@@ -67,7 +70,7 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
     }
   }
 
-  void _submit(Destination destination) {
+  Future<void> _submit(Destination destination) async {
     if (!ref.read(authProvider).isLoggedIn) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -83,18 +86,35 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
       return;
     }
 
-    ref.read(reservationsProvider.notifier).createReservation(
-          destination: destination,
-          visitDate: _combinedVisitDate,
-          people: _people,
-        );
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Reservasi ke ${destination.name} berhasil dibuat.'),
-      ),
-    );
-    context.goNamed('reservations');
+    setState(() => _submitting = true);
+    try {
+      await ref.read(reservationsProvider.notifier).createReservation(
+        destination: destination,
+        visitDate: _combinedVisitDate,
+        people: _people,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Reservasi ke ${destination.name} berhasil dibuat.'),
+        ),
+      );
+      context.goNamed('reservations');
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message)),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Gagal membuat reservasi. Silakan coba lagi.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
   }
 
   @override
@@ -310,9 +330,13 @@ class _ReservationFormPageState extends ConsumerState<ReservationFormPage> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                FilledButton(
+                VistaraButton(
+                  label: 'Konfirmasi Reservasi',
+                  icon: Icons.arrow_forward_rounded,
+                  size: VistaraButtonSize.lg,
+                  expanded: true,
+                  loading: _submitting,
                   onPressed: () => _submit(destination),
-                  child: const Text('Konfirmasi Reservasi'),
                 ),
               ],
             ),

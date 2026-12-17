@@ -33,10 +33,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    ref.read(authProvider.notifier).login(email: _emailController.text);
+    final success = await ref.read(authProvider.notifier).login(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+    if (!mounted || !success) return;
 
     final target = widget.redirectTo;
     if (target != null && target.startsWith('/')) {
@@ -48,6 +52,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
     final isDesktop = MediaQuery.sizeOf(context).width >= 860;
     final requiresLoginForReservation = widget.redirectTo != null;
     final textTheme = Theme.of(context).textTheme;
@@ -144,6 +149,43 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ],
 
+              if (authState.errorMessage != null) ...[
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.errorSoft,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    border: Border.all(
+                      color: AppColors.error.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.error_outline_rounded,
+                        size: 18,
+                        color: AppColors.errorText,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          authState.errorMessage!,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.errorText,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+
               const SizedBox(height: AppSpacing.xxl),
 
               const _InputLabel(text: 'Email'),
@@ -205,6 +247,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 icon: Icons.arrow_forward_rounded,
                 size: VistaraButtonSize.lg,
                 expanded: true,
+                loading: authState.isLoading,
                 onPressed: _handleLogin,
               ),
             ],
