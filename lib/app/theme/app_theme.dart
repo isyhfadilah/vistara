@@ -10,15 +10,16 @@ abstract final class AppColors {
   static const secondary = Color(0xFFF59E0B); // Warm Amber (pin accent)
   static const secondarySoft = Color(0xFFFEF3C7);
 
-  // Crisp Modern Neutrals (Zinc-inspired)
-  static const background = Color(0xFFFFFFFF); // Pure White Canvas
+  // Warm Editorial Neutrals (Paper & Espresso Ink — bukan abu dingin SaaS)
+  static const background = Color(0xFFFAF7F2); // Warm Paper Canvas
   static const surface = Color(0xFFFFFFFF); // Pure White
-  static const surfaceSubtle = Color(0xFFF4F4F5); // Zinc 100
-  static const border = Color(0xFFE4E4E7); // Zinc 200
+  static const surfaceSubtle = Color(0xFFF2ECE3); // Warm Sand
+  static const border = Color(0xFFE5DDD2); // Warm Hairline Border
 
-  static const textPrimary = Color(0xFF111111); // Crisp Ink
-  static const textSecondary = Color(0xFF71717A); // Zinc 500
-  static const textMuted = Color(0xFFA1A1AA); // Zinc 400
+  static const textPrimary = Color(0xFF1A1614); // Deep Espresso Ink
+  static const textSecondary = Color(0xFF6B625B); // Warm Stone
+  static const textMuted = Color(0xFF9C9289); // Muted Clay
+  static const darkCanvas = Color(0xFF161311); // Deep Editorial Charcoal
 
   // Semantic Status
   static const success = Color(0xFF10B981);
@@ -47,31 +48,50 @@ abstract final class AppRadius {
   static const double pill = 999;
 }
 
-/// Token tipografi editorial Vistara (Plus Jakarta Sans + tight display scale).
+/// Token tipografi editorial Vistara (Instrument Serif display + Plus Jakarta Sans UI).
 abstract final class AppTypography {
   static const String fontFamily = 'Plus Jakarta Sans';
+  static const String serifFamily = 'Instrument Serif';
   static const List<String> fontFallback = ['Inter', 'Roboto', 'sans-serif'];
+  static const List<String> serifFallback = ['Georgia', 'Times New Roman', 'serif'];
+
+  static TextStyle editorialSerif({
+    required double size,
+    Color color = AppColors.textPrimary,
+    bool italic = false,
+    double height = 1.06,
+    double letterSpacing = -0.6,
+  }) => TextStyle(
+    fontFamily: serifFamily,
+    fontFamilyFallback: serifFallback,
+    fontSize: size,
+    fontWeight: FontWeight.w400,
+    fontStyle: italic ? FontStyle.italic : FontStyle.normal,
+    letterSpacing: letterSpacing,
+    height: height,
+    color: color,
+  );
 
   static TextStyle displayHero({required bool isDesktop}) => TextStyle(
-    fontFamily: fontFamily,
-    fontFamilyFallback: fontFallback,
-    fontSize: isDesktop ? 56 : 36,
-    fontWeight: FontWeight.w700,
-    letterSpacing: isDesktop ? -2.0 : -1.2,
-    height: 1.06,
-    color: AppColors.textPrimary,
+    fontFamily: serifFamily,
+    fontFamilyFallback: serifFallback,
+    fontSize: isDesktop ? 74 : 44,
+    fontWeight: FontWeight.w400,
+    letterSpacing: isDesktop ? -1.4 : -0.8,
+    height: 1.02,
+    color: Colors.white,
   );
 
   static TextStyle displaySection({
     required bool isDesktop,
     Color color = AppColors.textPrimary,
   }) => TextStyle(
-    fontFamily: fontFamily,
-    fontFamilyFallback: fontFallback,
-    fontSize: isDesktop ? 36 : 26,
-    fontWeight: FontWeight.w700,
-    letterSpacing: isDesktop ? -1.1 : -0.7,
-    height: 1.12,
+    fontFamily: serifFamily,
+    fontFamilyFallback: serifFallback,
+    fontSize: isDesktop ? 44 : 30,
+    fontWeight: FontWeight.w400,
+    letterSpacing: isDesktop ? -0.8 : -0.5,
+    height: 1.08,
     color: color,
   );
 
@@ -80,7 +100,7 @@ abstract final class AppTypography {
     fontFamilyFallback: fontFallback,
     fontSize: 11.5,
     fontWeight: FontWeight.w700,
-    letterSpacing: 1.4,
+    letterSpacing: 1.8,
     color: AppColors.primary,
   );
 }
