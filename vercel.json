@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "build/web",
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "https://mobile-api.dimasfrmnsyh.my.id/api/v1/:path*"
+    },
+    {
+      "source": "/((?!api/v1/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
