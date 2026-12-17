@@ -562,11 +562,12 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        stops: [0.0, 0.45, 1.0],
+                        stops: [0.0, 0.35, 0.72, 1.0],
                         colors: [
+                          Color(0x80161311),
                           Color(0x66161311),
-                          Color(0x33161311),
-                          Color(0xD9161311),
+                          Color(0xCC161311),
+                          Color(0xF2161311),
                         ],
                       ),
                     ),
@@ -625,10 +626,17 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 10,
+                            fontSize: 10.5,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.4,
-                            color: Color(0xFFFFA582),
+                            color: Color(0xFFFFC7B0),
+                            shadows: [
+                              Shadow(
+                                color: Color(0xB3000000),
+                                blurRadius: 8,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -636,7 +644,16 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                           selected.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTypography.cardTitle(),
+                          style: AppTypography.cardTitle().copyWith(
+                            fontWeight: FontWeight.w700,
+                            shadows: const [
+                              Shadow(
+                                color: Color(0xB3000000),
+                                blurRadius: 12,
+                                offset: Offset(0, 2),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
