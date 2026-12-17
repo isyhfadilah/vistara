@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../domain/destination.dart';
 import '../providers/destinations_provider.dart';
+import '../widgets/mindtrip_destination_card.dart';
 import '../widgets/poster_destination_card.dart';
 
 const _quickPrompts = <({String label, String query})>[
@@ -24,12 +25,6 @@ class DestinationListPage extends ConsumerStatefulWidget {
 
 class _DestinationListPageState extends ConsumerState<DestinationListPage> {
   final _searchController = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _searchController.text = ref.read(destinationSearchProvider);
-  }
 
   @override
   void dispose() {
@@ -58,13 +53,15 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
   @override
   Widget build(BuildContext context) {
     final destinations = ref.watch(filteredDestinationsProvider);
+    final allDestinations = ref.watch(destinationsProvider);
     final query = ref.watch(destinationSearchProvider);
     final selectedCategory = ref.watch(destinationCategoryProvider);
     final savedIds = ref.watch(savedDestinationsProvider);
 
     final width = MediaQuery.sizeOf(context).width;
-    final isDesktop = width >= 820;
-    final pageX = AppSpacing.pageX(isDesktop);
+    final isDesktop = width >= 720;
+    final showInspirationStrip =
+        query.trim().isEmpty && selectedCategory == 'Semua';
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -74,39 +71,34 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
         bottom: false,
         child: CustomScrollView(
           slivers: [
-            // Mobile-only top logo bar
+            // Mobile-only minimalist top logo bar (Desktop uses Sticky Top Navbar in UserShell)
             if (!isDesktop)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    pageX,
-                    AppSpacing.lg,
-                    pageX,
-                    AppSpacing.xs,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      InkWell(
-                        onTap: () => context.goNamed('landing'),
-                        child: Image.asset(
-                          'assets/branding/vistara_logo.png',
-                          height: 26,
-                          fit: BoxFit.contain,
-                        ),
+                      Image.asset(
+                        'assets/branding/vistara_logo.png',
+                        height: 28,
+                        fit: BoxFit.contain,
                       ),
-                      FilledButton(
-                        onPressed: () => context.goNamed('login'),
-                        style: FilledButton.styleFrom(
+                      OutlinedButton(
+                        onPressed: () => context.goNamed('reservations'),
+                        style: OutlinedButton.styleFrom(
                           minimumSize: const Size(0, 36),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
+                            horizontal: 14,
                             vertical: 6,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(999),
                           ),
                         ),
                         child: const Text(
-                          'Masuk',
-                          style: TextStyle(fontSize: 12.5),
+                          'Perjalananku',
+                          style: TextStyle(fontSize: 12),
                         ),
                       ),
                     ],
@@ -114,82 +106,68 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                 ),
               ),
 
-            // 1. Editorial Catalog Header + Search Pill
+            // 1. Mindtrip-Style Centered Editorial Hero + Interactive Pill Prompt Bar
             SliverToBoxAdapter(
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppSpacing.maxContentWidth,
-                  ),
+                  constraints: const BoxConstraints(maxWidth: 780),
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
-                      pageX,
-                      isDesktop ? AppSpacing.xxxl : AppSpacing.xl,
-                      pageX,
-                      AppSpacing.xl,
+                      20,
+                      isDesktop ? 36 : 24,
+                      20,
+                      isDesktop ? 24 : 20,
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 24,
-                              height: 2.5,
-                              color: AppColors.primary,
-                            ),
-                            const SizedBox(width: 10),
-                            const Text(
-                              'KATALOG DESTINASI',
-                              style: AppTypography.eyebrow,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        Text.rich(
-                          TextSpan(
-                            style: AppTypography.displaySection(
-                              isDesktop: isDesktop,
-                            ),
-                            children: [
-                              const TextSpan(text: 'Temukan '),
-                              TextSpan(
-                                text: 'tujuan berikutnya.',
-                                style: AppTypography.sectionAccent(
-                                  isDesktop: isDesktop,
-                                ),
-                              ),
-                            ],
+                        Text(
+                          'Jelajah Nusantara,\ndengan caramu.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: isDesktop ? 48 : 32,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: isDesktop ? -1.6 : -1.0,
+                            height: 1.08,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.sm),
+                        const SizedBox(height: 14),
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 520),
                           child: Text(
-                            'Cari berdasarkan kota atau suasana, simpan destinasi favorit, lalu atur jadwal kunjunganmu.',
-                            style: textTheme.bodyMedium?.copyWith(height: 1.55),
+                            'Temukan destinasi pilihan, bandingkan informasi kunjungan, dan buat reservasi dalam hitungan detik.',
+                            textAlign: TextAlign.center,
+                            style: textTheme.bodyLarge?.copyWith(
+                              color: AppColors.textSecondary,
+                              fontSize: isDesktop ? 16 : 14.5,
+                              height: 1.5,
+                            ),
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.xl),
+                        const SizedBox(height: 28),
 
-                        // Warm Search Pill with Terracotta Action Circle
+                        // Signature Mindtrip Pill Command/Search Input
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 640),
                           child: Container(
-                            padding: const EdgeInsets.fromLTRB(18, 6, 6, 6),
+                            padding: const EdgeInsets.fromLTRB(18, 6, 8, 6),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(
-                                AppRadius.pill,
-                              ),
+                              borderRadius: BorderRadius.circular(999),
                               border: Border.all(color: AppColors.border),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.06),
+                                  blurRadius: 24,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
                             ),
                             child: Row(
                               children: [
                                 const Icon(
                                   Icons.search_rounded,
-                                  size: 20,
+                                  size: 21,
                                   color: AppColors.textSecondary,
                                 ),
                                 const SizedBox(width: 10),
@@ -202,14 +180,14 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                                         )
                                         .update(value),
                                     style: const TextStyle(
-                                      fontSize: 14.5,
+                                      fontSize: 15,
                                       color: AppColors.textPrimary,
                                     ),
                                     decoration: const InputDecoration(
                                       hintText:
-                                          'Cari Bromo, Pulau Padar, Bali, Dieng...',
+                                          'Mau berkunjung ke mana? Misal: Bromo, Bali...',
                                       hintStyle: TextStyle(
-                                        fontSize: 14,
+                                        fontSize: 14.5,
                                         color: AppColors.textMuted,
                                       ),
                                       border: InputBorder.none,
@@ -238,7 +216,7 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                                   width: 40,
                                   height: 40,
                                   decoration: const BoxDecoration(
-                                    color: AppColors.primary,
+                                    color: AppColors.textPrimary,
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Icon(
@@ -251,18 +229,18 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.md),
+                        const SizedBox(height: 16),
 
-                        // Quick Prompt Pills
+                        // Quick Prompt Suggestion Pills (ATM of Mindtrip's starter prompts)
                         Wrap(
-                          spacing: AppSpacing.sm,
-                          runSpacing: AppSpacing.sm,
+                          alignment: WrapAlignment.center,
+                          spacing: 8,
+                          runSpacing: 8,
                           children: [
                             for (final prompt in _quickPrompts)
                               _PromptChip(
                                 label: prompt.label,
-                                active:
-                                    query.toLowerCase() ==
+                                active: query.toLowerCase() ==
                                     prompt.query.toLowerCase(),
                                 onTap: () => _applyPrompt(prompt.query),
                               ),
@@ -275,102 +253,147 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
               ),
             ),
 
-            // 2. Editorial Terracotta Underline Category Tabs + Count
+            // 2. Horizontal Visual Inspiration Strip (Mindtrip-style curated strip)
+            if (showInspirationStrip)
+              SliverToBoxAdapter(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1160),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            isDesktop ? 28 : 20,
+                            8,
+                            isDesktop ? 28 : 20,
+                            14,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Inspirasi Perjalanan',
+                                style: textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'Destinasi favorit minggu ini',
+                                style: textTheme.bodyMedium?.copyWith(
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 290,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isDesktop ? 28 : 20,
+                            ),
+                            itemCount: allDestinations.length,
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(width: 16),
+                            itemBuilder: (context, index) {
+                              final item = allDestinations[index];
+                              return MindtripInspirationCard(
+                                destination: item,
+                                onTap: () => _openDetail(item),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+            // 3. Curated Catalog Header + Category Filter Pills
             SliverToBoxAdapter(
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppSpacing.maxContentWidth,
-                  ),
+                  constraints: const BoxConstraints(maxWidth: 1160),
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
-                      pageX,
-                      AppSpacing.sm,
-                      pageX,
-                      AppSpacing.xl,
+                      isDesktop ? 28 : 20,
+                      36,
+                      isDesktop ? 28 : 20,
+                      18,
                     ),
-                    child: Container(
-                      width: double.infinity,
-                      decoration: const BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(color: AppColors.border),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  for (final category
-                                      in destinationCategories) ...[
-                                    _UnderlineTab(
-                                      label: category,
-                                      selected: selectedCategory == category,
-                                      onTap: () => ref
-                                          .read(
-                                            destinationCategoryProvider
-                                                .notifier,
-                                          )
-                                          .select(category),
-                                    ),
-                                    const SizedBox(width: 24),
-                                  ],
-                                ],
-                              ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              selectedCategory == 'Semua'
+                                  ? 'Semua Destinasi'
+                                  : 'Destinasi $selectedCategory',
+                              style: textTheme.headlineMedium,
                             ),
-                          ),
-                          if (isDesktop) ...[
-                            const SizedBox(width: AppSpacing.lg),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: Text(
-                                '${destinations.length} destinasi',
-                                style: textTheme.labelSmall,
-                              ),
+                            Text(
+                              '${destinations.length} tempat',
+                              style: textTheme.bodyMedium,
                             ),
                           ],
-                        ],
-                      ),
+                        ),
+                        const SizedBox(height: 14),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              for (final category in destinationCategories) ...[
+                                _CategoryPill(
+                                  label: category,
+                                  selected: selectedCategory == category,
+                                  onTap: () => ref
+                                      .read(
+                                        destinationCategoryProvider.notifier,
+                                      )
+                                      .select(category),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
 
-            // 3. Glassmorphism Poster Destination Grid (or Empty State)
+            // 4. Clean Modular Destination Grid (or Empty State)
             if (destinations.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.xxl),
+                    padding: const EdgeInsets.all(36),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(AppSpacing.lg),
-                          decoration: const BoxDecoration(
-                            color: AppColors.primarySoft,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            selectedCategory == 'Disimpan'
-                                ? Icons.bookmark_border_rounded
-                                : Icons.search_off_rounded,
-                            size: 32,
-                            color: AppColors.primary,
-                          ),
+                        Icon(
+                          selectedCategory == 'Disimpan'
+                              ? Icons.bookmark_border_rounded
+                              : Icons.search_off_rounded,
+                          size: 38,
+                          color: AppColors.textMuted,
                         ),
-                        const SizedBox(height: AppSpacing.lg),
+                        const SizedBox(height: 12),
                         Text(
                           selectedCategory == 'Disimpan'
                               ? 'Belum ada destinasi disimpan'
                               : 'Destinasi tidak ditemukan',
                           style: textTheme.titleMedium,
                         ),
-                        const SizedBox(height: AppSpacing.xs),
+                        const SizedBox(height: 6),
                         Text(
                           selectedCategory == 'Disimpan'
                               ? 'Ketuk ikon bookmark pada kartu untuk menyimpannya.'
@@ -378,7 +401,7 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                           style: textTheme.bodyMedium,
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: AppSpacing.lg),
+                        const SizedBox(height: 16),
                         OutlinedButton(
                           onPressed: () {
                             _clearSearch();
@@ -397,32 +420,27 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
               SliverToBoxAdapter(
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppSpacing.maxContentWidth,
-                    ),
+                    constraints: const BoxConstraints(maxWidth: 1160),
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
-                        pageX,
-                        AppSpacing.xs,
-                        pageX,
-                        AppSpacing.xxxl,
+                        isDesktop ? 28 : 20,
+                        4,
+                        isDesktop ? 28 : 20,
+                        48,
                       ),
                       child: LayoutBuilder(
                         builder: (context, constraints) {
                           final maxW = constraints.maxWidth;
-                          final crossAxisCount = maxW >= 900
+                          final crossAxisCount = maxW >= 920
                               ? 3
                               : maxW >= 580
-                              ? 2
-                              : 1;
-                          final spacing = isDesktop ? 24.0 : 18.0;
+                                  ? 2
+                                  : 1;
                           final itemWidth =
-                              (maxW - (crossAxisCount - 1) * spacing) /
-                              crossAxisCount;
-                          final cardHeight = (itemWidth * 1.22).clamp(
-                            340.0,
-                            440.0,
-                          );
+                              (maxW - (crossAxisCount - 1) * 24) /
+                                  crossAxisCount;
+                          final cardHeight =
+                              (itemWidth * 1.22).clamp(340.0, 440.0);
 
                           return GridView.builder(
                             shrinkWrap: true,
@@ -430,11 +448,11 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                             itemCount: destinations.length,
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: crossAxisCount,
-                                  mainAxisSpacing: 26,
-                                  crossAxisSpacing: spacing,
-                                  mainAxisExtent: cardHeight,
-                                ),
+                              crossAxisCount: crossAxisCount,
+                              mainAxisSpacing: 26,
+                              crossAxisSpacing: 24,
+                              mainAxisExtent: cardHeight,
+                            ),
                             itemBuilder: (context, index) {
                               final item = destinations[index];
                               return PosterDestinationCard(
@@ -475,10 +493,10 @@ class _PromptChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: active ? AppColors.primarySoft : AppColors.surfaceSubtle,
-      borderRadius: BorderRadius.circular(AppRadius.pill),
+      borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
+        borderRadius: BorderRadius.circular(999),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           child: Row(
@@ -506,8 +524,8 @@ class _PromptChip extends StatelessWidget {
   }
 }
 
-class _UnderlineTab extends StatelessWidget {
-  const _UnderlineTab({
+class _CategoryPill extends StatelessWidget {
+  const _CategoryPill({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -519,26 +537,27 @@ class _UnderlineTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.only(bottom: 12, top: 4),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: selected ? AppColors.primary : Colors.transparent,
-              width: 2.5,
+    return Material(
+      color: selected ? AppColors.textPrimary : AppColors.surface,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected ? AppColors.textPrimary : AppColors.border,
             ),
           ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 14.5,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? AppColors.textPrimary : AppColors.textSecondary,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? Colors.white : AppColors.textPrimary,
+            ),
           ),
         ),
       ),

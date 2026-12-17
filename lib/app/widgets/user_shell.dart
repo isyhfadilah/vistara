@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import '../theme/app_theme.dart';
 
-/// Navigasi adaptif Vistara (Warm Paper + Terracotta Coral underline):
-/// - Layar lebar (>= 820px): Sticky Top Navbar dengan logo, tab bergaris bawah Terracotta, & CTA.
-/// - Layar mobile (< 820px): Clean bottom navigation bar beraksen Terracotta Coral.
+/// Navigasi adaptif bergaya Mindtrip.ai:
+/// - Layar lebar (>= 720px): Sticky Top Navbar minimalis dengan logo + menu bersih.
+/// - Layar mobile (< 720px): Clean minimal bottom navigation bar yang thumb-friendly.
 class UserShell extends StatelessWidget {
   const UserShell({
     required this.navigationShell,
@@ -24,7 +24,7 @@ class UserShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final isDesktop = width >= 820;
+    final isDesktop = width >= 720;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -33,23 +33,19 @@ class UserShell extends StatelessWidget {
               preferredSize: const Size.fromHeight(68),
               child: Container(
                 decoration: const BoxDecoration(
-                  color: AppColors.background,
+                  color: AppColors.surface,
                   border: Border(bottom: BorderSide(color: AppColors.border)),
                 ),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppSpacing.maxContentWidth,
-                    ),
+                    constraints: const BoxConstraints(maxWidth: 1160),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: AppSpacing.pageX(true),
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
                       child: Row(
                         children: [
                           InkWell(
-                            onTap: () => context.goNamed('landing'),
-                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                            onTap: () => _goBranch(0),
+                            borderRadius: BorderRadius.circular(8),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(vertical: 6),
                               child: Image.asset(
@@ -61,35 +57,38 @@ class UserShell extends StatelessWidget {
                           ),
                           const Spacer(),
                           _TopNavLink(
-                            label: 'Beranda',
-                            selected: false,
-                            onTap: () => context.goNamed('landing'),
-                          ),
-                          const SizedBox(width: AppSpacing.xl),
-                          _TopNavLink(
                             label: 'Jelajah',
                             selected: navigationShell.currentIndex == 0,
                             onTap: () => _goBranch(0),
                           ),
-                          const SizedBox(width: AppSpacing.xl),
+                          const SizedBox(width: 8),
                           _TopNavLink(
-                            label: 'Reservasi',
+                            label: 'Reservasi Saya',
                             selected: navigationShell.currentIndex == 1,
                             onTap: () => _goBranch(1),
                           ),
-                          const SizedBox(width: AppSpacing.xl),
+                          const SizedBox(width: 16),
                           FilledButton(
-                            onPressed: () => context.goNamed('login'),
+                            onPressed: () => _goBranch(1),
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.primary,
+                              backgroundColor: AppColors.textPrimary,
                               foregroundColor: Colors.white,
                               minimumSize: const Size(0, 40),
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 20,
+                                horizontal: 18,
                                 vertical: 10,
                               ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(999),
+                              ),
                             ),
-                            child: const Text('Masuk'),
+                            child: const Text(
+                              'Perjalananku',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -104,7 +103,7 @@ class UserShell extends StatelessWidget {
           ? null
           : Container(
               decoration: const BoxDecoration(
-                color: AppColors.background,
+                color: AppColors.surface,
                 border: Border(top: BorderSide(color: AppColors.border)),
               ),
               child: SafeArea(
@@ -114,13 +113,6 @@ class UserShell extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _MobileNavItem(
-                        icon: Icons.home_outlined,
-                        activeIcon: Icons.home_rounded,
-                        label: 'Beranda',
-                        selected: false,
-                        onTap: () => context.goNamed('landing'),
-                      ),
                       _MobileNavItem(
                         icon: Icons.explore_outlined,
                         activeIcon: Icons.explore_rounded,
@@ -157,28 +149,19 @@ class _TopNavLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: selected ? AppColors.primary : Colors.transparent,
-              width: 2.5,
-            ),
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? AppColors.textPrimary : AppColors.textSecondary,
-          ),
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor:
+            selected ? AppColors.textPrimary : AppColors.textSecondary,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
         ),
       ),
     );
@@ -202,13 +185,13 @@ class _MobileNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.primary : AppColors.textSecondary;
+    final color = selected ? AppColors.textPrimary : AppColors.textSecondary;
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.sm),
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -218,7 +201,7 @@ class _MobileNavItem extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                 color: color,
               ),
             ),
