@@ -201,11 +201,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                             child: const Text('Kembali ke Beranda'),
                           ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
