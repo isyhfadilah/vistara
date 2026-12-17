@@ -68,9 +68,11 @@ Dipilih agar langsung terasa familier, segar, dan *trustworthy* layaknya aplikas
 |---|---|---|---|
 | **Primary** | Travel Sky Blue | `#0284C7` | Tombol utama (*Mulai Jelajah*, *Buat Reservasi*, *Masuk*), navigasi aktif, harga utama |
 | **Primary Dark** | Deep Ocean Blue | `#0369A1` | State hover/pressed, teks di atas container biru muda |
+| **Primary Gradient** | Royal Travel Blue | `#1D63ED` | Pasangan gradien logo & header Jelajah |
 | **Primary Soft** | Soft Sky Tint | `#E0F2FE` | Container/badge aktif, highlight ringan |
-| **Secondary** | Royal Travel Blue | `#1D63ED` | Pasangan gradien header Jelajah & aksen sekunder |
-| **Secondary Soft** | Ice Blue | `#DBEAFE` | Container badge aksen |
+| **Secondary / Accent** | Sunlit Amber | `#F59E0B` | Pin lokasi & rute pada logo, bookmark aktif, ikon populer, garis aksen |
+| **Secondary Light** | Bright Sun Gold | `#FCD34D` | Highlight *italic* & label lokasi di atas permukaan gelap/biru |
+| **Secondary Soft** | Warm Sun Tint | `#FEF3C7` | Container badge aksen hangat |
 
 ### Warna Netral (Crisp Cloud & Slate)
 
