@@ -51,7 +51,7 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
 
   @override
   Widget build(BuildContext context) {
-    final items = widget.featuredDestinations.take(4).toList();
+    final items = widget.featuredDestinations;
     final isDesktop = widget.isDesktop;
 
     final heroHeaderContent = Column(
@@ -314,7 +314,7 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                         SizedBox(height: isDesktop ? 32 : 26),
                         ConstrainedBox(
                           constraints: BoxConstraints(
-                            maxWidth: isDesktop ? 1080 : double.infinity,
+                            maxWidth: isDesktop ? 1160 : double.infinity,
                           ),
                           child: fannedCardDeck,
                         ),
@@ -356,6 +356,8 @@ class _FannedDestinationDeck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = items.length;
+    final prev2Index = (activeIndex - 2 + count) % count;
+    final next2Index = (activeIndex + 2) % count;
     final prevIndex = (activeIndex - 1 + count) % count;
     final nextIndex = (activeIndex + 1) % count;
     final deckHeight = isDesktop ? 340.0 : 280.0;
@@ -370,18 +372,68 @@ class _FannedDestinationDeck extends StatelessWidget {
             alignment: Alignment.center,
             clipBehavior: Clip.none,
             children: [
-              // Back-Left Peeking Card (wide panoramic spread on desktop)
+              // Far-Left Peeking Card (desktop 5-card panoramic fan)
+              if (isDesktop && count >= 5)
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 350,
+                      vertical: 18,
+                    ),
+                    child: Transform.translate(
+                      offset: const Offset(-345, 22),
+                      child: Transform.rotate(
+                        angle: -0.095,
+                        child: Transform.scale(
+                          scale: 0.80,
+                          child: _DeckCardItem(
+                            destination: items[prev2Index],
+                            isFront: false,
+                            onTap: () => onSelect(prev2Index),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              // Far-Right Peeking Card (desktop 5-card panoramic fan)
+              if (isDesktop && count >= 5)
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 350,
+                      vertical: 18,
+                    ),
+                    child: Transform.translate(
+                      offset: const Offset(345, 22),
+                      child: Transform.rotate(
+                        angle: 0.095,
+                        child: Transform.scale(
+                          scale: 0.80,
+                          child: _DeckCardItem(
+                            destination: items[next2Index],
+                            isFront: false,
+                            onTap: () => onSelect(next2Index),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              // Near-Left Peeking Card
               if (count >= 3)
                 Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 250 : 22,
+                      horizontal: isDesktop ? 330 : 22,
                       vertical: 14,
                     ),
                     child: Transform.translate(
-                      offset: Offset(isDesktop ? -235 : -22, 12),
+                      offset: Offset(isDesktop ? -195 : -22, 10),
                       child: Transform.rotate(
-                        angle: isDesktop ? -0.055 : -0.075,
+                        angle: isDesktop ? -0.05 : -0.075,
                         child: Transform.scale(
                           scale: 0.90,
                           child: _DeckCardItem(
@@ -395,18 +447,18 @@ class _FannedDestinationDeck extends StatelessWidget {
                   ),
                 ),
 
-              // Back-Right Peeking Card (wide panoramic spread on desktop)
+              // Near-Right Peeking Card
               if (count >= 2)
                 Positioned.fill(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 250 : 22,
+                      horizontal: isDesktop ? 330 : 22,
                       vertical: 14,
                     ),
                     child: Transform.translate(
-                      offset: Offset(isDesktop ? 235 : 24, 12),
+                      offset: Offset(isDesktop ? 195 : 24, 10),
                       child: Transform.rotate(
-                        angle: isDesktop ? 0.055 : 0.08,
+                        angle: isDesktop ? 0.05 : 0.08,
                         child: Transform.scale(
                           scale: 0.90,
                           child: _DeckCardItem(
@@ -424,7 +476,7 @@ class _FannedDestinationDeck extends StatelessWidget {
               Positioned.fill(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: isDesktop ? 230 : 18,
+                    horizontal: isDesktop ? 310 : 18,
                     vertical: 4,
                   ),
                   child: AnimatedSwitcher(
