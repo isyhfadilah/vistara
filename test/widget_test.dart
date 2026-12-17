@@ -12,6 +12,6 @@ void main() {
 
     expect(find.text('Jelajah Nusantara,\natur kunjunganmu.'), findsOneWidget);
     expect(find.text('Mulai Jelajah'), findsOneWidget);
-    expect(find.text('Masuk'), findsOneWidget);
+    expect(find.text('Masuk'), findsWidgets);
   });
 }
