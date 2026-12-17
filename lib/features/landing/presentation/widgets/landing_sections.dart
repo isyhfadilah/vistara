@@ -63,10 +63,10 @@ class EditorialStorySpread extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           destination.location,
-          style: AppTypography.editorialSerif(
-            size: isDesktop ? 22 : 18,
+          style: TextStyle(
+            fontSize: isDesktop ? 16 : 14.5,
+            fontWeight: FontWeight.w600,
             color: AppColors.primary,
-            italic: true,
           ),
         ),
         const SizedBox(height: 20),

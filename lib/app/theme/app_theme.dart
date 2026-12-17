@@ -71,78 +71,52 @@ abstract final class AppRadius {
   static const double container = lg;
 }
 
-/// Token tipografi editorial Vistara (Instrument Serif display + Plus Jakarta Sans UI).
+/// Token tipografi modern Vistara — 100% konsisten dengan Plus Jakarta Sans (tegak, non-italic).
 abstract final class AppTypography {
   static const String fontFamily = 'Plus Jakarta Sans';
-  static const String serifFamily = 'Instrument Serif';
   static const List<String> fontFallback = ['Inter', 'Roboto', 'sans-serif'];
-  static const List<String> serifFallback = [
-    'Georgia',
-    'Times New Roman',
-    'serif',
-  ];
 
-  static TextStyle editorialSerif({
-    required double size,
-    Color color = AppColors.textPrimary,
-    bool italic = false,
-    FontWeight weight = FontWeight.w400,
-    double height = 1.08,
-    double letterSpacing = -0.5,
-  }) => TextStyle(
-    fontFamily: serifFamily,
-    fontFamilyFallback: serifFallback,
-    fontSize: size,
-    fontWeight: weight,
-    fontStyle: italic ? FontStyle.italic : FontStyle.normal,
-    letterSpacing: letterSpacing,
-    height: height,
-    color: color,
-  );
-
-  static TextStyle displayHero({required bool isDesktop}) => editorialSerif(
-    size: isDesktop ? 72 : 44,
+  static TextStyle displayHero({required bool isDesktop}) => TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFallback,
+    fontSize: isDesktop ? 56 : 34,
+    fontWeight: FontWeight.w800,
+    letterSpacing: isDesktop ? -1.8 : -1.0,
+    height: 1.07,
     color: Colors.white,
-    weight: FontWeight.w700,
-    height: 1.04,
-    letterSpacing: isDesktop ? -1.4 : -0.8,
   );
 
-  static TextStyle heroAccent({required bool isDesktop}) => editorialSerif(
-    size: isDesktop ? 72 : 44,
-    color: AppColors.secondaryLight,
-    italic: true,
-    weight: FontWeight.w700,
-    height: 1.04,
-    letterSpacing: isDesktop ? -1.4 : -0.8,
-  );
+  static TextStyle heroAccent({required bool isDesktop}) =>
+      displayHero(isDesktop: isDesktop).copyWith(
+        color: AppColors.secondaryLight,
+      );
 
   static TextStyle displaySection({
     required bool isDesktop,
     Color color = AppColors.textPrimary,
-  }) => editorialSerif(
-    size: isDesktop ? 44 : 30,
+  }) => TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFallback,
+    fontSize: isDesktop ? 36 : 26,
+    fontWeight: FontWeight.w800,
+    letterSpacing: isDesktop ? -1.0 : -0.6,
+    height: 1.14,
     color: color,
-    height: 1.08,
-    letterSpacing: isDesktop ? -0.8 : -0.5,
   );
 
   static TextStyle sectionAccent({
     required bool isDesktop,
     Color color = AppColors.primary,
-  }) => editorialSerif(
-    size: isDesktop ? 44 : 30,
-    color: color,
-    italic: true,
-    height: 1.08,
-    letterSpacing: isDesktop ? -0.8 : -0.5,
-  );
+  }) => displaySection(isDesktop: isDesktop, color: color);
 
-  static TextStyle cardTitle({Color color = Colors.white}) => editorialSerif(
-    size: 24,
-    color: color,
-    height: 1.12,
+  static TextStyle cardTitle({Color color = Colors.white}) => TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFallback,
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
     letterSpacing: -0.4,
+    height: 1.18,
+    color: color,
   );
 
   static const TextStyle eyebrow = TextStyle(

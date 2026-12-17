@@ -99,22 +99,23 @@ Dipilih agar langsung terasa familier, segar, dan *trustworthy* layaknya aplikas
 
 ---
 
-## 4. Tipografi Editorial
+## 4. Tipografi Modern (100% Plus Jakarta Sans)
 
-Gunakan pairing editorial majalah perjalanan: **Instrument Serif** (*display & italic headline* yang berkarakter hangat) dipadukan dengan **Plus Jakarta Sans** (*UI, navigasi, harga, & deskripsi*).
+Gunakan satu keluarga font geometris modern **Plus Jakarta Sans** secara konsisten di seluruh aplikasi (tegak / *non-italic*, *tight tracking* untuk headline besar) agar selaras dengan wordmark `vistara`.
 
-| Level | Font & Ukuran | Weight | Penggunaan |
+| Level | Ukuran | Weight | Penggunaan |
 |---|---|---|---|
-| **Display Hero** | Instrument Serif `74 sp` (Desktop) / `44 sp` (Mobile) | Regular (`400`) + *Italic* | Headline sinematik *full-bleed* Landing Page |
-| **Display Section** | Instrument Serif `44 sp` (Desktop) / `30 sp` (Mobile) | Regular (`400`) + *Italic* | Judul bab editorial & blok *signature* Terracotta |
-| **Headline Large** | Plus Jakarta Sans `28 sp` | Bold (`700`) | Judul utama halaman login / katalog |
-| **Headline Medium** | Plus Jakarta Sans `22 sp` | Bold (`700`) | Judul halaman & nama destinasi di detail |
-| **Title Large** | Plus Jakarta Sans `18 sp` | SemiBold (`600`) | Judul AppBar, judul sub-section |
-| **Title Medium** | Plus Jakarta Sans `15–16 sp` | SemiBold (`600`) | Nama destinasi pada kartu |
-| **Body Large** | Plus Jakarta Sans `15–16 sp` | Regular (`400`) | Deskripsi utama, narasi editorial |
-| **Body Medium** | Plus Jakarta Sans `14 sp` | Regular (`400`) | Lokasi, metadata, detail reservasi |
-| **Label Large** | Plus Jakarta Sans `14 sp` | SemiBold (`600`) | Teks tombol aksi |
-| **Label Small** | Plus Jakarta Sans `12 sp` | Medium (`500`) | Label bab, status, caption |
+| **Display Hero** | `56 sp` (Desktop) / `34 sp` (Mobile) | ExtraBold (`800`) | Headline utama Landing Page |
+| **Display Section** | `36 sp` (Desktop) / `26 sp` (Mobile) | ExtraBold (`800`) | Judul section & blok *signature* |
+| **Card Title** | `20 sp` | Bold (`700`) | Nama destinasi pada kartu poster & *Vistara Pass* |
+| **Headline Large** | `28 sp` | Bold (`700`) | Judul utama halaman login / katalog |
+| **Headline Medium** | `22 sp` | Bold (`700`) | Judul halaman & nama destinasi di detail |
+| **Title Large** | `18 sp` | SemiBold (`600`) | Judul AppBar, judul sub-section |
+| **Title Medium** | `15–16 sp` | SemiBold (`600`) | Nama destinasi pada daftar |
+| **Body Large** | `15–16 sp` | Regular (`400`) | Deskripsi utama, narasi |
+| **Body Medium** | `14 sp` | Regular (`400`) | Lokasi, metadata, detail reservasi |
+| **Label Large** | `14 sp` | SemiBold (`600`) | Teks tombol aksi |
+| **Label Small** | `12 sp` | Medium (`500`) | Label bab, status, caption |
 
 ---
 
