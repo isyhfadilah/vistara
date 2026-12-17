@@ -56,12 +56,21 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
 
     return Stack(
       children: [
-        // 1. Edge-to-Edge Full-Bleed Nusantara Photography
+        // 1. Edge-to-Edge Full-Bleed Nusantara Photography (cinematic fade + subtle zoom-settle)
         Positioned.fill(
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 650),
+            duration: const Duration(milliseconds: 700),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, animation) {
+              final scaleAnim = Tween<double>(begin: 1.05, end: 1.0).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutQuart),
+              );
+              return FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(scale: scaleAnim, child: child),
+              );
+            },
             child: active?.imageUrl != null
                 ? CachedNetworkImage(
                     key: ValueKey(active!.id),
@@ -168,33 +177,49 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Active Location Coordinate Line with Terracotta Accent Bar
+                          // Active Location Coordinate Line with Smooth Switcher + Terracotta Accent Bar
                           if (active != null)
                             InkWell(
                               onTap: () => widget.onOpenDestination(active),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    width: 28,
-                                    height: 2,
-                                    color: AppColors.primary,
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Flexible(
-                                    child: Text(
-                                      '${active.location.toUpperCase()}  ·  ${formatRupiah(active.price)}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 1.8,
-                                        color: Colors.white,
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
+                                switchInCurve: Curves.easeOutCubic,
+                                transitionBuilder: (child, animation) =>
+                                    FadeTransition(
+                                      opacity: animation,
+                                      child: SlideTransition(
+                                        position: Tween<Offset>(
+                                          begin: const Offset(0, 0.2),
+                                          end: Offset.zero,
+                                        ).animate(animation),
+                                        child: child,
                                       ),
                                     ),
-                                  ),
-                                ],
+                                child: Row(
+                                  key: ValueKey(active.id),
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 28,
+                                      height: 2,
+                                      color: AppColors.primary,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Flexible(
+                                      child: Text(
+                                        '${active.location.toUpperCase()}  ·  ${formatRupiah(active.price)}',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 1.8,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           const SizedBox(height: 18),
@@ -420,7 +445,7 @@ class _HeroNavLink extends StatelessWidget {
   }
 }
 
-class _EditorialChapterTab extends StatelessWidget {
+class _EditorialChapterTab extends StatefulWidget {
   const _EditorialChapterTab({
     required this.indexLabel,
     required this.title,
@@ -436,63 +461,88 @@ class _EditorialChapterTab extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_EditorialChapterTab> createState() => _EditorialChapterTabState();
+}
+
+class _EditorialChapterTabState extends State<_EditorialChapterTab> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 280),
-            height: selected ? 2.5 : 1,
-            width: double.infinity,
-            color: selected
-                ? AppColors.primary
-                : Colors.white.withValues(alpha: 0.28),
-          ),
-          const SizedBox(height: 10),
-          Row(
+    final active = widget.selected || _hovered;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        behavior: HitTestBehavior.opaque,
+        child: AnimatedSlide(
+          offset: _hovered && !widget.selected
+              ? const Offset(0, -0.05)
+              : Offset.zero,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                indexLabel,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                  color: selected
-                      ? const Color(0xFFFFB499)
-                      : Colors.white.withValues(alpha: 0.55),
-                ),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 280),
+                curve: Curves.easeOutCubic,
+                height: widget.selected ? 2.5 : (_hovered ? 1.8 : 1),
+                width: double.infinity,
+                color: widget.selected
+                    ? AppColors.primary
+                    : Colors.white.withValues(alpha: _hovered ? 0.65 : 0.28),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    color: selected
-                        ? Colors.white
-                        : Colors.white.withValues(alpha: 0.72),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Text(
+                    widget.indexLabel,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.0,
+                      color: active
+                          ? const Color(0xFFFFB499)
+                          : Colors.white.withValues(alpha: 0.55),
+                    ),
                   ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: widget.selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: active
+                            ? Colors.white
+                            : Colors.white.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text(
+                widget.subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: Colors.white.withValues(alpha: active ? 0.80 : 0.45),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 11.5,
-              color: Colors.white.withValues(alpha: selected ? 0.78 : 0.45),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
