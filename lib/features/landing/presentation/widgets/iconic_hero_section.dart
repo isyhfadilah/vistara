@@ -520,10 +520,6 @@ class _DeckCardItem extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: isFront ? 0.55 : 0.28),
-            width: isFront ? 2 : 1.2,
-          ),
           boxShadow: [
             BoxShadow(
               color: AppColors.darkCanvas.withValues(
@@ -534,10 +530,18 @@ class _DeckCardItem extends StatelessWidget {
             ),
           ],
         ),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
+        foregroundDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: isFront ? 0.55 : 0.28),
+            width: isFront ? 1.5 : 1,
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
             if (destination.imageUrl != null)
               CachedNetworkImage(
                 imageUrl: destination.imageUrl!,
@@ -679,6 +683,7 @@ class _DeckCardItem extends StatelessWidget {
               ),
             ],
           ],
+          ),
         ),
       ),
     );
