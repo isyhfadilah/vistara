@@ -151,8 +151,8 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                 FilledButton(
                   onPressed: () => widget.onSubmitSearch(null),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.secondary,
-                    foregroundColor: AppColors.darkCanvas,
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
                     minimumSize: const Size(0, 44),
                     padding: EdgeInsets.symmetric(
                       horizontal: widget.isCompactMobile ? 14 : 20,
@@ -645,10 +645,10 @@ class _DeckCardItem extends StatelessWidget {
                                 const SizedBox(height: 2),
                                 Text(
                                   '${formatRupiah(destination.price)} / orang',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.secondaryLight,
+                                    color: Colors.white.withValues(alpha: 0.88),
                                   ),
                                 ),
                               ],
@@ -658,14 +658,17 @@ class _DeckCardItem extends StatelessWidget {
                           Container(
                             width: 36,
                             height: 36,
-                            decoration: const BoxDecoration(
-                              color: AppColors.secondary,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
                               shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.25),
+                              ),
                             ),
                             child: const Icon(
                               Icons.arrow_forward_rounded,
                               size: 18,
-                              color: AppColors.darkCanvas,
+                              color: Colors.white,
                             ),
                           ),
                         ],
