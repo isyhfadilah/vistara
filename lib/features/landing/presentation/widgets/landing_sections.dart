@@ -294,63 +294,70 @@ class _EditorialGallerySectionState extends State<EditorialGallerySection> {
         ),
         const SizedBox(height: 30),
 
-        // Borderless Magazine Grid
-        if (filtered.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: Column(
-                children: [
-                  Text(
-                    'Belum ada destinasi di kategori ini.',
-                    style: Theme.of(context).textTheme.titleMedium,
+        // Borderless Magazine Grid with Smooth Category Cross-Fade
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: filtered.isEmpty
+              ? Padding(
+                  key: ValueKey('empty-$_selectedCategory'),
+                  padding: const EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: Column(
+                      children: [
+                        Text(
+                          'Belum ada destinasi di kategori ini.',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          onPressed: () =>
+                              setState(() => _selectedCategory = 'Semua'),
+                          child: const Text('Tampilkan Semua'),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  OutlinedButton(
-                    onPressed: () =>
-                        setState(() => _selectedCategory = 'Semua'),
-                    child: const Text('Tampilkan Semua'),
-                  ),
-                ],
-              ),
-            ),
-          )
-        else
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final maxW = constraints.maxWidth;
-              final crossAxisCount = maxW >= 900
-                  ? 3
-                  : maxW >= 580
-                  ? 2
-                  : 1;
-              final spacing = isDesktop ? 24.0 : 18.0;
-              final itemWidth =
-                  (maxW - (crossAxisCount - 1) * spacing) / crossAxisCount;
-              final cardHeight = (itemWidth * 1.22).clamp(340.0, 440.0);
+                )
+              : LayoutBuilder(
+                  key: ValueKey('grid-$_selectedCategory'),
+                  builder: (context, constraints) {
+                    final maxW = constraints.maxWidth;
+                    final crossAxisCount = maxW >= 900
+                        ? 3
+                        : maxW >= 580
+                        ? 2
+                        : 1;
+                    final spacing = isDesktop ? 24.0 : 18.0;
+                    final itemWidth =
+                        (maxW - (crossAxisCount - 1) * spacing) /
+                        crossAxisCount;
+                    final cardHeight = (itemWidth * 1.22).clamp(340.0, 440.0);
 
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: filtered.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: spacing,
-                  mainAxisSpacing: 26,
-                  mainAxisExtent: cardHeight,
+                    return GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: filtered.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: crossAxisCount,
+                        crossAxisSpacing: spacing,
+                        mainAxisSpacing: 26,
+                        mainAxisExtent: cardHeight,
+                      ),
+                      itemBuilder: (context, index) {
+                        final dest = filtered[index];
+                        return PosterDestinationCard(
+                          destination: dest,
+                          isSaved: widget.savedIds.contains(dest.id),
+                          onTap: () => widget.onOpenDestination(dest),
+                          onToggleSave: () => widget.onToggleSave(dest.id),
+                        );
+                      },
+                    );
+                  },
                 ),
-                itemBuilder: (context, index) {
-                  final dest = filtered[index];
-                  return PosterDestinationCard(
-                    destination: dest,
-                    isSaved: widget.savedIds.contains(dest.id),
-                    onTap: () => widget.onOpenDestination(dest),
-                    onToggleSave: () => widget.onToggleSave(dest.id),
-                  );
-                },
-              );
-            },
-          ),
+        ),
       ],
     );
   }
@@ -371,7 +378,9 @@ class _UnderlineCategoryTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
         padding: const EdgeInsets.only(bottom: 12, top: 4),
         decoration: BoxDecoration(
           border: Border(
@@ -381,13 +390,16 @@ class _UnderlineCategoryTab extends StatelessWidget {
             ),
           ),
         ),
-        child: Text(
-          label,
+        child: AnimatedDefaultTextStyle(
+          duration: const Duration(milliseconds: 220),
           style: TextStyle(
+            fontFamily: AppTypography.fontFamily,
+            fontFamilyFallback: AppTypography.fontFallback,
             fontSize: 14.5,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? AppColors.textPrimary : AppColors.textSecondary,
           ),
+          child: Text(label),
         ),
       ),
     );
@@ -625,16 +637,31 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
               ),
               const SizedBox(width: 12),
               Flexible(
-                child: Text(
-                  formatRupiah(total),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.5,
-                    color: AppColors.primary,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  switchInCurve: Curves.easeOutCubic,
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.25),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  ),
+                  child: Text(
+                    formatRupiah(total),
+                    key: ValueKey(total),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
               ),
