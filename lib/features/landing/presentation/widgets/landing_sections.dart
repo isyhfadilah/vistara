@@ -878,6 +878,174 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
   }
 }
 
+class _TicketMetaCell extends StatelessWidget {
+  const _TicketMetaCell({
+    required this.label,
+    required this.value,
+    this.alignEnd = false,
+  });
+
+  final String label;
+  final String value;
+  final bool alignEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: alignEnd
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.3,
+            color: AppColors.textMuted,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: 14.5,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StepperCircleButton extends StatelessWidget {
+  const _StepperCircleButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+    this.primary = false,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: !enabled
+            ? AppColors.border
+            : primary
+            ? AppColors.primary
+            : Colors.white,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox(
+            width: 34,
+            height: 34,
+            child: Icon(
+              icon,
+              size: 18,
+              color: !enabled
+                  ? AppColors.textMuted
+                  : primary
+                  ? Colors.white
+                  : AppColors.textPrimary,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TicketPerforationRow extends StatelessWidget {
+  const _TicketPerforationRow({required this.notchColor});
+
+  final Color notchColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 24,
+      child: Row(
+        children: [
+          Container(
+            width: 12,
+            height: 24,
+            decoration: BoxDecoration(
+              color: notchColor,
+              borderRadius: const BorderRadius.horizontal(
+                right: Radius.circular(12),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: CustomPaint(
+                painter: _DashedLinePainter(color: AppColors.border),
+                size: const Size(double.infinity, 1.5),
+              ),
+            ),
+          ),
+          Container(
+            width: 12,
+            height: 24,
+            decoration: BoxDecoration(
+              color: notchColor,
+              borderRadius: const BorderRadius.horizontal(
+                left: Radius.circular(12),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DashedLinePainter extends CustomPainter {
+  const _DashedLinePainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+
+    const dashWidth = 6.0;
+    const dashSpace = 5.0;
+    var startX = 0.0;
+    final y = size.height / 2;
+
+    while (startX < size.width) {
+      canvas.drawLine(
+        Offset(startX, y),
+        Offset((startX + dashWidth).clamp(0, size.width), y),
+        paint,
+      );
+      startX += dashWidth + dashSpace;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
+}
+
 /// 4. Full-Bleed Warm Espresso Editorial Footer (#161311).
 class EditorialDarkFooter extends StatelessWidget {
   const EditorialDarkFooter({
