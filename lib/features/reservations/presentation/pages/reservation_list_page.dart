@@ -205,8 +205,13 @@ class _FilterChip extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onSelected(),
       showCheckmark: false,
+      selectedColor: AppColors.primary,
+      backgroundColor: AppColors.surface,
+      side: BorderSide(
+        color: selected ? AppColors.primary : AppColors.border,
+      ),
       labelStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: selected ? AppColors.primaryDark : AppColors.textSecondary,
+            color: selected ? Colors.white : AppColors.textPrimary,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
           ),
     );

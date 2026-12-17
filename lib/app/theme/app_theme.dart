@@ -334,15 +334,20 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceSubtle,
-        selectedColor: AppColors.textPrimary,
+        selectedColor: AppColors.primary,
         side: BorderSide.none,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
         ),
         labelStyle: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: AppColors.textPrimary,
+        ),
+        secondaryLabelStyle: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
         ),
       ),
       dividerTheme: const DividerThemeData(
