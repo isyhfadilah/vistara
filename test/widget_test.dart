@@ -4,14 +4,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vistara/app/app.dart';
 
 void main() {
-  testWidgets('Menampilkan halaman utama Vistara bergaya Mindtrip', (
+  testWidgets('Menampilkan Landing Page Vistara bergaya Mindtrip', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const ProviderScope(child: VistaraApp()));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Jelajah Nusantara,\ndengan caramu.'), findsOneWidget);
-    expect(find.text('Inspirasi Perjalanan'), findsOneWidget);
-    expect(find.text('Pulau Padar'), findsWidgets);
+    expect(find.text('Jelajah Nusantara,\natur kunjunganmu.'), findsOneWidget);
+    expect(find.text('Mulai Jelajah'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
   });
 }

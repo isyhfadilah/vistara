@@ -3,14 +3,20 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/destinations/presentation/pages/destination_detail_page.dart';
 import '../../features/destinations/presentation/pages/destination_list_page.dart';
+import '../../features/landing/presentation/pages/landing_page.dart';
 import '../../features/reservations/presentation/pages/reservation_form_page.dart';
 import '../../features/reservations/presentation/pages/reservation_list_page.dart';
 import '../widgets/user_shell.dart';
 
 final appRouter = GoRouter(
-  // Sementara langsung masuk ke tampilan User untuk telaah UI/UX tanpa login.
-  initialLocation: '/destinations',
+  // Mulai dari Landing Page bergaya Mindtrip.ai sebelum masuk ke katalog/login.
+  initialLocation: '/',
   routes: [
+    GoRoute(
+      path: '/',
+      name: 'landing',
+      builder: (context, state) => const LandingPage(),
+    ),
     GoRoute(
       path: '/login',
       name: 'login',
