@@ -43,7 +43,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final requiresLoginForReservation = widget.redirectTo != null;
-    final isDesktop = MediaQuery.sizeOf(context).width >= 680;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -51,29 +50,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.pageX(false),
-              vertical: AppSpacing.xl,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.xl,
+              vertical: AppSpacing.xxl,
             ),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Container(
-                padding: EdgeInsets.all(
-                  isDesktop ? AppSpacing.xxl : AppSpacing.xl,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
-                  border: Border.all(color: AppColors.border),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.darkCanvas.withValues(alpha: 0.05),
-                      blurRadius: 24,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: Column(
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -218,13 +201,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                             child: const Text('Kembali ke Beranda'),
                           ),
-                      ],
-                    ),
-                  ),
-                ),
               ),
             ),
           ),
+        ),
+      ),
     );
   }
 }
