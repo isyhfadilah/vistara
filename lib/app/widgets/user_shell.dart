@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/vistara_button.dart';
 import '../theme/app_theme.dart';
 
 /// Navigasi adaptif bergaya Mindtrip.ai:
@@ -68,27 +69,10 @@ class UserShell extends StatelessWidget {
                             onTap: () => _goBranch(1),
                           ),
                           const SizedBox(width: 16),
-                          FilledButton(
+                          VistaraButton(
+                            label: 'Perjalananku',
+                            size: VistaraButtonSize.sm,
                             onPressed: () => _goBranch(1),
-                            style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.textPrimary,
-                              foregroundColor: Colors.white,
-                              minimumSize: const Size(0, 40),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 10,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                            ),
-                            child: const Text(
-                              'Perjalananku',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
                           ),
                         ],
                       ),

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../../../core/widgets/vistara_button.dart';
 import '../../../destinations/domain/destination.dart';
 import '../../../destinations/presentation/widgets/poster_destination_card.dart';
 
@@ -136,29 +137,19 @@ class EditorialStorySpread extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         Wrap(
-          spacing: 14,
+          spacing: 12,
           runSpacing: 10,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            FilledButton.icon(
+            VistaraButton(
+              label: 'Pesan Kunjungan',
+              icon: Icons.arrow_forward_rounded,
               onPressed: onReserve,
-              icon: const Icon(Icons.arrow_forward_rounded, size: 17),
-              iconAlignment: IconAlignment.end,
-              label: const Text('Pesan Kunjungan'),
             ),
-            TextButton(
+            VistaraButton(
+              label: 'Baca Detail Lengkap',
+              variant: VistaraButtonVariant.secondary,
               onPressed: onOpenDestination,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.textPrimary,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-              ),
-              child: const Text(
-                'Baca Detail Lengkap →',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
             ),
           ],
         ),
@@ -827,25 +818,20 @@ class _SignatureTerracottaBandState extends State<SignatureTerracottaBand> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () => widget.onReserve(selected),
-                    icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                    iconAlignment: IconAlignment.end,
-                    label: const Text('Buat Reservasi Sekarang'),
-                  ),
+                VistaraButton(
+                  label: 'Buat Reservasi Sekarang',
+                  icon: Icons.arrow_forward_rounded,
+                  size: VistaraButtonSize.lg,
+                  expanded: true,
+                  onPressed: () => widget.onReserve(selected),
                 ),
-                const SizedBox(height: 6),
-                SizedBox(
-                  width: double.infinity,
-                  child: TextButton(
-                    onPressed: () => widget.onOpenDetail(selected),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.textSecondary,
-                    ),
-                    child: const Text('Lihat Detail Destinasi'),
-                  ),
+                const SizedBox(height: 8),
+                VistaraButton(
+                  label: 'Lihat Detail Destinasi',
+                  variant: VistaraButtonVariant.ghost,
+                  size: VistaraButtonSize.md,
+                  expanded: true,
+                  onPressed: () => widget.onOpenDetail(selected),
                 ),
               ],
             ),

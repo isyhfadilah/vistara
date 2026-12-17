@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../../../core/widgets/vistara_button.dart';
 import '../../../destinations/domain/destination.dart';
 
 /// Travel Sky Blue Primary Hero (#0284C7 -> #1D63ED) + Interactive Fanned Card Deck.
@@ -153,21 +154,12 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(
+                VistaraButton(
+                  label: 'Mulai Jelajah',
+                  size: widget.isCompactMobile
+                      ? VistaraButtonSize.sm
+                      : VistaraButtonSize.md,
                   onPressed: () => widget.onSubmitSearch(null),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(0, 44),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: widget.isCompactMobile ? 14 : 20,
-                      vertical: 10,
-                    ),
-                  ),
-                  child: const Text(
-                    'Mulai Jelajah',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
                 ),
               ],
             ),
@@ -288,21 +280,11 @@ class _IconicHeroSectionState extends State<IconicHeroSection> {
                               ),
                               const SizedBox(width: 4),
                             ],
-                            FilledButton(
+                            VistaraButton(
+                              label: 'Masuk',
+                              variant: VistaraButtonVariant.onBrand,
+                              size: VistaraButtonSize.sm,
                               onPressed: widget.onLogin,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: AppColors.primaryDark,
-                                minimumSize: const Size(0, 40),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20,
-                                  vertical: 10,
-                                ),
-                              ),
-                              child: const Text(
-                                'Masuk',
-                                style: TextStyle(fontWeight: FontWeight.w700),
-                              ),
                             ),
                           ],
                         ),
