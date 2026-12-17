@@ -356,7 +356,7 @@ class _LandingPageState extends ConsumerState<LandingPage> {
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: destinations.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 16),
+                        separatorBuilder: (_, _) => const SizedBox(width: 16),
                         itemBuilder: (context, index) {
                           final item = destinations[index];
                           return MindtripInspirationCard(
@@ -609,9 +609,9 @@ class _ShowcasePhotoCard extends StatelessWidget {
                 CachedNetworkImage(
                   imageUrl: destination.imageUrl!,
                   fit: BoxFit.cover,
-                  placeholder: (_, __) =>
+                  placeholder: (_, _) =>
                       Container(color: AppColors.surfaceSubtle),
-                  errorWidget: (_, __, ___) =>
+                  errorWidget: (_, _, _) =>
                       Container(color: AppColors.surfaceSubtle),
                 ),
               const DecoratedBox(

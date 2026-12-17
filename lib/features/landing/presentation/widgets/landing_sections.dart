@@ -241,9 +241,9 @@ class _ShowcasePreviewPanel extends StatelessWidget {
                     ? CachedNetworkImage(
                         imageUrl: destination.imageUrl!,
                         fit: BoxFit.cover,
-                        placeholder: (_, __) =>
+                        placeholder: (_, _) =>
                             Container(color: AppColors.border),
-                        errorWidget: (_, __, ___) => Container(
+                        errorWidget: (_, _, _) => Container(
                           color: AppColors.border,
                           alignment: Alignment.center,
                           child: const Icon(
