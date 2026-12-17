@@ -6,6 +6,7 @@ import '../../../../app/theme/app_theme.dart';
 import '../../domain/destination.dart';
 import '../providers/destinations_provider.dart';
 import '../widgets/mindtrip_destination_card.dart';
+import '../widgets/poster_destination_card.dart';
 
 const _quickPrompts = <({String label, String query})>[
   (label: 'Sunrise di Dieng', query: 'Dieng'),
@@ -438,8 +439,8 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                           final itemWidth =
                               (maxW - (crossAxisCount - 1) * 24) /
                                   crossAxisCount;
-                          final photoHeight = itemWidth * 11 / 16;
-                          final totalHeight = photoHeight + 144;
+                          final cardHeight =
+                              (itemWidth * 1.22).clamp(340.0, 440.0);
 
                           return GridView.builder(
                             shrinkWrap: true,
@@ -448,13 +449,13 @@ class _DestinationListPageState extends ConsumerState<DestinationListPage> {
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: crossAxisCount,
-                              mainAxisSpacing: 32,
+                              mainAxisSpacing: 26,
                               crossAxisSpacing: 24,
-                              mainAxisExtent: totalHeight,
+                              mainAxisExtent: cardHeight,
                             ),
                             itemBuilder: (context, index) {
                               final item = destinations[index];
-                              return MindtripDestinationCard(
+                              return PosterDestinationCard(
                                 destination: item,
                                 isSaved: savedIds.contains(item.id),
                                 onTap: () => _openDetail(item),

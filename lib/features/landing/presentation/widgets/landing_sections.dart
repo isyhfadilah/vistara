@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../../destinations/domain/destination.dart';
+import '../../../destinations/presentation/widgets/poster_destination_card.dart';
 
 /// 1. Editorial Asymmetric Story Spread (ref: Aman / Kinfolk / NatGeo).
 /// Memecah ritme kotak simetris dengan spread majalah: foto besar + narasi lega.
@@ -323,11 +324,10 @@ class _EditorialGallerySectionState extends State<EditorialGallerySection> {
                   : maxW >= 580
                   ? 2
                   : 1;
-              final spacing = isDesktop ? 28.0 : 20.0;
+              final spacing = isDesktop ? 24.0 : 18.0;
               final itemWidth =
                   (maxW - (crossAxisCount - 1) * spacing) / crossAxisCount;
-              final photoHeight = itemWidth * 4 / 5;
-              final totalHeight = photoHeight + 138;
+              final cardHeight = (itemWidth * 1.22).clamp(340.0, 440.0);
 
               return GridView.builder(
                 shrinkWrap: true,
@@ -336,12 +336,12 @@ class _EditorialGallerySectionState extends State<EditorialGallerySection> {
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: crossAxisCount,
                   crossAxisSpacing: spacing,
-                  mainAxisSpacing: 36,
-                  mainAxisExtent: totalHeight,
+                  mainAxisSpacing: 26,
+                  mainAxisExtent: cardHeight,
                 ),
                 itemBuilder: (context, index) {
                   final dest = filtered[index];
-                  return _MagazineDestinationCard(
+                  return PosterDestinationCard(
                     destination: dest,
                     isSaved: widget.savedIds.contains(dest.id),
                     onTap: () => widget.onOpenDestination(dest),
